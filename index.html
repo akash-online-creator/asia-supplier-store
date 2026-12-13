@@ -384,8 +384,15 @@
 
         <button id="btnConfirmDeposit" type="button" class="w-full py-3.5 px-5 rounded-xl bg-gradient-to-r from-emerald-500 to-green-600 hover:from-emerald-400 hover:to-green-500 text-slate-950 font-extrabold text-sm sm:text-base flex items-center justify-center gap-2 shadow-xl transition">
           <i data-lucide="check-circle-2" class="w-5 h-5"></i>
-          <span>බැංකුවට මුදල් තැන්පත් කරන ලදී</span>
+          <span id="btnConfirmDepositText">බැංකුවට මුදල් තැන්පත් කරන ලදී</span>
         </button>
+
+        <div id="waFallbackBox" class="hidden rounded-xl bg-emerald-500/15 border border-emerald-500/40 p-3.5 text-center space-y-2">
+          <div class="text-xs text-emerald-200 font-semibold">WhatsApp ස්වයංක්‍රීයව විවෘත නොවූයේ නම් පහත බොත්තම ඔබන්න:</div>
+          <a id="waDirectLink" href="#" target="_top" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs shadow-lg transition">
+            <span>WhatsApp වෙත විස්තර යවන්න</span>
+          </a>
+        </div>
 
         <div class="flex items-center justify-between pt-1">
           <button id="btnBackToStep1" type="button" class="text-xs text-slate-400 hover:text-amber-300 flex items-center gap-1">
@@ -1457,6 +1464,8 @@
     let uploadedSlipBase64 = '';
     let uploadedSlipMime = '';
     let scriptUrl = '';
+    let isSubmittingOrder = false;
+    let isSubmittingSlip = false;
 
     // Safe localStorage helpers
     function lsGet(key, fallback) {
@@ -1653,9 +1662,23 @@
       return `${base}?order=${encodeURIComponent(orderId)}&step=payment`;
     }
 
+    function buildWhatsAppUrl(message) {
+      return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+    }
+
     function openWhatsApp(message) {
-      const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
-      window.open(url, '_blank', 'noopener,noreferrer');
+      const url = buildWhatsAppUrl(message);
+      const fallbackBox = document.getElementById('waFallbackBox');
+      const fallbackLink = document.getElementById('waDirectLink');
+      if (fallbackBox && fallbackLink) {
+        fallbackLink.href = url;
+        fallbackBox.classList.remove('hidden');
+      }
+      if (window.self === window.top) {
+        window.location.href = url;
+      } else {
+        window.open(url, '_blank', 'noopener,noreferrer');
+      }
     }
 
     async function syncCatalogFromSheet(url) {
@@ -1764,6 +1787,15 @@
         else showToast('පළමුව පියවර 1 හි ඇණවුම් විස්තර සම්පූර්ණ කරන්න.', 'info');
       });
       document.getElementById('btnBackToStep1').addEventListener('click', () => {
+        currentOrder = null;
+        uploadedSlipBase64 = '';
+        uploadedSlipMime = '';
+        document.getElementById('orderForm').reset();
+        document.getElementById('slipPlaceholder').classList.remove('hidden');
+        document.getElementById('slipPreviewWrap').classList.add('hidden');
+        document.getElementById('waFallbackBox').classList.add('hidden');
+        document.getElementById('btnConfirmDepositText').textContent = 'බැංකුවට මුදල් තැන්පත් කරන ලදී';
+        updateTotals();
         try {
           window.history.replaceState({}, '', window.location.pathname);
         } catch (e) {}
@@ -1773,7 +1805,11 @@
       // Step 1 Submit
       document.getElementById('orderForm').addEventListener('submit', async (e) => {
         e.preventDefault();
-        if (!selectedProduct) return;
+        if (!selectedProduct || isSubmittingOrder) return;
+        if (currentOrder && currentOrder.code === selectedProduct.code && currentOrder.phone1 === document.getElementById('custPhone1').value.trim()) {
+          switchStep(2);
+          return;
+        }
 
         const customerName = document.getElementById('custName').value.trim();
         const address = document.getElementById('custAddress').value.trim();
@@ -1786,6 +1822,7 @@
           return;
         }
 
+        isSubmittingOrder = true;
         const btn = document.getElementById('btnSubmitOrder');
         btn.disabled = true;
         btn.classList.add('opacity-70');
@@ -1832,6 +1869,7 @@
           } catch (err) {}
         }
 
+        isSubmittingOrder = false;
         btn.disabled = false;
         btn.classList.remove('opacity-70');
         showToast(`ඇණවුම (${orderId}) සටහන් විය! දැන් ගෙවීම් පියවර සම්පූර්ණ කරන්න.`, 'success');
@@ -1886,14 +1924,15 @@
 
       // Final Confirm Deposit Button
       document.getElementById('btnConfirmDeposit').addEventListener('click', async () => {
-        if (!currentOrder) return;
+        if (!currentOrder || isSubmittingSlip) return;
+        isSubmittingSlip = true;
         const btn = document.getElementById('btnConfirmDeposit');
         btn.disabled = true;
         btn.classList.add('opacity-70');
 
         let slipDriveUrl = currentOrder.slipUrl || '';
-        if (uploadedSlipBase64 && scriptUrl) {
-          showToast('බැංකු රිසිට්පත Google Drive වෙත Upload වෙමින් පවතී...', 'info');
+        if (uploadedSlipBase64 && scriptUrl && !slipDriveUrl) {
+          showToast('ඔබේ රිසිට්පත (Slip) ඇතුළත් වෙමින් පවතී...', 'info');
           try {
             const res = await fetch(scriptUrl, {
               method: 'POST',
@@ -1919,11 +1958,13 @@
         lsSet(STORAGE_ORDERS_KEY, allOrders);
         renderStep2();
 
+        isSubmittingSlip = false;
         btn.disabled = false;
         btn.classList.remove('opacity-70');
+        document.getElementById('btnConfirmDepositText').textContent = 'තහවුරු කර අවසන් ✓ (WhatsApp විවෘත කරන්න)';
 
         const slipLine = slipDriveUrl
-          ? `Slip Drive Link: ${slipDriveUrl}`
+          ? `Slip Link: ${slipDriveUrl}`
           : (uploadedSlipBase64 ? `Slip: (මෙම WhatsApp පණිවිඩය සමඟ Slip ඡායාරූපය එවමි)` : `Slip: (WhatsApp හරහා එවමි)`);
 
         const waMsg = `✅ *බැංකුවට මුදල් තැන්පත් කරන ලදී*\n` +
