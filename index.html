@@ -1598,14 +1598,23 @@
       if (!selectedProduct) return;
       const imgWrap = document.getElementById('prodImageWrap');
       const imgEl = document.getElementById('prodImage');
-      if (selectedProduct.imageUrl) {
-        imgEl.src = selectedProduct.imageUrl;
-        imgEl.alt = selectedProduct.name;
+      imgWrap.classList.add('hidden');
+      imgEl.alt = selectedProduct.name;
+      const primarySrc = selectedProduct.imageUrl || ('images/' + selectedProduct.code + '.jpg');
+      const fallbackSrc = selectedProduct.code + '.jpg';
+      let triedFallback = false;
+      imgEl.onload = () => {
         imgWrap.classList.remove('hidden');
-      } else {
-        imgEl.src = '';
-        imgWrap.classList.add('hidden');
-      }
+      };
+      imgEl.onerror = () => {
+        if (!triedFallback && !selectedProduct.imageUrl) {
+          triedFallback = true;
+          imgEl.src = fallbackSrc;
+        } else {
+          imgWrap.classList.add('hidden');
+        }
+      };
+      imgEl.src = primarySrc;
       document.getElementById('prodCodeBadge').textContent = selectedProduct.code;
       document.getElementById('prodCatBadge').textContent = selectedProduct.category;
       document.getElementById('prodStockBadge').textContent = selectedProduct.stock || 'In Stock';
