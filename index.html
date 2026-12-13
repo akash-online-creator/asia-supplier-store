@@ -1,0 +1,1967 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Asia Supplier Store — Smart Order Portal</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Sinhala:wght@400;500;600;700;800&display=swap');
+
+    :root {
+      --gold-primary: #D4AF37;
+      --gold-light: #FDE68A;
+      --gold-dark: #926F18;
+      --bg-obsidian: #0B0907;
+      --bg-card: #16120D;
+      --crimson: #DC2626;
+    }
+
+    body {
+      font-family: 'Inter', 'Noto Sans Sinhala', system-ui, -apple-system, sans-serif;
+      background: radial-gradient(circle at top center, #261C0E 0%, #0B0907 55%, #050403 100%);
+      color: #F8FAFC;
+      min-height: 100vh;
+    }
+
+    .gold-gradient-text {
+      background: linear-gradient(135deg, #FDE68A 0%, #D4AF37 50%, #B45309 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .gold-border {
+      border: 1px solid rgba(212, 175, 55, 0.28);
+    }
+
+    .gold-btn {
+      background: linear-gradient(135deg, #F59E0B 0%, #D4AF37 50%, #B45309 100%);
+      color: #0B0907;
+      font-weight: 700;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .gold-btn:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 8px 24px rgba(212, 175, 55, 0.35);
+    }
+
+    .gold-btn:active {
+      transform: translateY(0);
+    }
+
+    .card-surface {
+      background: rgba(22, 18, 13, 0.92);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(212, 175, 55, 0.22);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55);
+    }
+
+    .strikethrough-red {
+      position: relative;
+      display: inline-block;
+      color: #94A3B8;
+    }
+
+    .strikethrough-red::after {
+      content: '';
+      position: absolute;
+      left: -4px;
+      right: -4px;
+      top: 50%;
+      height: 2.5px;
+      background: #EF4444;
+      transform: rotate(-8deg);
+      border-radius: 2px;
+    }
+
+    /* Custom subtle scrollbar */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #0B0907; }
+    ::-webkit-scrollbar-thumb { background: rgba(212, 175, 55, 0.35); border-radius: 9999px; }
+  </style>
+</head>
+<body class="antialiased selection:bg-amber-500/30 selection:text-amber-100">
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 hidden max-w-sm w-[92%] rounded-xl px-4 py-3 text-sm font-medium shadow-2xl border transition-all duration-200"></div>
+
+  <!-- Top Header -->
+  <header class="sticky top-0 z-30 border-b border-amber-500/20 bg-[#0B0907]/90 backdrop-blur-md">
+    <div class="max-w-3xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3 min-w-0">
+        <!-- Brand Emblem SVG -->
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-amber-400 via-amber-600 to-red-700 p-[1.5px] shrink-0 shadow-lg shadow-amber-900/30">
+          <div class="w-full h-full rounded-[10px] bg-[#120E0A] flex items-center justify-center">
+            <svg viewBox="0 0 36 36" class="w-6 h-6" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M6 26L14 10L18 18L22 10L30 26H24L22 20L18 26L14 20L12 26H6Z" fill="url(#goldGrad)"/>
+              <circle cx="18" cy="7" r="2.2" fill="#DC2626"/>
+              <defs>
+                <linearGradient id="goldGrad" x1="6" y1="10" x2="30" y2="26" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="#FDE68A"/>
+                  <stop offset="0.5" stop-color="#D4AF37"/>
+                  <stop offset="1" stop-color="#B45309"/>
+                </linearGradient>
+              </defs>
+            </svg>
+          </div>
+        </div>
+        <div class="min-w-0">
+          <h1 class="text-base sm:text-lg font-extrabold tracking-tight gold-gradient-text truncate">ASIA SUPPLIER STORE</h1>
+          <p class="text-[11px] text-amber-200/70 truncate">Islandwide Cash on Delivery • විශ්වාසනීය සේවාව</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 shrink-0">
+        <span id="syncBadge" class="hidden sm:inline-flex items-center gap-1.5 text-[11px] px-2.5 py-1 rounded-full bg-amber-500/10 border border-amber-500/25 text-amber-300">
+          <span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span>
+          <span id="syncText">Catalog Ready</span>
+        </span>
+        <button id="btnOpenSettings" type="button" title="Sheet Sync & Setup" class="p-2 rounded-xl bg-white/5 hover:bg-amber-500/15 border border-white/10 text-amber-200 transition">
+          <i data-lucide="settings" class="w-4 h-4"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Container -->
+  <main class="max-w-3xl mx-auto px-4 py-5 pb-16 space-y-5">
+
+    <!-- 2-Step Progress Indicator -->
+    <div class="card-surface rounded-2xl p-3 sm:p-4">
+      <div class="flex items-center justify-between gap-2">
+        <button id="navStep1" type="button" class="flex-1 flex items-center gap-2.5 p-2 rounded-xl transition text-left">
+          <span id="step1Circle" class="w-7 h-7 rounded-full flex items-center justify-center text-xs font-bold shrink-0">1</span>
+          <div class="min-w-0">
+            <div class="text-xs font-bold truncate">පියවර 1: ඇණවුම් විස්තර</div>
+            <div class="text-[11px] text-slate-400 truncate">භාණ්ඩය සහ ලිපිනය</div>
+          </div>
+        </button>
+
+        <div class="w-6 h-[2px] bg-amber-500/30 shrink-0"></div>
+
+        <button id="navStep2" type="button" class="flex-1 flex items-center gap-2.5 p-2 rounded-xl transition text-left">
+          <span id="step2Circle" class="w-7 h-7 rounded-full flex items-center justify-center text-xs font-bold shrink-0">2</span>
+          <div class="min-w-0">
+            <div class="text-xs font-bold truncate">පියවර 2: වෙන්කරවා ගැනීම</div>
+            <div class="text-[11px] text-slate-400 truncate">Delivery ගාස්තුව & Slip</div>
+          </div>
+        </button>
+      </div>
+    </div>
+
+    <!-- ==================== STEP 1: PRODUCT & CUSTOMER FORM ==================== -->
+    <section id="step1Section" class="space-y-5">
+
+      <!-- Product Picker / Search -->
+      <div class="card-surface rounded-2xl p-4 sm:p-5 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h2 class="text-sm font-bold text-amber-300 flex items-center gap-2">
+            <i data-lucide="package-search" class="w-4 h-4"></i>
+            <span>භාණ්ඩය තෝරන්න (Product Selection)</span>
+          </h2>
+          <span id="catalogCountBadge" class="text-[11px] text-slate-400 bg-white/5 px-2.5 py-0.5 rounded-full">92 Items</span>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+          <div class="sm:col-span-2 relative">
+            <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+            <input id="productSearch" type="text" placeholder="ASS Code (උදා: ASS-01-072) හෝ නම සොයන්න..." class="w-full bg-[#0E0B08] border border-amber-500/25 rounded-xl pl-9 pr-3 py-2.5 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-amber-400" />
+          </div>
+          <select id="categoryFilter" class="bg-[#0E0B08] border border-amber-500/25 rounded-xl px-3 py-2.5 text-sm text-white focus:outline-none focus:border-amber-400">
+            <option value="ALL">සියලුම වර්ග (All)</option>
+          </select>
+        </div>
+
+        <!-- Dropdown / Quick Select List -->
+        <select id="productSelect" class="w-full bg-[#120E0A] border border-amber-500/35 rounded-xl px-3.5 py-2.5 text-sm font-medium text-amber-100 focus:outline-none focus:border-amber-400">
+        </select>
+
+        <!-- Selected Product Highlight Card -->
+        <div id="selectedProductCard" class="rounded-2xl bg-gradient-to-br from-[#1E170F] to-[#110D09] border border-amber-500/30 p-4 space-y-3.5">
+          <div class="flex flex-wrap items-start justify-between gap-2">
+            <div class="space-y-1">
+              <div class="flex items-center gap-2 flex-wrap">
+                <span id="prodCodeBadge" class="text-xs font-extrabold tracking-wider px-2.5 py-0.5 rounded-md bg-amber-500/20 text-amber-300 border border-amber-500/40">ASS-01-072</span>
+                <span id="prodCatBadge" class="text-[11px] px-2 py-0.5 rounded-md bg-white/5 text-slate-300">Stationery</span>
+                <span id="prodStockBadge" class="text-[11px] px-2 py-0.5 rounded-md bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">In Stock</span>
+              </div>
+              <h3 id="prodName" class="text-lg font-bold text-white leading-snug">2027 Daily Planner A5</h3>
+            </div>
+
+            <div class="text-right">
+              <div id="prodMarketPriceWrap" class="text-xs mb-0.5">
+                <span class="text-slate-400 mr-1">සාමාන්‍ය මිල:</span>
+                <span id="prodMarketPrice" class="strikethrough-red font-semibold">Rs. 1,500</span>
+              </div>
+              <div class="text-2xl font-extrabold text-amber-400" id="prodPrice">Rs. 1,090/-</div>
+            </div>
+          </div>
+
+          <!-- Quantity & Price Breakdown -->
+          <div class="pt-3 border-t border-white/10 grid grid-cols-1 sm:grid-cols-2 gap-4 items-center">
+            <div class="flex items-center justify-between sm:justify-start gap-3">
+              <span class="text-xs font-semibold text-slate-300">ප්‍රමාණය (Qty):</span>
+              <div class="inline-flex items-center rounded-xl bg-[#0B0907] border border-amber-500/30 p-1">
+                <button id="qtyMinus" type="button" class="w-8 h-8 rounded-lg flex items-center justify-center text-amber-300 hover:bg-amber-500/20 font-bold text-lg">−</button>
+                <input id="qtyInput" type="number" min="1" max="99" value="1" class="w-12 text-center bg-transparent text-sm font-bold text-white focus:outline-none" />
+                <button id="qtyPlus" type="button" class="w-8 h-8 rounded-lg flex items-center justify-center text-amber-300 hover:bg-amber-500/20 font-bold text-lg">+</button>
+              </div>
+            </div>
+
+            <div class="rounded-xl bg-[#0B0907]/80 border border-white/10 p-3 space-y-1.5 text-xs">
+              <div class="flex justify-between">
+                <span class="text-slate-400">භාණ්ඩයේ මිල (COD):</span>
+                <span id="summaryCod" class="font-bold text-white">Rs. 1,090</span>
+              </div>
+              <div class="flex justify-between">
+                <span class="text-slate-400">Delivery ගාස්තුව (Advance):</span>
+                <span id="summaryDelivery" class="font-bold text-amber-300">Rs. 320</span>
+              </div>
+              <div class="flex justify-between pt-1.5 border-t border-white/10 text-sm">
+                <span class="font-bold text-amber-200">මුළු වටිනාකම (Total):</span>
+                <span id="summaryTotal" class="font-extrabold text-amber-400">Rs. 1,410</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Customer Details Form -->
+      <form id="orderForm" class="card-surface rounded-2xl p-4 sm:p-5 space-y-4">
+        <h2 class="text-sm font-bold text-amber-300 flex items-center gap-2">
+          <i data-lucide="user-check" class="w-4 h-4"></i>
+          <span>ඔබේ විස්තර ඇතුළත් කරන්න (Delivery Details)</span>
+        </h2>
+
+        <div class="space-y-3.5">
+          <div>
+            <label for="custName" class="block text-xs font-semibold text-slate-300 mb-1.5">සම්පූර්ණ නම (Full Name) <span class="text-red-400">*</span></label>
+            <input id="custName" type="text" required placeholder="උදා: කසුන් පෙරේරා" class="w-full bg-[#0E0B08] border border-white/15 rounded-xl px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-amber-400" />
+          </div>
+
+          <div>
+            <label for="custAddress" class="block text-xs font-semibold text-slate-300 mb-1.5">භාණ්ඩය එවිය යුතු ලිපිනය (Full Address) <span class="text-red-400">*</span></label>
+            <textarea id="custAddress" rows="2" required placeholder="නිවසේ අංකය, පාර, නගරය සහ දිස්ත්‍රික්කය" class="w-full bg-[#0E0B08] border border-white/15 rounded-xl px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-amber-400"></textarea>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+            <div>
+              <label for="custPhone1" class="block text-xs font-semibold text-slate-300 mb-1.5">දුරකථන අංකය 1 (Phone / WhatsApp) <span class="text-red-400">*</span></label>
+              <input id="custPhone1" type="tel" required placeholder="07XXXXXXXX" class="w-full bg-[#0E0B08] border border-white/15 rounded-xl px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-amber-400" />
+            </div>
+            <div>
+              <label for="custPhone2" class="block text-xs font-semibold text-slate-300 mb-1.5">දුරකථන අංකය 2 (අමතර අංකය - Optional)</label>
+              <input id="custPhone2" type="tel" placeholder="07XXXXXXXX" class="w-full bg-[#0E0B08] border border-white/15 rounded-xl px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-amber-400" />
+            </div>
+          </div>
+        </div>
+
+        <div class="rounded-xl bg-amber-500/10 border border-amber-500/25 p-3 text-xs text-amber-100/90 leading-relaxed flex gap-2.5">
+          <i data-lucide="sparkles" class="w-4 h-4 text-amber-400 shrink-0 mt-0.5"></i>
+          <span>
+            <strong>වෙන්කරවා ගැනීම:</strong> භාණ්ඩයේ මුදල (<span id="noteCodAmount" class="font-bold text-white">Rs. 1,090</span>) භාණ්ඩය අතට ලැබුණු පසු (COD) ගෙවිය හැක. ඔබේ ඇණවුම වෙන්කරවා ගැනීම සඳහා Delivery ගාස්තුව පමණක් පියවර 2 හිදී තැන්පත් කළ යුතුය.
+          </span>
+        </div>
+
+        <button id="btnSubmitOrder" type="submit" class="w-full gold-btn rounded-xl py-3.5 px-5 text-sm sm:text-base flex items-center justify-center gap-2 shadow-xl">
+          <span>ඇණවුම තහවුරු කර ගෙවීම් පියවරට යන්න (Step 2)</span>
+          <i data-lucide="arrow-right" class="w-4 h-4"></i>
+        </button>
+      </form>
+    </section>
+
+    <!-- ==================== STEP 2: BANK PAYMENT & SLIP UPLOAD ==================== -->
+    <section id="step2Section" class="hidden space-y-5">
+
+      <!-- Order Summary Banner -->
+      <div class="card-surface rounded-2xl p-4 sm:p-5 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <span class="text-[11px] uppercase tracking-wider text-amber-400 font-bold">Order Reference</span>
+            <h2 id="s2OrderId" class="text-xl font-extrabold text-white">ORD-0000</h2>
+          </div>
+          <span id="s2StatusBadge" class="text-xs font-semibold px-3 py-1 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/35">
+            වෙන්කරවා ගැනීම අපේක්ෂිතයි
+          </span>
+        </div>
+
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 pt-2 border-t border-white/10 text-xs">
+          <div class="bg-[#0E0B08] p-2.5 rounded-xl border border-white/5">
+            <div class="text-slate-400">භාණ්ඩ කේතය</div>
+            <div id="s2Code" class="font-bold text-amber-300 mt-0.5">ASS-01-072</div>
+          </div>
+          <div class="bg-[#0E0B08] p-2.5 rounded-xl border border-white/5">
+            <div class="text-slate-400">ප්‍රමාණය</div>
+            <div id="s2Qty" class="font-bold text-white mt-0.5">1</div>
+          </div>
+          <div class="bg-[#0E0B08] p-2.5 rounded-xl border border-white/5">
+            <div class="text-slate-400">අතට ලැබුණු පසු (COD)</div>
+            <div id="s2Cod" class="font-bold text-white mt-0.5">Rs. 1,090</div>
+          </div>
+          <div class="bg-amber-500/15 p-2.5 rounded-xl border border-amber-500/40">
+            <div class="text-amber-200 font-semibold">දැන් ගෙවිය යුතු (Delivery)</div>
+            <div id="s2Delivery" class="font-extrabold text-amber-300 text-sm mt-0.5">Rs. 320</div>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-400 pt-1">
+          <span id="s2CustomerLine">පාරිභෝගිකයා: —</span>
+          <button id="btnNotifyStep1Wa" type="button" class="inline-flex items-center gap-1.5 text-emerald-400 hover:text-emerald-300 font-semibold">
+            <i data-lucide="message-circle" class="w-3.5 h-3.5"></i>
+            <span>WhatsApp වෙත ඇණවුම් විස්තර යවන්න</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Bank Details Card -->
+      <div class="card-surface rounded-2xl p-4 sm:p-5 space-y-4">
+        <div class="flex items-center justify-between gap-2">
+          <h3 class="text-sm font-bold text-amber-300 flex items-center gap-2">
+            <i data-lucide="landmark" class="w-4 h-4"></i>
+            <span>බැංකු ගිණුම් විස්තර (Bank Account Details)</span>
+          </h3>
+          <button id="btnCopyAllBank" type="button" class="text-xs px-3 py-1.5 rounded-lg bg-amber-500/15 hover:bg-amber-500/25 text-amber-300 border border-amber-500/30 font-semibold flex items-center gap-1.5 transition">
+            <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+            <span>සියල්ල Copy කරන්න</span>
+          </button>
+        </div>
+
+        <div class="rounded-2xl bg-[#0D0A07] border border-amber-500/25 divide-y divide-white/10 text-sm">
+          <div class="p-3.5 flex items-center justify-between gap-2">
+            <div>
+              <div class="text-[11px] text-slate-400">බැංකුව (Bank)</div>
+              <div class="font-bold text-white">BANK OF CEYLON (BOC) — ලංකා බැංකුව</div>
+            </div>
+          </div>
+          <div class="p-3.5 flex items-center justify-between gap-2">
+            <div>
+              <div class="text-[11px] text-slate-400">ශාඛාව (Branch)</div>
+              <div class="font-bold text-white">කුරුණෑගල (Kurunagala)</div>
+            </div>
+          </div>
+          <div class="p-3.5 flex items-center justify-between gap-2">
+            <div>
+              <div class="text-[11px] text-slate-400">ගිණුම් හිමියාගේ නම (Account Name)</div>
+              <div class="font-bold text-white">A.G. PATHUM RANDIKA (ඒ.ජි පැතුම් රන්දික)</div>
+            </div>
+          </div>
+          <div class="p-3.5 flex items-center justify-between gap-3 bg-amber-500/5">
+            <div>
+              <div class="text-[11px] text-amber-300/80">ගිණුම් අංකය (Account Number)</div>
+              <div class="text-xl font-extrabold tracking-widest text-amber-400">92746296</div>
+            </div>
+            <button id="btnCopyAccNo" type="button" class="px-3.5 py-2 rounded-xl bg-amber-500/20 hover:bg-amber-500/30 text-amber-200 border border-amber-500/40 text-xs font-bold flex items-center gap-1.5 transition">
+              <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+              <span>Copy</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Slip Upload & Final Confirm -->
+      <div class="card-surface rounded-2xl p-4 sm:p-5 space-y-4">
+        <h3 class="text-sm font-bold text-amber-300 flex items-center gap-2">
+          <i data-lucide="receipt" class="w-4 h-4"></i>
+          <span>බැංකු රිසිට්පත (Bank Slip) ඇතුළත් කරන්න</span>
+        </h3>
+
+        <label for="slipFileInput" class="block cursor-pointer rounded-2xl border-2 border-dashed border-amber-500/35 hover:border-amber-400 bg-[#0E0B08] p-5 text-center transition">
+          <input id="slipFileInput" type="file" accept="image/*" class="hidden" />
+          <div id="slipPlaceholder" class="space-y-2">
+            <div class="w-11 h-11 rounded-full bg-amber-500/15 text-amber-300 flex items-center justify-center mx-auto">
+              <i data-lucide="upload-cloud" class="w-6 h-6"></i>
+            </div>
+            <div class="text-sm font-semibold text-white">Slip ඡායාරූපය තෝරන්න (Tap to Upload Slip)</div>
+            <div class="text-xs text-slate-400">JPG, PNG හෝ Screenshot එකක් එක් කරන්න</div>
+          </div>
+          <div id="slipPreviewWrap" class="hidden space-y-2">
+            <img id="slipPreviewImg" src="" alt="Bank Slip Preview" class="max-h-56 mx-auto rounded-xl border border-amber-500/30 object-contain" />
+            <div id="slipFileName" class="text-xs text-amber-300 font-medium"></div>
+          </div>
+        </label>
+
+        <button id="btnConfirmDeposit" type="button" class="w-full py-3.5 px-5 rounded-xl bg-gradient-to-r from-emerald-500 to-green-600 hover:from-emerald-400 hover:to-green-500 text-slate-950 font-extrabold text-sm sm:text-base flex items-center justify-center gap-2 shadow-xl transition">
+          <i data-lucide="check-circle-2" class="w-5 h-5"></i>
+          <span>බැංකුවට මුදල් තැන්පත් කරන ලදී</span>
+        </button>
+
+        <div class="flex items-center justify-between pt-1">
+          <button id="btnBackToStep1" type="button" class="text-xs text-slate-400 hover:text-amber-300 flex items-center gap-1">
+            <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i>
+            <span>නව ඇණවුමක් දමන්න</span>
+          </button>
+          <span class="text-[11px] text-slate-500">WhatsApp: 071 039 7999</span>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Settings / Google Sheet Sync Modal -->
+  <div id="settingsModal" class="fixed inset-0 z-40 hidden bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="card-surface rounded-2xl max-w-md w-full p-5 space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="text-base font-bold text-amber-300 flex items-center gap-2">
+          <i data-lucide="database" class="w-4 h-4"></i>
+          <span>Google Sheet Live Sync සැකසුම</span>
+        </h3>
+        <button id="btnCloseSettings" type="button" class="text-slate-400 hover:text-white">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <p class="text-xs text-slate-300 leading-relaxed">
+        ඔබේ Master Catalog Google Sheet එක සමඟ සජීවීව සම්බන්ධ කිරීමට <strong>Google Apps Script Web App URL</strong> එක පහතින් ඇතුළත් කරන්න. (එය නොමැතිව වුවද ඇතුළත් කර ඇති භාණ්ඩ 92 සමඟ මෙය ක්‍රියාත්මක වේ).
+      </p>
+
+      <div>
+        <label for="scriptUrlInput" class="block text-xs font-semibold text-slate-300 mb-1">Apps Script Web App URL</label>
+        <input id="scriptUrlInput" type="url" placeholder="https://script.google.com/macros/s/.../exec" class="w-full bg-[#0E0B08] border border-amber-500/30 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-amber-400" />
+      </div>
+
+      <div class="flex items-center justify-end gap-2 pt-2">
+        <button id="btnClearScriptUrl" type="button" class="px-3 py-2 rounded-xl text-xs bg-white/5 hover:bg-white/10 text-slate-300">Reset</button>
+        <button id="btnSaveScriptUrl" type="button" class="gold-btn px-4 py-2 rounded-xl text-xs">Save &amp; Sync</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Embedded Grounded Catalog (92 OMC + Store Items)
+    const DEFAULT_CATALOG = [
+  {
+    "code": "ASS-01-001",
+    "category": "Jewelry",
+    "name": "Stud Earrings (Screw Back)",
+    "marketPrice": 495,
+    "price": 495,
+    "delivery": 280,
+    "deliveryNote": "අවම Rs. 280 සිට (තහවුරු කෙරේ)",
+    "stock": "Check Stock",
+    "notes": "Monday"
+  },
+  {
+    "code": "ASS-01-002",
+    "category": "Beauty",
+    "name": "Hair Extensions (Brown/Black)",
+    "marketPrice": 1295,
+    "price": 1295,
+    "delivery": 280,
+    "deliveryNote": "අවම Rs. 280 සිට (තහවුරු කෙරේ)",
+    "stock": "Check Stock",
+    "notes": "Monday"
+  },
+  {
+    "code": "ASS-01-003",
+    "category": "Jewelry",
+    "name": "Fashion Jewelry Set (Circle/Heart)",
+    "marketPrice": 395,
+    "price": 395,
+    "delivery": 280,
+    "deliveryNote": "අවම Rs. 280 සිට (තහවුරු කෙරේ)",
+    "stock": "Check Stock",
+    "notes": "Monday; Combo recommended"
+  },
+  {
+    "code": "ASS-01-004",
+    "category": "Jewelry",
+    "name": "Fashion Jewelry Set (Butterfly/Daisy)",
+    "marketPrice": 395,
+    "price": 395,
+    "delivery": 280,
+    "deliveryNote": "අවම Rs. 280 සිට (තහවුරු කෙරේ)",
+    "stock": "Check Stock",
+    "notes": "Monday; Combo recommended"
+  },
+  {
+    "code": "ASS-01-005",
+    "category": "Jewelry",
+    "name": "Fashion Jewelry Set (3 Styles)",
+    "marketPrice": 425,
+    "price": 425,
+    "delivery": 280,
+    "deliveryNote": "අවම Rs. 280 සිට (තහවුරු කෙරේ)",
+    "stock": "Check Stock",
+    "notes": "Monday; Combo recommended"
+  },
+  {
+    "code": "ASS-01-006",
+    "category": "Beauty",
+    "name": "Jamu Jelita Beauty Drink Series",
+    "marketPrice": 6975,
+    "price": 6975,
+    "delivery": 280,
+    "deliveryNote": "අවම Rs. 280 සිට (තහවුරු කෙරේ)",
+    "stock": "Check Stock",
+    "notes": "Monday"
+  },
+  {
+    "code": "ASS-01-007",
+    "category": "Beauty",
+    "name": "Foot Filler 4-in-1 Tool",
+    "marketPrice": 365,
+    "price": 365,
+    "delivery": 280,
+    "deliveryNote": "අවම Rs. 280 සිට (තහවුරු කෙරේ)",
+    "stock": "Check Stock",
+    "notes": "Monday; Combo recommended"
+  },
+  {
+    "code": "ASS-01-008",
+    "category": "Beauty",
+    "name": "Stainless Steel Double Tool",
+    "marketPrice": 295,
+    "price": 295,
+    "delivery": 280,
+    "deliveryNote": "අවම Rs. 280 සිට (තහවුරු කෙරේ)",
+    "stock": "Check Stock",
+    "notes": "Monday; Combo recommended"
+  },
+  {
+    "code": "ASS-01-009",
+    "category": "Beauty",
+    "name": "Aesthete Hand-Made Comb",
+    "marketPrice": 165,
+    "price": 165,
+    "delivery": 280,
+    "deliveryNote": "අවම Rs. 280 සිට (තහවුරු කෙරේ)",
+    "stock": "Check Stock",
+    "notes": "Monday; Combo recommended"
+  },
+  {
+    "code": "ASS-01-010",
+    "category": "Beauty",
+    "name": "Natural Wooden Hair Comb",
+    "marketPrice": 295,
+    "price": 295,
+    "delivery": 280,
+    "deliveryNote": "අවම Rs. 280 සිට (තහවුරු කෙරේ)",
+    "stock": "Check Stock",
+    "notes": "Monday; Combo recommended"
+  },
+  {
+    "code": "ASS-01-011",
+    "category": "Beauty",
+    "name": "Cosmetic Organizer Bag (Leopard/Clear)",
+    "marketPrice": 1695,
+    "price": 1695,
+    "delivery": 280,
+    "deliveryNote": "අවම Rs. 280 සිට (තහවුරු කෙරේ)",
+    "stock": "Check Stock",
+    "notes": "Monday"
+  },
+  {
+    "code": "ASS-01-012",
+    "category": "Beauty",
+    "name": "Premium Cosmetic Organizer Bag (Black/Clear)",
+    "marketPrice": 1975,
+    "price": 1975,
+    "delivery": 280,
+    "deliveryNote": "අවම Rs. 280 සිට (තහවුරු කෙරේ)",
+    "stock": "Check Stock",
+    "notes": "Monday"
+  },
+  {
+    "code": "ASS-01-013",
+    "category": "Kids",
+    "name": "Baby Care Kit 5-in-1",
+    "marketPrice": 695,
+    "price": 695,
+    "delivery": 280,
+    "deliveryNote": "අවම Rs. 280 සිට (තහවුරු කෙරේ)",
+    "stock": "Check Stock",
+    "notes": "Monday"
+  },
+  {
+    "code": "ASS-01-014",
+    "category": "Beauty",
+    "name": "4-in-1 DIY Beauty Mask Bowl Set",
+    "marketPrice": 495,
+    "price": 495,
+    "delivery": 280,
+    "deliveryNote": "අවම Rs. 280 සිට (තහවුරු කෙරේ)",
+    "stock": "Check Stock",
+    "notes": "Monday"
+  },
+  {
+    "code": "ASS-01-015",
+    "category": "Beauty",
+    "name": "Aichun Beauty Beard Growth Oil",
+    "marketPrice": 975,
+    "price": 975,
+    "delivery": 280,
+    "deliveryNote": "අවම Rs. 280 සිට (තහවුරු කෙරේ)",
+    "stock": "Check Stock",
+    "notes": "Monday"
+  },
+  {
+    "code": "ASS-01-016",
+    "category": "Beauty",
+    "name": "Mi Fi Make Up Panc Stick",
+    "marketPrice": 1195,
+    "price": 1195,
+    "delivery": 280,
+    "deliveryNote": "අවම Rs. 280 සිට (තහවුරු කෙරේ)",
+    "stock": "Check Stock",
+    "notes": "Monday"
+  },
+  {
+    "code": "ASS-01-017",
+    "category": "Kids",
+    "name": "Gold Plated Baby Bangle Set",
+    "marketPrice": 695,
+    "price": 695,
+    "delivery": 280,
+    "deliveryNote": "අවම Rs. 280 සිට (තහවුරු කෙරේ)",
+    "stock": "Check Stock",
+    "notes": "Monday"
+  },
+  {
+    "code": "ASS-01-018",
+    "category": "Beauty",
+    "name": "Aichun Beauty Hair Removing Cream",
+    "marketPrice": 975,
+    "price": 975,
+    "delivery": 280,
+    "deliveryNote": "අවම Rs. 280 සිට (තහවුරු කෙරේ)",
+    "stock": "Check Stock",
+    "notes": "Monday"
+  },
+  {
+    "code": "ASS-01-019",
+    "category": "Electronics",
+    "name": "Master Electric Mosquito Swatter MS-4343",
+    "marketPrice": 2225,
+    "price": 2225,
+    "delivery": 280,
+    "deliveryNote": "අවම Rs. 280 සිට (තහවුරු කෙරේ)",
+    "stock": "Check Stock",
+    "notes": "Monday; NO WARRANTY"
+  },
+  {
+    "code": "ASS-01-020",
+    "category": "Kids",
+    "name": "Catapult Chess Basketball Game",
+    "marketPrice": 1250,
+    "price": 1250,
+    "delivery": 280,
+    "deliveryNote": "අවම Rs. 280 සිට (තහවුරු කෙරේ)",
+    "stock": "Check Stock",
+    "notes": "Monday"
+  },
+  {
+    "code": "ASS-01-021",
+    "category": "Kids",
+    "name": "Bunny Toy / Piggy Bank",
+    "marketPrice": 375,
+    "price": 375,
+    "delivery": 280,
+    "deliveryNote": "අවම Rs. 280 සිට (තහවුරු කෙරේ)",
+    "stock": "Check Stock",
+    "notes": "Monday"
+  },
+  {
+    "code": "ASS-01-022",
+    "category": "Kids",
+    "name": "Animal Face Masks",
+    "marketPrice": 70,
+    "price": 70,
+    "delivery": 280,
+    "deliveryNote": "අවම Rs. 280 සිට (තහවුරු කෙරේ)",
+    "stock": "Check Stock",
+    "notes": "Monday; Combo recommended"
+  },
+  {
+    "code": "ASS-01-023",
+    "category": "Jewelry",
+    "name": "Textured Hair Claw Clips (1pc)",
+    "marketPrice": 140,
+    "price": 140,
+    "delivery": 280,
+    "deliveryNote": "අවම Rs. 280 සිට (තහවුරු කෙරේ)",
+    "stock": "Check Stock",
+    "notes": "Tuesday; Full pack 1100"
+  },
+  {
+    "code": "ASS-01-024",
+    "category": "Jewelry",
+    "name": "Butterfly Hair Claw Clips (1pc)",
+    "marketPrice": 140,
+    "price": 140,
+    "delivery": 280,
+    "deliveryNote": "අවම Rs. 280 සිට (තහවුරු කෙරේ)",
+    "stock": "Check Stock",
+    "notes": "Tuesday; Full pack 1100"
+  },
+  {
+    "code": "ASS-01-025",
+    "category": "Jewelry",
+    "name": "Square Hair Claw Clips (1pc)",
+    "marketPrice": 125,
+    "price": 125,
+    "delivery": 280,
+    "deliveryNote": "අවම Rs. 280 සිට (තහවුරු කෙරේ)",
+    "stock": "Check Stock",
+    "notes": "Tuesday; Full pack 880"
+  },
+  {
+    "code": "ASS-01-026",
+    "category": "Jewelry",
+    "name": "Quilted Texture Hair Claw Clips (1pc)",
+    "marketPrice": 125,
+    "price": 125,
+    "delivery": 280,
+    "deliveryNote": "අවම Rs. 280 සිට (තහවුරු කෙරේ)",
+    "stock": "Check Stock",
+    "notes": "Tuesday; Full pack 880"
+  },
+  {
+    "code": "ASS-01-027",
+    "category": "Jewelry",
+    "name": "Chain Link Hair Claw Clips (1pc)",
+    "marketPrice": 125,
+    "price": 125,
+    "delivery": 280,
+    "deliveryNote": "අවම Rs. 280 සිට (තහවුරු කෙරේ)",
+    "stock": "Check Stock",
+    "notes": "Tuesday; Full pack 880"
+  },
+  {
+    "code": "ASS-01-028",
+    "category": "Jewelry",
+    "name": "Star Chain Hair Claw Clips (1pc)",
+    "marketPrice": 125,
+    "price": 125,
+    "delivery": 280,
+    "deliveryNote": "අවම Rs. 280 සිට (තහවුරු කෙරේ)",
+    "stock": "Check Stock",
+    "notes": "Tuesday; Full pack 880"
+  },
+  {
+    "code": "ASS-01-029",
+    "category": "Jewelry",
+    "name": "Oval Link Hair Claw Clips (1pc)",
+    "marketPrice": 125,
+    "price": 125,
+    "delivery": 280,
+    "deliveryNote": "අවම Rs. 280 සිට (තහවුරු කෙරේ)",
+    "stock": "Check Stock",
+    "notes": "Tuesday; Full pack 880"
+  },
+  {
+    "code": "ASS-01-030",
+    "category": "Jewelry",
+    "name": "Flower Heart Hair Claw Clip (1pc)",
+    "marketPrice": 125,
+    "price": 125,
+    "delivery": 280,
+    "deliveryNote": "අවම Rs. 280 සිට (තහවුරු කෙරේ)",
+    "stock": "Check Stock",
+    "notes": "Tuesday; Full pack 880"
+  },
+  {
+    "code": "ASS-01-031",
+    "category": "Jewelry",
+    "name": "Wavy Hair Claw Clips (1pc)",
+    "marketPrice": 125,
+    "price": 125,
+    "delivery": 280,
+    "deliveryNote": "අවම Rs. 280 සිට (තහවුරු කෙරේ)",
+    "stock": "Check Stock",
+    "notes": "Tuesday; Full pack 880"
+  },
+  {
+    "code": "ASS-01-032",
+    "category": "Jewelry",
+    "name": "Hair Claw Clips Classic (1pc)",
+    "marketPrice": 125,
+    "price": 125,
+    "delivery": 280,
+    "deliveryNote": "අවම Rs. 280 සිට (තහවුරු කෙරේ)",
+    "stock": "Check Stock",
+    "notes": "Tuesday; Full pack 880"
+  },
+  {
+    "code": "ASS-01-033",
+    "category": "Jewelry",
+    "name": "Star-Shaped Hair Claw Clips (1pc)",
+    "marketPrice": 125,
+    "price": 125,
+    "delivery": 280,
+    "deliveryNote": "අවම Rs. 280 සිට (තහවුරු කෙරේ)",
+    "stock": "Check Stock",
+    "notes": "Tuesday; Full pack 880"
+  },
+  {
+    "code": "ASS-01-034",
+    "category": "Jewelry",
+    "name": "Hair Claw Clips Matte Neutral (1pc)",
+    "marketPrice": 125,
+    "price": 125,
+    "delivery": 280,
+    "deliveryNote": "අවම Rs. 280 සිට (තහවුරු කෙරේ)",
+    "stock": "Check Stock",
+    "notes": "Tuesday; Full pack 880"
+  },
+  {
+    "code": "ASS-01-035",
+    "category": "Jewelry",
+    "name": "Flower Hair Claw Clips (1pc)",
+    "marketPrice": 125,
+    "price": 125,
+    "delivery": 280,
+    "deliveryNote": "අවම Rs. 280 සිට (තහවුරු කෙරේ)",
+    "stock": "Check Stock",
+    "notes": "Tuesday; Full pack 880"
+  },
+  {
+    "code": "ASS-01-036",
+    "category": "Jewelry",
+    "name": "Flower Hair Clips (1pc)",
+    "marketPrice": 125,
+    "price": 125,
+    "delivery": 280,
+    "deliveryNote": "අවම Rs. 280 සිට (තහවුරු කෙරේ)",
+    "stock": "Check Stock",
+    "notes": "Tuesday; Full pack 880"
+  },
+  {
+    "code": "ASS-01-037",
+    "category": "Jewelry",
+    "name": "Beaded Bracelet Collection (1pc)",
+    "marketPrice": 345,
+    "price": 345,
+    "delivery": 280,
+    "deliveryNote": "අවම Rs. 280 සිට (තහවුරු කෙරේ)",
+    "stock": "Check Stock",
+    "notes": "Tuesday; Combo recommended"
+  },
+  {
+    "code": "ASS-01-038",
+    "category": "Jewelry",
+    "name": "Hair Accessories Set",
+    "marketPrice": 295,
+    "price": 295,
+    "delivery": 280,
+    "deliveryNote": "අවම Rs. 280 සිට (තහවුරු කෙරේ)",
+    "stock": "Check Stock",
+    "notes": "Tuesday; Combo recommended"
+  },
+  {
+    "code": "ASS-01-039",
+    "category": "Jewelry",
+    "name": "Princess Tiara Hair Crown",
+    "marketPrice": 595,
+    "price": 595,
+    "delivery": 280,
+    "deliveryNote": "අවම Rs. 280 සිට (තහවුරු කෙරේ)",
+    "stock": "Check Stock",
+    "notes": "Tuesday"
+  },
+  {
+    "code": "ASS-01-040",
+    "category": "Kids",
+    "name": "Cute Plush Toys",
+    "marketPrice": 1295,
+    "price": 1295,
+    "delivery": 280,
+    "deliveryNote": "අවම Rs. 280 සිට (තහවුරු කෙරේ)",
+    "stock": "Check Stock",
+    "notes": "Tuesday"
+  },
+  {
+    "code": "ASS-01-041",
+    "category": "Kids",
+    "name": "Soothing Sleep Buddy Breathing Plush Toy",
+    "marketPrice": 1895,
+    "price": 1895,
+    "delivery": 280,
+    "deliveryNote": "අවම Rs. 280 සිට (තහවුරු කෙරේ)",
+    "stock": "Check Stock",
+    "notes": "Tuesday; NO WARRANTY"
+  },
+  {
+    "code": "ASS-01-042",
+    "category": "Kids",
+    "name": "Wood Crafts Painting Kit",
+    "marketPrice": 345,
+    "price": 345,
+    "delivery": 280,
+    "deliveryNote": "අවම Rs. 280 සිට (තහවුරු කෙරේ)",
+    "stock": "Check Stock",
+    "notes": "Tuesday"
+  },
+  {
+    "code": "ASS-01-043",
+    "category": "Home",
+    "name": "Microfiber Cleaning Cloth",
+    "marketPrice": 250,
+    "price": 250,
+    "delivery": 280,
+    "deliveryNote": "අවම Rs. 280 සිට (තහවුරු කෙරේ)",
+    "stock": "Check Stock",
+    "notes": "Tuesday; Combo recommended"
+  },
+  {
+    "code": "ASS-01-044",
+    "category": "Home",
+    "name": "Fly Trap Adhesive Sheet (10pk)",
+    "marketPrice": 495,
+    "price": 495,
+    "delivery": 280,
+    "deliveryNote": "අවම Rs. 280 සිට (තහවුරු කෙරේ)",
+    "stock": "Check Stock",
+    "notes": "Tuesday"
+  },
+  {
+    "code": "ASS-01-045",
+    "category": "Kids",
+    "name": "Happy Kitchen Play Set",
+    "marketPrice": 460,
+    "price": 460,
+    "delivery": 280,
+    "deliveryNote": "අවම Rs. 280 සිට (තහවුරු කෙරේ)",
+    "stock": "Check Stock",
+    "notes": "Tuesday"
+  },
+  {
+    "code": "ASS-01-046",
+    "category": "Electronics",
+    "name": "Bajaj Majesty DHX 9 Dry Iron 1000W",
+    "marketPrice": 7950,
+    "price": 7950,
+    "delivery": 280,
+    "deliveryNote": "අවම Rs. 280 සිට (තහවුරු කෙරේ)",
+    "stock": "Check Stock",
+    "notes": "Tuesday; NO WARRANTY"
+  },
+  {
+    "code": "ASS-01-047",
+    "category": "Electronics",
+    "name": "Earth Star Electric Steam Iron",
+    "marketPrice": 4275,
+    "price": 4275,
+    "delivery": 280,
+    "deliveryNote": "අවම Rs. 280 සිට (තහවුරු කෙරේ)",
+    "stock": "Check Stock",
+    "notes": "Tuesday; NO WARRANTY"
+  },
+  {
+    "code": "ASS-01-048",
+    "category": "Kids",
+    "name": "Building Blocks (30pcs)",
+    "marketPrice": 420,
+    "price": 420,
+    "delivery": 280,
+    "deliveryNote": "අවම Rs. 280 සිට (තහවුරු කෙරේ)",
+    "stock": "Check Stock",
+    "notes": "Tuesday"
+  },
+  {
+    "code": "ASS-01-049",
+    "category": "Kids",
+    "name": "Mini Chef Kitchen Play Set",
+    "marketPrice": 395,
+    "price": 395,
+    "delivery": 280,
+    "deliveryNote": "අවම Rs. 280 සිට (තහවුරු කෙරේ)",
+    "stock": "Check Stock",
+    "notes": "Tuesday"
+  },
+  {
+    "code": "ASS-01-050",
+    "category": "Kids",
+    "name": "Princess Doctor Set",
+    "marketPrice": 595,
+    "price": 595,
+    "delivery": 280,
+    "deliveryNote": "අවම Rs. 280 සිට (තහවුරු කෙරේ)",
+    "stock": "Check Stock",
+    "notes": "Tuesday"
+  },
+  {
+    "code": "ASS-01-051",
+    "category": "Kids",
+    "name": "Kids Doctor Play Set",
+    "marketPrice": 345,
+    "price": 345,
+    "delivery": 280,
+    "deliveryNote": "අවම Rs. 280 සිට (තහවුරු කෙරේ)",
+    "stock": "Check Stock",
+    "notes": "Tuesday"
+  },
+  {
+    "code": "ASS-01-052",
+    "category": "Kids",
+    "name": "Kids Doctor Play Set (Nurse)",
+    "marketPrice": 525,
+    "price": 525,
+    "delivery": 280,
+    "deliveryNote": "අවම Rs. 280 සිට (තහවුරු කෙරේ)",
+    "stock": "Check Stock",
+    "notes": "Tuesday"
+  },
+  {
+    "code": "ASS-01-053",
+    "category": "Jewelry",
+    "name": "Beaded Bracelets (Multi-color)",
+    "marketPrice": 285,
+    "price": 285,
+    "delivery": 280,
+    "deliveryNote": "අවම Rs. 280 සිට (තහවුරු කෙරේ)",
+    "stock": "Check Stock",
+    "notes": "Tuesday; Combo recommended"
+  },
+  {
+    "code": "ASS-01-054",
+    "category": "Fashion",
+    "name": "Emaar Black Watch (w/ adjustment tool)",
+    "marketPrice": 1650,
+    "price": 1650,
+    "delivery": 280,
+    "deliveryNote": "අවම Rs. 280 සිට (තහවුරු කෙරේ)",
+    "stock": "Check Stock",
+    "notes": "Wednesday; NO WARRANTY"
+  },
+  {
+    "code": "ASS-01-055",
+    "category": "Fashion",
+    "name": "Swatch-style Watch",
+    "marketPrice": 1100,
+    "price": 1100,
+    "delivery": 280,
+    "deliveryNote": "අවම Rs. 280 සිට (තහවුරු කෙරේ)",
+    "stock": "Check Stock",
+    "notes": "Wednesday; NO WARRANTY"
+  },
+  {
+    "code": "ASS-01-056",
+    "category": "Jewelry",
+    "name": "Sara Sara Jhumka Earrings",
+    "marketPrice": 345,
+    "price": 345,
+    "delivery": 280,
+    "deliveryNote": "අවම Rs. 280 සිට (තහවුරු කෙරේ)",
+    "stock": "Check Stock",
+    "notes": "Wednesday; Combo recommended"
+  },
+  {
+    "code": "ASS-01-057",
+    "category": "Beauty",
+    "name": "Roushun Aloe Vera 99% Gel (150ml)",
+    "marketPrice": 695,
+    "price": 695,
+    "delivery": 280,
+    "deliveryNote": "අවම Rs. 280 සිට (තහවුරු කෙරේ)",
+    "stock": "Check Stock",
+    "notes": "Wednesday"
+  },
+  {
+    "code": "ASS-01-058",
+    "category": "Beauty",
+    "name": "Vatika Dandruff Guard Hair Cream",
+    "marketPrice": 1275,
+    "price": 1275,
+    "delivery": 280,
+    "deliveryNote": "අවම Rs. 280 සිට (තහවුරු කෙරේ)",
+    "stock": "Check Stock",
+    "notes": "Wednesday"
+  },
+  {
+    "code": "ASS-01-059",
+    "category": "Beauty",
+    "name": "K.Brothers Black Soap Original",
+    "marketPrice": 595,
+    "price": 595,
+    "delivery": 280,
+    "deliveryNote": "අවම Rs. 280 සිට (තහවුරු කෙරේ)",
+    "stock": "Check Stock",
+    "notes": "Wednesday"
+  },
+  {
+    "code": "ASS-01-060",
+    "category": "Home",
+    "name": "Automatic Pop-Up Camping Tent (3-Person)",
+    "marketPrice": 8500,
+    "price": 8500,
+    "delivery": 280,
+    "deliveryNote": "අවම Rs. 280 සිට (තහවුරු කෙරේ)",
+    "stock": "Check Stock",
+    "notes": "Wednesday"
+  },
+  {
+    "code": "ASS-01-061",
+    "category": "Beauty",
+    "name": "Nature Power Papaya Aura Soap",
+    "marketPrice": 700,
+    "price": 700,
+    "delivery": 280,
+    "deliveryNote": "අවම Rs. 280 සිට (තහවුරු කෙරේ)",
+    "stock": "Check Stock",
+    "notes": "Wednesday"
+  },
+  {
+    "code": "ASS-01-062",
+    "category": "Jewelry",
+    "name": "Stainless Steel Earring Set",
+    "marketPrice": 295,
+    "price": 295,
+    "delivery": 280,
+    "deliveryNote": "අවම Rs. 280 සිට (තහවුරු කෙරේ)",
+    "stock": "Check Stock",
+    "notes": "Wednesday; Combo recommended"
+  },
+  {
+    "code": "ASS-01-063",
+    "category": "Beauty",
+    "name": "Eventone-C Cream",
+    "marketPrice": 6295,
+    "price": 6295,
+    "delivery": 320,
+    "deliveryNote": "Rs. 320",
+    "stock": "Check Stock",
+    "notes": "Thursday"
+  },
+  {
+    "code": "ASS-01-064",
+    "category": "Beauty",
+    "name": "Badiee Saffron (1g)",
+    "marketPrice": 1975,
+    "price": 1975,
+    "delivery": 280,
+    "deliveryNote": "Rs. 280",
+    "stock": "Check Stock",
+    "notes": "Thursday"
+  },
+  {
+    "code": "ASS-01-065",
+    "category": "Beauty",
+    "name": "Johnson's Soft Cream",
+    "marketPrice": 1775,
+    "price": 1775,
+    "delivery": 280,
+    "deliveryNote": "Rs. 280",
+    "stock": "Check Stock",
+    "notes": "Thursday"
+  },
+  {
+    "code": "ASS-01-066",
+    "category": "Beauty",
+    "name": "Dhathri Kasthurimanjal Powder",
+    "marketPrice": 595,
+    "price": 595,
+    "delivery": 280,
+    "deliveryNote": "Rs. 280",
+    "stock": "Check Stock",
+    "notes": "Thursday"
+  },
+  {
+    "code": "ASS-01-067",
+    "category": "Beauty",
+    "name": "Dr. Rashel Face Wash Collection",
+    "marketPrice": 1595,
+    "price": 1595,
+    "delivery": 280,
+    "deliveryNote": "Rs. 280",
+    "stock": "Check Stock",
+    "notes": "Thursday"
+  },
+  {
+    "code": "ASS-01-068",
+    "category": "Jewelry",
+    "name": "Pastel/Bow Hair Claw Clips (1pc)",
+    "marketPrice": 220,
+    "price": 220,
+    "delivery": 280,
+    "deliveryNote": "Rs. 280",
+    "stock": "Check Stock",
+    "notes": "Thursday; Combo recommended"
+  },
+  {
+    "code": "ASS-01-069",
+    "category": "Jewelry",
+    "name": "Rectangle Hair Claw Clips (1pc)",
+    "marketPrice": 180,
+    "price": 180,
+    "delivery": 280,
+    "deliveryNote": "Rs. 280",
+    "stock": "Check Stock",
+    "notes": "Thursday; Combo recommended"
+  },
+  {
+    "code": "ASS-01-070",
+    "category": "Kids",
+    "name": "Kids DIY Diamond Painting Kit",
+    "marketPrice": 675,
+    "price": 675,
+    "delivery": 280,
+    "deliveryNote": "Rs. 280",
+    "stock": "Check Stock",
+    "notes": "Thursday"
+  },
+  {
+    "code": "ASS-01-071",
+    "category": "Stationery",
+    "name": "2027 Diary Planner (Orange/Grey)",
+    "marketPrice": 1390,
+    "price": 1390,
+    "delivery": 340,
+    "deliveryNote": "Rs. 340",
+    "stock": "Check Stock",
+    "notes": "Thursday"
+  },
+  {
+    "code": "ASS-01-072",
+    "category": "Stationery",
+    "name": "2027 Daily Planner A5",
+    "marketPrice": 1500,
+    "price": 1090,
+    "delivery": 320,
+    "deliveryNote": "Rs. 320",
+    "stock": "Check Stock",
+    "notes": "Thursday"
+  },
+  {
+    "code": "ASS-01-073",
+    "category": "Stationery",
+    "name": "2027 Diary Planner (Blue/Black)",
+    "marketPrice": 1245,
+    "price": 1245,
+    "delivery": 320,
+    "deliveryNote": "Rs. 320",
+    "stock": "Check Stock",
+    "notes": "Thursday"
+  },
+  {
+    "code": "ASS-01-074",
+    "category": "Stationery",
+    "name": "2027 Note Book A5 Pink",
+    "marketPrice": 1195,
+    "price": 1195,
+    "delivery": 320,
+    "deliveryNote": "Rs. 320",
+    "stock": "Check Stock",
+    "notes": "Thursday"
+  },
+  {
+    "code": "ASS-01-075",
+    "category": "Stationery",
+    "name": "2027 Diary Planner Mint Green",
+    "marketPrice": 1245,
+    "price": 1245,
+    "delivery": 320,
+    "deliveryNote": "Rs. 320",
+    "stock": "Check Stock",
+    "notes": "Thursday"
+  },
+  {
+    "code": "ASS-01-076",
+    "category": "Gifts",
+    "name": "Cadbury Dairy Milk 135g",
+    "marketPrice": 1400,
+    "price": 1400,
+    "delivery": 280,
+    "deliveryNote": "Rs. 280",
+    "stock": "Check Stock",
+    "notes": "Thursday"
+  },
+  {
+    "code": "ASS-01-077",
+    "category": "Stationery",
+    "name": "Plush Notebook",
+    "marketPrice": 945,
+    "price": 945,
+    "delivery": 280,
+    "deliveryNote": "Rs. 280",
+    "stock": "Check Stock",
+    "notes": "Friday"
+  },
+  {
+    "code": "ASS-01-078",
+    "category": "Gifts",
+    "name": "Butterfly Pendant Necklace",
+    "marketPrice": 295,
+    "price": 295,
+    "delivery": 280,
+    "deliveryNote": "Rs. 280",
+    "stock": "Check Stock",
+    "notes": "Friday; Combo recommended"
+  },
+  {
+    "code": "ASS-01-079",
+    "category": "Gifts",
+    "name": "Initial Heart Necklace",
+    "marketPrice": 295,
+    "price": 295,
+    "delivery": 280,
+    "deliveryNote": "Rs. 280",
+    "stock": "Check Stock",
+    "notes": "Friday; Combo recommended"
+  },
+  {
+    "code": "ASS-01-080",
+    "category": "Gifts",
+    "name": "Men's Pendant Chain",
+    "marketPrice": 525,
+    "price": 525,
+    "delivery": 280,
+    "deliveryNote": "Rs. 280",
+    "stock": "Check Stock",
+    "notes": "Friday"
+  },
+  {
+    "code": "ASS-01-081",
+    "category": "Kids",
+    "name": "Dancing & Talking Cactus",
+    "marketPrice": 1295,
+    "price": 1295,
+    "delivery": 320,
+    "deliveryNote": "Rs. 320",
+    "stock": "Check Stock",
+    "notes": "Friday; NO WARRANTY"
+  },
+  {
+    "code": "ASS-01-082",
+    "category": "Kids",
+    "name": "Dancing & Talking Teddy",
+    "marketPrice": 2295,
+    "price": 2295,
+    "delivery": 340,
+    "deliveryNote": "Rs. 340",
+    "stock": "Check Stock",
+    "notes": "Friday; NO WARRANTY"
+  },
+  {
+    "code": "ASS-01-083",
+    "category": "Kids",
+    "name": "Baby Commode Chair",
+    "marketPrice": 1695,
+    "price": 1695,
+    "delivery": 350,
+    "deliveryNote": "Rs. 350",
+    "stock": "Check Stock",
+    "notes": "Friday"
+  },
+  {
+    "code": "ASS-01-084",
+    "category": "Kids",
+    "name": "Kids Shampoo Visor (Crab)",
+    "marketPrice": 945,
+    "price": 945,
+    "delivery": 280,
+    "deliveryNote": "Rs. 280",
+    "stock": "Check Stock",
+    "notes": "Friday"
+  },
+  {
+    "code": "ASS-01-085",
+    "category": "Kids",
+    "name": "Kids Shower Cap Visor",
+    "marketPrice": 959,
+    "price": 959,
+    "delivery": 280,
+    "deliveryNote": "Rs. 280",
+    "stock": "Check Stock",
+    "notes": "Friday"
+  },
+  {
+    "code": "ASS-01-086",
+    "category": "Kids",
+    "name": "Kids Shampoo Hat",
+    "marketPrice": 495,
+    "price": 495,
+    "delivery": 280,
+    "deliveryNote": "Rs. 280",
+    "stock": "Check Stock",
+    "notes": "Friday"
+  },
+  {
+    "code": "ASS-01-087",
+    "category": "Home",
+    "name": "Wooden Flip Calendar",
+    "marketPrice": 1195,
+    "price": 1195,
+    "delivery": 280,
+    "deliveryNote": "Rs. 280",
+    "stock": "Check Stock",
+    "notes": "Friday"
+  },
+  {
+    "code": "ASS-01-088",
+    "category": "Home",
+    "name": "Wooden Calendar Board",
+    "marketPrice": 1295,
+    "price": 1295,
+    "delivery": 280,
+    "deliveryNote": "Rs. 280",
+    "stock": "Check Stock",
+    "notes": "Friday"
+  },
+  {
+    "code": "ASS-01-089",
+    "category": "Kids",
+    "name": "Game House Play Tent",
+    "marketPrice": 5955,
+    "price": 5955,
+    "delivery": 450,
+    "deliveryNote": "Rs. 450",
+    "stock": "Check Stock",
+    "notes": "Friday"
+  },
+  {
+    "code": "ASS-01-090",
+    "category": "Kids",
+    "name": "Castle Play Tent",
+    "marketPrice": 5895,
+    "price": 5895,
+    "delivery": 450,
+    "deliveryNote": "Rs. 450",
+    "stock": "Check Stock",
+    "notes": "Friday"
+  },
+  {
+    "code": "ASS-01-091",
+    "category": "Kids",
+    "name": "Flower Castle Play Tent",
+    "marketPrice": 5495,
+    "price": 5495,
+    "delivery": 450,
+    "deliveryNote": "Rs. 450",
+    "stock": "Check Stock",
+    "notes": "Friday"
+  },
+  {
+    "code": "ASS-01-092",
+    "category": "Kids",
+    "name": "Polkadot 3pc Tent Set",
+    "marketPrice": 6495,
+    "price": 6495,
+    "delivery": 450,
+    "deliveryNote": "Rs. 450",
+    "stock": "Check Stock",
+    "notes": "Friday"
+  }
+];
+
+    const WHATSAPP_NUMBER = '94710397999';
+    const STORAGE_ORDERS_KEY = 'ass_orders_v1';
+    const STORAGE_SCRIPT_KEY = 'ass_script_url_v1';
+    const DEFAULT_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxDeUMJ17lKRFnQquGf09Pax0rtfD8DhBJMXRnE6J820D07T9BSoyXX5eFwUX_PNGmX8Q/exec';
+
+    let catalog = [...DEFAULT_CATALOG];
+    let filteredCatalog = [...catalog];
+    let selectedProduct = catalog.find(p => p.code === 'ASS-01-072') || catalog[0];
+    let currentOrder = null;
+    let uploadedSlipBase64 = '';
+    let uploadedSlipMime = '';
+    let scriptUrl = '';
+
+    // Safe localStorage helpers
+    function lsGet(key, fallback) {
+      try {
+        const val = localStorage.getItem(key);
+        return val ? JSON.parse(val) : fallback;
+      } catch (e) {
+        return fallback;
+      }
+    }
+    function lsSet(key, val) {
+      try {
+        localStorage.setItem(key, JSON.stringify(val));
+      } catch (e) {}
+    }
+
+    function showToast(msg, type = 'info') {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.className = 'fixed bottom-5 left-1/2 -translate-x-1/2 z-50 max-w-sm w-[92%] rounded-xl px-4 py-3 text-sm font-medium shadow-2xl border transition-all duration-200 ';
+      if (type === 'error') {
+        t.className += 'bg-red-950/95 border-red-500/50 text-red-100';
+      } else if (type === 'success') {
+        t.className += 'bg-emerald-950/95 border-emerald-500/50 text-emerald-100';
+      } else {
+        t.className += 'bg-[#1C160F]/95 border-amber-500/50 text-amber-100';
+      }
+      t.classList.remove('hidden');
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => t.classList.add('hidden'), 3400);
+    }
+
+    function copyText(text, label) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast(label + ' Copy කරන ලදී!', 'success')).catch(() => fallbackCopy(text, label));
+      } else {
+        fallbackCopy(text, label);
+      }
+    }
+
+    function fallbackCopy(text, label) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast(label + ' Copy කරන ලදී!', 'success');
+      } catch (e) {
+        showToast('Copy කිරීමට නොහැකි විය.', 'error');
+      }
+      document.body.removeChild(ta);
+    }
+
+    function formatRs(num) {
+      return 'Rs. ' + Number(num || 0).toLocaleString('en-US');
+    }
+
+    // Populate Category Dropdown
+    function populateCategories() {
+      const sel = document.getElementById('categoryFilter');
+      const cats = Array.from(new Set(catalog.map(p => p.category))).sort();
+      sel.innerHTML = '<option value="ALL">සියලුම වර්ග (All)</option>';
+      cats.forEach(c => {
+        const opt = document.createElement('option');
+        opt.value = c;
+        opt.textContent = c;
+        sel.appendChild(opt);
+      });
+    }
+
+    // Filter & Populate Product Dropdown
+    function applyCatalogFilter() {
+      const q = document.getElementById('productSearch').value.trim().toLowerCase();
+      const cat = document.getElementById('categoryFilter').value;
+      filteredCatalog = catalog.filter(p => {
+        const matchCat = (cat === 'ALL' || p.category === cat);
+        const matchQ = !q || p.code.toLowerCase().includes(q) || p.name.toLowerCase().includes(q) || p.category.toLowerCase().includes(q);
+        return matchCat && matchQ;
+      });
+
+      const sel = document.getElementById('productSelect');
+      sel.innerHTML = '';
+      if (filteredCatalog.length === 0) {
+        const opt = document.createElement('option');
+        opt.value = '';
+        opt.textContent = 'ගැලපෙන භාණ්ඩ හමු නොවීය';
+        sel.appendChild(opt);
+        return;
+      }
+
+      filteredCatalog.forEach(p => {
+        const opt = document.createElement('option');
+        opt.value = p.code;
+        opt.textContent = `${p.code} — ${p.name} (${formatRs(p.price)})`;
+        if (selectedProduct && p.code === selectedProduct.code) opt.selected = true;
+        sel.appendChild(opt);
+      });
+
+      if (!filteredCatalog.some(p => selectedProduct && p.code === selectedProduct.code)) {
+        selectedProduct = filteredCatalog[0];
+        sel.value = selectedProduct.code;
+      }
+      renderSelectedProduct();
+    }
+
+    function renderSelectedProduct() {
+      if (!selectedProduct) return;
+      document.getElementById('prodCodeBadge').textContent = selectedProduct.code;
+      document.getElementById('prodCatBadge').textContent = selectedProduct.category;
+      document.getElementById('prodStockBadge').textContent = selectedProduct.stock || 'In Stock';
+      document.getElementById('prodName').textContent = selectedProduct.name;
+      document.getElementById('prodPrice').textContent = formatRs(selectedProduct.price) + '/-';
+
+      const mWrap = document.getElementById('prodMarketPriceWrap');
+      if (selectedProduct.marketPrice && selectedProduct.marketPrice > selectedProduct.price) {
+        mWrap.classList.remove('hidden');
+        document.getElementById('prodMarketPrice').textContent = formatRs(selectedProduct.marketPrice);
+      } else {
+        mWrap.classList.add('hidden');
+      }
+
+      updateTotals();
+    }
+
+    function updateTotals() {
+      if (!selectedProduct) return;
+      let qty = parseInt(document.getElementById('qtyInput').value, 10);
+      if (isNaN(qty) || qty < 1) qty = 1;
+      document.getElementById('qtyInput').value = qty;
+
+      const cod = selectedProduct.price * qty;
+      const deliv = selectedProduct.delivery || 280;
+      const total = cod + deliv;
+
+      document.getElementById('summaryCod').textContent = formatRs(cod);
+      document.getElementById('summaryDelivery').textContent = selectedProduct.deliveryNote && selectedProduct.deliveryNote.includes('අවම')
+        ? formatRs(deliv) + '+'
+        : formatRs(deliv);
+      document.getElementById('summaryTotal').textContent = formatRs(total);
+      document.getElementById('noteCodAmount').textContent = formatRs(cod);
+    }
+
+    function switchStep(step) {
+      const s1 = document.getElementById('step1Section');
+      const s2 = document.getElementById('step2Section');
+      const c1 = document.getElementById('step1Circle');
+      const c2 = document.getElementById('step2Circle');
+      const n1 = document.getElementById('navStep1');
+      const n2 = document.getElementById('navStep2');
+
+      if (step === 2 && currentOrder) {
+        s1.classList.add('hidden');
+        s2.classList.remove('hidden');
+        c1.className = 'w-7 h-7 rounded-full flex items-center justify-center text-xs font-bold shrink-0 bg-emerald-500/20 text-emerald-300 border border-emerald-500/40';
+        c2.className = 'w-7 h-7 rounded-full flex items-center justify-center text-xs font-bold shrink-0 bg-amber-400 text-black';
+        n1.className = 'flex-1 flex items-center gap-2.5 p-2 rounded-xl transition text-left opacity-75 hover:opacity-100';
+        n2.className = 'flex-1 flex items-center gap-2.5 p-2 rounded-xl transition text-left bg-amber-500/10 border border-amber-500/25';
+        renderStep2();
+      } else {
+        s2.classList.add('hidden');
+        s1.classList.remove('hidden');
+        c1.className = 'w-7 h-7 rounded-full flex items-center justify-center text-xs font-bold shrink-0 bg-amber-400 text-black';
+        c2.className = 'w-7 h-7 rounded-full flex items-center justify-center text-xs font-bold shrink-0 bg-white/10 text-slate-400';
+        n1.className = 'flex-1 flex items-center gap-2.5 p-2 rounded-xl transition text-left bg-amber-500/10 border border-amber-500/25';
+        n2.className = 'flex-1 flex items-center gap-2.5 p-2 rounded-xl transition text-left opacity-60';
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function renderStep2() {
+      if (!currentOrder) return;
+      document.getElementById('s2OrderId').textContent = currentOrder.orderId;
+      document.getElementById('s2Code').textContent = currentOrder.code;
+      document.getElementById('s2Qty').textContent = currentOrder.qty;
+      document.getElementById('s2Cod').textContent = formatRs(currentOrder.codAmount);
+      document.getElementById('s2Delivery').textContent = formatRs(currentOrder.deliveryAmount);
+      document.getElementById('s2CustomerLine').textContent = `පාරිභෝගිකයා: ${currentOrder.customerName} (${currentOrder.phone1})`;
+
+      const badge = document.getElementById('s2StatusBadge');
+      if (currentOrder.status === 'Payment Slip Submitted') {
+        badge.textContent = 'Slip ලැබී ඇත ✓';
+        badge.className = 'text-xs font-semibold px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/40';
+      } else {
+        badge.textContent = 'වෙන්කරවා ගැනීම අපේක්ෂිතයි';
+        badge.className = 'text-xs font-semibold px-3 py-1 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/35';
+      }
+    }
+
+    function buildStep2Url(orderId) {
+      const base = window.location.href.split('?')[0].split('#')[0];
+      return `${base}?order=${encodeURIComponent(orderId)}&step=payment`;
+    }
+
+    function openWhatsApp(message) {
+      const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+      window.open(url, '_blank', 'noopener,noreferrer');
+    }
+
+    async function syncCatalogFromSheet(url) {
+      if (!url) return;
+      const syncText = document.getElementById('syncText');
+      syncText.textContent = 'Syncing...';
+      try {
+        const res = await fetch(`${url}?action=products`);
+        const data = await res.json();
+        if (data && data.ok && Array.isArray(data.products) && data.products.length > 0) {
+          catalog = data.products;
+          document.getElementById('catalogCountBadge').textContent = `${catalog.length} Items (Live)`;
+          syncText.textContent = 'Live Sheet Synced';
+          populateCategories();
+          applyCatalogFilter();
+          showToast('Google Sheet දත්ත සජීවීව යාවත්කාලීන විය!', 'success');
+        } else {
+          syncText.textContent = 'Catalog Ready';
+        }
+      } catch (err) {
+        syncText.textContent = 'Offline Catalog Mode';
+        showToast('Sheet වෙත සම්බන්ධ වීමට නොහැකි විය. Local දත්ත භාවිතා වේ.', 'info');
+      }
+    }
+
+    // Event Listeners
+    document.addEventListener('DOMContentLoaded', () => {
+      if (window.lucide) lucide.createIcons();
+
+      scriptUrl = lsGet(STORAGE_SCRIPT_KEY, '') || DEFAULT_SCRIPT_URL;
+      document.getElementById('scriptUrlInput').value = scriptUrl;
+      document.getElementById('catalogCountBadge').textContent = `${catalog.length} Items`;
+
+      populateCategories();
+
+      // Check URL params (?code=ASS-XX-XXX or ?order=ORD-XXXX&step=payment)
+      const params = new URLSearchParams(window.location.search);
+      const codeParam = params.get('code');
+      const orderParam = params.get('order');
+      const stepParam = params.get('step');
+
+      if (codeParam) {
+        const found = catalog.find(p => p.code.toLowerCase() === codeParam.trim().toLowerCase());
+        if (found) selectedProduct = found;
+      }
+
+      applyCatalogFilter();
+
+      if (orderParam && stepParam === 'payment') {
+        const savedOrders = lsGet(STORAGE_ORDERS_KEY, {});
+        if (savedOrders[orderParam]) {
+          currentOrder = savedOrders[orderParam];
+        } else {
+          currentOrder = {
+            orderId: orderParam,
+            code: selectedProduct.code,
+            productName: selectedProduct.name,
+            qty: 1,
+            codAmount: selectedProduct.price,
+            deliveryAmount: selectedProduct.delivery,
+            totalAmount: selectedProduct.price + selectedProduct.delivery,
+            customerName: 'Customer',
+            phone1: '',
+            status: 'Pending Advance Payment'
+          };
+        }
+        switchStep(2);
+      } else {
+        switchStep(1);
+      }
+
+      if (scriptUrl) {
+        syncCatalogFromSheet(scriptUrl);
+      }
+
+      // Filter listeners
+      document.getElementById('productSearch').addEventListener('input', applyCatalogFilter);
+      document.getElementById('categoryFilter').addEventListener('change', applyCatalogFilter);
+      document.getElementById('productSelect').addEventListener('change', (e) => {
+        const found = catalog.find(p => p.code === e.target.value);
+        if (found) {
+          selectedProduct = found;
+          renderSelectedProduct();
+        }
+      });
+
+      // Quantity listeners
+      document.getElementById('qtyMinus').addEventListener('click', () => {
+        const inp = document.getElementById('qtyInput');
+        const val = Math.max(1, (parseInt(inp.value, 10) || 1) - 1);
+        inp.value = val;
+        updateTotals();
+      });
+      document.getElementById('qtyPlus').addEventListener('click', () => {
+        const inp = document.getElementById('qtyInput');
+        const val = Math.min(99, (parseInt(inp.value, 10) || 1) + 1);
+        inp.value = val;
+        updateTotals();
+      });
+      document.getElementById('qtyInput').addEventListener('input', updateTotals);
+
+      // Navigation tabs
+      document.getElementById('navStep1').addEventListener('click', () => switchStep(1));
+      document.getElementById('navStep2').addEventListener('click', () => {
+        if (currentOrder) switchStep(2);
+        else showToast('පළමුව පියවර 1 හි ඇණවුම් විස්තර සම්පූර්ණ කරන්න.', 'info');
+      });
+      document.getElementById('btnBackToStep1').addEventListener('click', () => {
+        try {
+          window.history.replaceState({}, '', window.location.pathname);
+        } catch (e) {}
+        switchStep(1);
+      });
+
+      // Step 1 Submit
+      document.getElementById('orderForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        if (!selectedProduct) return;
+
+        const customerName = document.getElementById('custName').value.trim();
+        const address = document.getElementById('custAddress').value.trim();
+        const phone1 = document.getElementById('custPhone1').value.trim();
+        const phone2 = document.getElementById('custPhone2').value.trim();
+        const qty = Math.max(1, parseInt(document.getElementById('qtyInput').value, 10) || 1);
+
+        if (!customerName || !address || phone1.length < 9) {
+          showToast('කරුණාකර නම, ලිපිනය සහ නිවැරදි දුරකථන අංකයක් ඇතුළත් කරන්න.', 'error');
+          return;
+        }
+
+        const btn = document.getElementById('btnSubmitOrder');
+        btn.disabled = true;
+        btn.classList.add('opacity-70');
+
+        const orderId = 'ORD-' + Math.floor(1000 + Math.random() * 9000);
+        const codAmount = selectedProduct.price * qty;
+        const deliveryAmount = selectedProduct.delivery || 280;
+        const totalAmount = codAmount + deliveryAmount;
+
+        currentOrder = {
+          orderId,
+          code: selectedProduct.code,
+          productName: selectedProduct.name,
+          qty,
+          codAmount,
+          deliveryAmount,
+          totalAmount,
+          customerName,
+          address,
+          phone1,
+          phone2,
+          status: 'Pending Advance Payment',
+          slipUrl: ''
+        };
+
+        // Persist in localStorage & URL
+        const allOrders = lsGet(STORAGE_ORDERS_KEY, {});
+        allOrders[orderId] = currentOrder;
+        lsSet(STORAGE_ORDERS_KEY, allOrders);
+
+        try {
+          window.history.replaceState({}, '', `?order=${encodeURIComponent(orderId)}&step=payment`);
+        } catch (err) {}
+
+        // Send to Apps Script if configured
+        if (scriptUrl) {
+          try {
+            await fetch(scriptUrl, {
+              method: 'POST',
+              mode: 'no-cors',
+              headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+              body: JSON.stringify({ action: 'createOrder', ...currentOrder })
+            });
+          } catch (err) {}
+        }
+
+        btn.disabled = false;
+        btn.classList.remove('opacity-70');
+        showToast(`ඇණවුම (${orderId}) සටහන් විය! දැන් ගෙවීම් පියවර සම්පූර්ණ කරන්න.`, 'success');
+        switchStep(2);
+      });
+
+      // Step 2 WhatsApp notification (Order created)
+      document.getElementById('btnNotifyStep1Wa').addEventListener('click', () => {
+        if (!currentOrder) return;
+        const msg = `🛒 *Asia Supplier Store — නව ඇණවුමක්*\n` +
+          `Order ID: *${currentOrder.orderId}*\n` +
+          `Product Code: ${currentOrder.code}\n` +
+          `Product: ${currentOrder.productName}\n` +
+          `Quantity: ${currentOrder.qty}\n` +
+          `COD Amount: ${formatRs(currentOrder.codAmount)}\n` +
+          `Advance Delivery: ${formatRs(currentOrder.deliveryAmount)}\n` +
+          `Name: ${currentOrder.customerName}\n` +
+          `Phone: ${currentOrder.phone1}${currentOrder.phone2 ? ' / ' + currentOrder.phone2 : ''}\n` +
+          `Address: ${currentOrder.address}\n` +
+          `Payment Link: ${buildStep2Url(currentOrder.orderId)}`;
+        openWhatsApp(msg);
+      });
+
+      // Copy bank details
+      document.getElementById('btnCopyAccNo').addEventListener('click', () => {
+        copyText('92746296', 'ගිණුම් අංකය');
+      });
+      document.getElementById('btnCopyAllBank').addEventListener('click', () => {
+        const text = `Bank: BANK OF CEYLON (BOC)\nBranch: Kurunagala\nName: A.G. PATHUM RANDIKA\nAccount No: 92746296`;
+        copyText(text, 'බැංකු විස්තර');
+      });
+
+      // Slip file upload preview
+      document.getElementById('slipFileInput').addEventListener('change', (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        if (file.size > 5 * 1024 * 1024) {
+          showToast('කරුණාකර 5MB ට අඩු ඡායාරූපයක් තෝරන්න.', 'error');
+          return;
+        }
+        uploadedSlipMime = file.type || 'image/jpeg';
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          uploadedSlipBase64 = ev.target.result;
+          document.getElementById('slipPreviewImg').src = uploadedSlipBase64;
+          document.getElementById('slipFileName').textContent = file.name;
+          document.getElementById('slipPlaceholder').classList.add('hidden');
+          document.getElementById('slipPreviewWrap').classList.remove('hidden');
+        };
+        reader.readAsDataURL(file);
+      });
+
+      // Final Confirm Deposit Button
+      document.getElementById('btnConfirmDeposit').addEventListener('click', async () => {
+        if (!currentOrder) return;
+        const btn = document.getElementById('btnConfirmDeposit');
+        btn.disabled = true;
+        btn.classList.add('opacity-70');
+
+        let slipDriveUrl = currentOrder.slipUrl || '';
+        if (uploadedSlipBase64 && scriptUrl) {
+          showToast('බැංකු රිසිට්පත Google Drive වෙත Upload වෙමින් පවතී...', 'info');
+          try {
+            const res = await fetch(scriptUrl, {
+              method: 'POST',
+              headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+              body: JSON.stringify({
+                action: 'uploadSlip',
+                orderId: currentOrder.orderId,
+                mimeType: uploadedSlipMime,
+                imageBase64: uploadedSlipBase64
+              })
+            });
+            const data = await res.json();
+            if (data && data.ok && data.slipUrl) {
+              slipDriveUrl = data.slipUrl;
+            }
+          } catch (err) {}
+        }
+
+        currentOrder.status = 'Payment Slip Submitted';
+        currentOrder.slipUrl = slipDriveUrl;
+        const allOrders = lsGet(STORAGE_ORDERS_KEY, {});
+        allOrders[currentOrder.orderId] = currentOrder;
+        lsSet(STORAGE_ORDERS_KEY, allOrders);
+        renderStep2();
+
+        btn.disabled = false;
+        btn.classList.remove('opacity-70');
+
+        const slipLine = slipDriveUrl
+          ? `Slip Drive Link: ${slipDriveUrl}`
+          : (uploadedSlipBase64 ? `Slip: (මෙම WhatsApp පණිවිඩය සමඟ Slip ඡායාරූපය එවමි)` : `Slip: (WhatsApp හරහා එවමි)`);
+
+        const waMsg = `✅ *බැංකුවට මුදල් තැන්පත් කරන ලදී*\n` +
+          `Order ID: *${currentOrder.orderId}*\n` +
+          `Product Code: ${currentOrder.code}\n` +
+          `Quantity: ${currentOrder.qty}\n` +
+          `Advance Paid: ${formatRs(currentOrder.deliveryAmount)}\n` +
+          `COD Balance: ${formatRs(currentOrder.codAmount)}\n` +
+          `Customer: ${currentOrder.customerName} (${currentOrder.phone1})\n` +
+          `${slipLine}`;
+
+        showToast('තහවුරු කිරීම සාර්ථකයි! WhatsApp විවෘත වේ...', 'success');
+        openWhatsApp(waMsg);
+      });
+
+      // Settings modal
+      document.getElementById('btnOpenSettings').addEventListener('click', () => {
+        document.getElementById('settingsModal').classList.remove('hidden');
+      });
+      document.getElementById('btnCloseSettings').addEventListener('click', () => {
+        document.getElementById('settingsModal').classList.add('hidden');
+      });
+      document.getElementById('btnSaveScriptUrl').addEventListener('click', () => {
+        const val = document.getElementById('scriptUrlInput').value.trim();
+        scriptUrl = val;
+        lsSet(STORAGE_SCRIPT_KEY, val);
+        document.getElementById('settingsModal').classList.add('hidden');
+        if (val) syncCatalogFromSheet(val);
+        else showToast('URL ඉවත් කරන ලදී.', 'info');
+      });
+      document.getElementById('btnClearScriptUrl').addEventListener('click', () => {
+        document.getElementById('scriptUrlInput').value = DEFAULT_SCRIPT_URL;
+        scriptUrl = DEFAULT_SCRIPT_URL;
+        lsSet(STORAGE_SCRIPT_KEY, '');
+        syncCatalogFromSheet(DEFAULT_SCRIPT_URL);
+        showToast('URL ඉවත් කරන ලදී.', 'info');
+      });
+    });
+  </script>
+</body>
+</html>
