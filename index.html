@@ -169,6 +169,9 @@
 
         <!-- Selected Product Highlight Card -->
         <div id="selectedProductCard" class="rounded-2xl bg-gradient-to-br from-[#1E170F] to-[#110D09] border border-amber-500/30 p-4 space-y-3.5">
+          <div id="prodImageWrap" class="hidden rounded-xl overflow-hidden border border-amber-500/25 bg-[#0B0907] p-1.5">
+            <img id="prodImage" src="" alt="Product Image" class="w-full max-h-80 object-contain rounded-lg mx-auto" />
+          </div>
           <div class="flex flex-wrap items-start justify-between gap-2">
             <div class="space-y-1">
               <div class="flex items-center gap-2 flex-wrap">
@@ -304,8 +307,36 @@
         </div>
       </div>
 
+      <!-- Completed Order Thank-You Card (Shown when Slip already submitted) -->
+      <div id="step2CompletedCard" class="hidden card-surface rounded-2xl p-5 sm:p-6 space-y-4 border-emerald-500/40 text-center">
+        <div class="w-14 h-14 rounded-full bg-emerald-500/20 border border-emerald-500/40 text-emerald-400 flex items-center justify-center mx-auto">
+          <i data-lucide="check-circle-2" class="w-8 h-8"></i>
+        </div>
+        <div class="space-y-1.5">
+          <h3 class="text-lg font-extrabold text-emerald-300">ස්තූතියි! ඔබේ ඇණවුම තහවුරු කර ඇත</h3>
+          <p class="text-sm text-slate-200 leading-relaxed">
+            ඔබ දැනටමත් අපගේ WhatsApp වෙත ඇණවුම් විස්තර සහ රිසිට්පත යොමු කර ඇත. අපගේ නියෝජිතයෙකු ඔබව ඉක්මනින් සම්බන්ධ කරගන්නා තුරු කරුණාකර රැඳී සිටින්න.
+          </p>
+        </div>
+
+        <div class="rounded-xl bg-amber-500/10 border border-amber-500/30 p-4 space-y-3">
+          <p class="text-xs text-amber-200 leading-relaxed">
+            ඔබට කලින් විස්තර ටික WhatsApp හරහා යැවීමට නොහැකි වූයේ නම්, පහත බොත්තම ඔබා නැවත යවන්න:
+          </p>
+          <button id="btnResendCompletedWa" type="button" class="w-full py-3 px-4 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-xs sm:text-sm flex items-center justify-center gap-2 shadow-lg transition">
+            <i data-lucide="message-circle" class="w-4 h-4"></i>
+            <span>WhatsApp වෙත නැවත විස්තර යවන්න</span>
+          </button>
+        </div>
+
+        <button id="btnNewOrderFromCompleted" type="button" class="text-xs text-slate-400 hover:text-amber-300 inline-flex items-center gap-1 pt-1">
+          <i data-lucide="plus-circle" class="w-3.5 h-3.5"></i>
+          <span>නව ඇණවුමක් දමන්න</span>
+        </button>
+      </div>
+
       <!-- Bank Details Card -->
-      <div class="card-surface rounded-2xl p-4 sm:p-5 space-y-4">
+      <div id="bankDetailsCard" class="card-surface rounded-2xl p-4 sm:p-5 space-y-4">
         <div class="flex items-center justify-between gap-2">
           <h3 class="text-sm font-bold text-amber-300 flex items-center gap-2">
             <i data-lucide="landmark" class="w-4 h-4"></i>
@@ -350,7 +381,7 @@
       </div>
 
       <!-- Slip Upload & Final Confirm -->
-      <div class="card-surface rounded-2xl p-4 sm:p-5 space-y-4">
+      <div id="slipUploadCard" class="card-surface rounded-2xl p-4 sm:p-5 space-y-4">
         <h3 class="text-sm font-bold text-amber-300 flex items-center gap-2">
           <i data-lucide="receipt" class="w-4 h-4"></i>
           <span>බැංකු රිසිට්පත (Bank Slip) ඇතුළත් කරන්න</span>
@@ -1565,6 +1596,16 @@
 
     function renderSelectedProduct() {
       if (!selectedProduct) return;
+      const imgWrap = document.getElementById('prodImageWrap');
+      const imgEl = document.getElementById('prodImage');
+      if (selectedProduct.imageUrl) {
+        imgEl.src = selectedProduct.imageUrl;
+        imgEl.alt = selectedProduct.name;
+        imgWrap.classList.remove('hidden');
+      } else {
+        imgEl.src = '';
+        imgWrap.classList.add('hidden');
+      }
       document.getElementById('prodCodeBadge').textContent = selectedProduct.code;
       document.getElementById('prodCatBadge').textContent = selectedProduct.category;
       document.getElementById('prodStockBadge').textContent = selectedProduct.stock || 'In Stock';
@@ -1637,12 +1678,22 @@
       document.getElementById('s2CustomerLine').textContent = `පාරිභෝගිකයා: ${currentOrder.customerName} (${currentOrder.phone1})`;
 
       const badge = document.getElementById('s2StatusBadge');
+      const completedCard = document.getElementById('step2CompletedCard');
+      const bankCard = document.getElementById('bankDetailsCard');
+      const slipCard = document.getElementById('slipUploadCard');
+
       if (currentOrder.status === 'Payment Slip Submitted') {
-        badge.textContent = 'Slip ලැබී ඇත ✓';
+        badge.textContent = 'ඇණවුම තහවුරුයි ✓';
         badge.className = 'text-xs font-semibold px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/40';
+        completedCard.classList.remove('hidden');
+        bankCard.classList.add('hidden');
+        slipCard.classList.add('hidden');
       } else {
         badge.textContent = 'වෙන්කරවා ගැනීම අපේක්ෂිතයි';
         badge.className = 'text-xs font-semibold px-3 py-1 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/35';
+        completedCard.classList.add('hidden');
+        bankCard.classList.remove('hidden');
+        slipCard.classList.remove('hidden');
       }
     }
 
@@ -1775,6 +1826,40 @@
         if (currentOrder) switchStep(2);
         else showToast('පළමුව පියවර 1 හි ඇණවුම් විස්තර සම්පූර්ණ කරන්න.', 'info');
       });
+      function resetToNewOrder() {
+        currentOrder = null;
+        uploadedSlipBase64 = '';
+        uploadedSlipMime = '';
+        document.getElementById('orderForm').reset();
+        document.getElementById('slipPlaceholder').classList.remove('hidden');
+        document.getElementById('slipPreviewWrap').classList.add('hidden');
+        document.getElementById('waFallbackBox').classList.add('hidden');
+        document.getElementById('btnConfirmDepositText').textContent = 'බැංකුවට මුදල් තැන්පත් කරන ලදී';
+        updateTotals();
+        try {
+          window.history.replaceState({}, '', window.location.pathname);
+        } catch (e) {}
+        switchStep(1);
+      }
+
+      document.getElementById('btnNewOrderFromCompleted').addEventListener('click', resetToNewOrder);
+
+      document.getElementById('btnResendCompletedWa').addEventListener('click', () => {
+        if (!currentOrder) return;
+        const slipLine = currentOrder.slipUrl
+          ? `Slip Link: ${currentOrder.slipUrl}`
+          : `Slip: (මෙම WhatsApp පණිවිඩය සමඟ Slip ඡායාරූපය එවමි)`;
+        const waMsg = `✅ *බැංකුවට මුදල් තැන්පත් කරන ලදී*\n` +
+          `Order ID: *${currentOrder.orderId}*\n` +
+          `Product Code: ${currentOrder.code}\n` +
+          `Quantity: ${currentOrder.qty}\n` +
+          `Advance Paid: ${formatRs(currentOrder.deliveryAmount)}\n` +
+          `COD Balance: ${formatRs(currentOrder.codAmount)}\n` +
+          `Customer: ${currentOrder.customerName} (${currentOrder.phone1})\n` +
+          `${slipLine}`;
+        openWhatsApp(waMsg);
+      });
+
       document.getElementById('btnBackToStep1').addEventListener('click', () => {
         currentOrder = null;
         uploadedSlipBase64 = '';
