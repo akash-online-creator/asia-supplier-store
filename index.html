@@ -1314,9 +1314,11 @@
           const img = document.createElement('img');
           img.src = src;
           img.alt = p.name;
-          img.loading = sIdx === 0 ? 'eager' : 'lazy';
-          img.className = 'w-full h-full object-cover absolute inset-0 transition-opacity duration-700 ease-in-out ' + (sIdx === 0 ? 'opacity-100' : 'opacity-0');
-          img.onerror = () => { if (sIdx === 0) img.style.opacity = '0.2'; else img.remove(); };
+          img.loading = 'eager';
+          img.className = 'w-full h-full object-cover absolute inset-0 transition-opacity duration-700 ease-in-out';
+          img.style.opacity = sIdx === 0 ? '1' : '0';
+          img.style.zIndex = sIdx === 0 ? '2' : '1';
+          img.onerror = () => { if (sIdx === 0) img.style.opacity = '0.2'; else img.dataset.broken = '1'; };
           imgBox.appendChild(img);
           slides.push(img);
         });
@@ -1328,21 +1330,19 @@
           imgBox.dataset.carouselCount = String(imgs.length);
           imgBox.dataset.carouselIndex = '0';
           const dotBar = document.createElement('div');
-          dotBar.className = 'absolute bottom-2 left-1/2 -translate-x-1/2 z-10 flex items-center gap-1 px-2 py-1 rounded-full bg-black/45 backdrop-blur-xs';
+          dotBar.className = 'absolute bottom-2 left-1/2 -translate-x-1/2 z-10 flex items-center gap-1 px-2 py-1 rounded-full bg-black/50 backdrop-blur-sm';
           const dots = [];
           imgs.forEach((_, dIdx) => {
             const dot = document.createElement('span');
             dot.className = dIdx === 0
               ? 'h-1.5 w-3 rounded-full bg-amber-300 transition-all duration-300'
-              : 'h-1.5 w-1.5 rounded-full bg-white/65 transition-all duration-300';
+              : 'h-1.5 w-1.5 rounded-full bg-white/70 transition-all duration-300';
             dotBar.appendChild(dot);
             dots.push(dot);
           });
           imgBox.appendChild(dotBar);
           imgBox._slides = slides;
           imgBox._dots = dots;
-          imgBox.addEventListener('mouseenter', () => { imgBox.dataset.paused = '1'; });
-          imgBox.addEventListener('mouseleave', () => { imgBox.dataset.paused = '0'; });
         }
         if (isPopularItem(p)) {
           const popTag = document.createElement('span');
@@ -1420,24 +1420,23 @@
       if (multiBoxes.length > 0) {
         storeCarouselTimer = setInterval(() => {
           multiBoxes.forEach(box => {
-            if (box.dataset.paused === '1') return;
-            const slides = box._slides || [];
+            const slides = (box._slides || []).filter(s => s.dataset.broken !== '1');
             const dots = box._dots || [];
             if (slides.length < 2) return;
             const prevIdx = parseInt(box.dataset.carouselIndex || '0', 10);
             const nextIdx = (prevIdx + 1) % slides.length;
             box.dataset.carouselIndex = String(nextIdx);
             slides.forEach((s, i) => {
-              s.classList.toggle('opacity-100', i === nextIdx);
-              s.classList.toggle('opacity-0', i !== nextIdx);
+              s.style.opacity = i === nextIdx ? '1' : '0';
+              s.style.zIndex = i === nextIdx ? '2' : '1';
             });
             dots.forEach((d, i) => {
               d.className = i === nextIdx
                 ? 'h-1.5 w-3 rounded-full bg-amber-300 transition-all duration-300'
-                : 'h-1.5 w-1.5 rounded-full bg-white/65 transition-all duration-300';
+                : 'h-1.5 w-1.5 rounded-full bg-white/70 transition-all duration-300';
             });
           });
-        }, 3200);
+        }, 2500);
       }
     }
 
@@ -1752,6 +1751,13 @@
                 if (!p.description) p.description = localMatch.description || '';
                 if (typeof p.popular === 'undefined') p.popular = !!localMatch.popular;
                 if (typeof p.isNew === 'undefined') p.isNew = !!localMatch.isNew;
+                const localImgs = getProductImages(localMatch);
+                const sheetImgs = Array.isArray(p.images) ? p.images : [];
+                if (localImgs.length > sheetImgs.length) {
+                  p.images = Array.from(new Set([...sheetImgs, ...localImgs]));
+                  if (!p.imageUrl && p.images[0]) p.imageUrl = p.images[0];
+                  if (!p.imageUrl2 && p.images[1]) p.imageUrl2 = p.images[1];
+                }
               }
               return p;
             });
