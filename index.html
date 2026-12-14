@@ -191,29 +191,42 @@
             </div>
           </div>
 
-          <!-- Quantity & Price Breakdown -->
-          <div class="pt-3 border-t border-white/10 grid grid-cols-1 sm:grid-cols-2 gap-4 items-center">
-            <div class="flex items-center justify-between sm:justify-start gap-3">
-              <span class="text-xs font-semibold text-slate-300">ප්‍රමාණය (Qty):</span>
-              <div class="inline-flex items-center rounded-xl bg-[#0B0907] border border-amber-500/30 p-1">
-                <button id="qtyMinus" type="button" class="w-8 h-8 rounded-lg flex items-center justify-center text-amber-300 hover:bg-amber-500/20 font-bold text-lg">−</button>
-                <input id="qtyInput" type="number" min="1" max="99" value="1" class="w-12 text-center bg-transparent text-sm font-bold text-white focus:outline-none" />
-                <button id="qtyPlus" type="button" class="w-8 h-8 rounded-lg flex items-center justify-center text-amber-300 hover:bg-amber-500/20 font-bold text-lg">+</button>
+          <!-- Quantity & Cart Breakdown -->
+          <div class="pt-3 border-t border-white/10 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <div class="flex items-center gap-3">
+                <span class="text-xs font-semibold text-slate-300">ප්‍රමාණය (Qty):</span>
+                <div class="inline-flex items-center rounded-xl bg-[#0B0907] border border-amber-500/30 p-1">
+                  <button id="qtyMinus" type="button" class="w-8 h-8 rounded-lg flex items-center justify-center text-amber-300 hover:bg-amber-500/20 font-bold text-lg">−</button>
+                  <input id="qtyInput" type="number" min="1" max="99" value="1" class="w-12 text-center bg-transparent text-sm font-bold text-white focus:outline-none" />
+                  <button id="qtyPlus" type="button" class="w-8 h-8 rounded-lg flex items-center justify-center text-amber-300 hover:bg-amber-500/20 font-bold text-lg">+</button>
+                </div>
               </div>
+              <span class="text-[11px] text-emerald-300/90 bg-emerald-500/10 border border-emerald-500/25 px-2.5 py-1 rounded-lg">
+                ✓ ප්‍රධාන ඇණවුමට එක් කර ඇත
+              </span>
             </div>
 
-            <div class="rounded-xl bg-[#0B0907]/80 border border-white/10 p-3 space-y-1.5 text-xs">
-              <div class="flex justify-between">
-                <span class="text-slate-400">භාණ්ඩයේ මිල (COD):</span>
-                <span id="summaryCod" class="font-bold text-white">Rs. 1,090</span>
+            <!-- Multi-Item Order Cart Summary -->
+            <div class="rounded-xl bg-[#0B0907]/90 border border-amber-500/25 p-3.5 space-y-2.5 text-xs">
+              <div class="flex items-center justify-between">
+                <span class="font-bold text-amber-300">ඔබේ ඇණවුම් ලැයිස්තුව (Order Bill)</span>
+                <span id="cartCountBadge" class="text-[11px] px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-200 font-semibold">1 Item</span>
               </div>
-              <div class="flex justify-between">
-                <span class="text-slate-400">Delivery ගාස්තුව (Advance):</span>
-                <span id="summaryDelivery" class="font-bold text-amber-300">Rs. 320</span>
-              </div>
-              <div class="flex justify-between pt-1.5 border-t border-white/10 text-sm">
-                <span class="font-bold text-amber-200">මුළු වටිනාකම (Total):</span>
-                <span id="summaryTotal" class="font-extrabold text-amber-400">Rs. 1,410</span>
+              <div id="cartItemsList" class="space-y-1.5 divide-y divide-white/5"></div>
+              <div class="pt-2 border-t border-white/10 space-y-1">
+                <div class="flex justify-between">
+                  <span class="text-slate-400">භාණ්ඩවල මුළු මිල (COD):</span>
+                  <span id="summaryCod" class="font-bold text-white">Rs. 1,090</span>
+                </div>
+                <div class="flex justify-between">
+                  <span class="text-slate-400">Delivery ගාස්තුව (Advance - එක් පාර්සලයකට):</span>
+                  <span id="summaryDelivery" class="font-bold text-amber-300">Rs. 320</span>
+                </div>
+                <div class="flex justify-between pt-1.5 border-t border-white/10 text-sm">
+                  <span class="font-bold text-amber-200">මුළු වටිනාකම (Grand Total):</span>
+                  <span id="summaryTotal" class="font-extrabold text-amber-400">Rs. 1,410</span>
+                </div>
               </div>
             </div>
           </div>
@@ -262,6 +275,20 @@
           <i data-lucide="arrow-right" class="w-4 h-4"></i>
         </button>
       </form>
+
+      <!-- Visual Upsell / Add More Items Shelf -->
+      <div id="moreItemsSection" class="card-surface rounded-2xl p-4 sm:p-5 space-y-3.5">
+        <div class="flex items-center justify-between gap-2">
+          <div>
+            <h2 class="text-sm font-bold text-amber-300 flex items-center gap-2">
+              <i data-lucide="shopping-bag" class="w-4 h-4"></i>
+              <span>තවත් භාණ්ඩ එක් කරන්න (එකම Delivery ගාස්තුවෙන් ගෙන්වා ගන්න!)</span>
+            </h2>
+            <p class="text-[11px] text-slate-400 mt-0.5">පහත ඕනෑම භාණ්ඩයක් මත <strong>"+ එක් කරන්න"</strong> එබූ විට ඉහත බිල්පතට ස්වයංක්‍රීයව එකතු වේ.</p>
+          </div>
+        </div>
+        <div id="moreItemsGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+      </div>
     </section>
 
     <!-- ==================== STEP 2: BANK PAYMENT & SLIP UPLOAD ==================== -->
@@ -506,6 +533,7 @@
     let catalog = [...DEFAULT_CATALOG];
     let filteredCatalog = [...catalog];
     let selectedProduct = catalog.find(p => p.code === 'ASS-01-072') || catalog[0];
+    let cart = {};
     let currentOrder = null;
     let uploadedSlipBase64 = '';
     let uploadedSlipMime = '';
@@ -620,15 +648,70 @@
       renderSelectedProduct();
     }
 
+    function getProductImageUrl(p) {
+      if (!p) return '';
+      if (p.imageUrl) return p.imageUrl;
+      const m = p.notes ? p.notes.match(/img:([a-zA-Z0-9_-]+)/) : null;
+      const driveId = (m && m[1]) || DRIVE_IMAGE_IDS[p.code];
+      return driveId ? ('https://drive.google.com/thumbnail?id=' + driveId + '&sz=w1000') : ('images/' + p.code + '.jpg');
+    }
+
+    function getCartItems() {
+      const items = [];
+      Object.keys(cart).forEach(code => {
+        const qty = cart[code];
+        const prod = catalog.find(p => p.code === code);
+        if (prod && qty > 0) items.push({ prod, qty });
+      });
+      if (items.length === 0 && selectedProduct) {
+        cart[selectedProduct.code] = 1;
+        items.push({ prod: selectedProduct, qty: 1 });
+      }
+      return items;
+    }
+
+    function getCartTotals() {
+      const items = getCartItems();
+      let cod = 0;
+      let deliv = 280;
+      let totalQty = 0;
+      let hasMinDeliv = false;
+      const codes = [];
+      const names = [];
+      if (items.length > 0) {
+        deliv = Math.max(...items.map(i => i.prod.delivery || 280));
+        items.forEach(({ prod, qty }) => {
+          cod += prod.price * qty;
+          totalQty += qty;
+          codes.push(prod.code + (qty > 1 ? ' x' + qty : ''));
+          names.push(`${prod.name} (x${qty})`);
+          if (prod.deliveryNote && prod.deliveryNote.includes('අවම')) hasMinDeliv = true;
+        });
+      }
+      return {
+        items,
+        cod,
+        deliv,
+        total: cod + deliv,
+        totalQty,
+        hasMinDeliv,
+        codesStr: codes.join(', '),
+        namesStr: names.join(' + ')
+      };
+    }
+
     function renderSelectedProduct() {
       if (!selectedProduct) return;
+      if (!cart[selectedProduct.code]) {
+        cart[selectedProduct.code] = 1;
+      }
+      document.getElementById('qtyInput').value = cart[selectedProduct.code];
+
       const imgWrap = document.getElementById('prodImageWrap');
       const imgEl = document.getElementById('prodImage');
       imgWrap.classList.add('hidden');
       imgEl.alt = selectedProduct.name;
-      const noteImgMatch = selectedProduct.notes ? selectedProduct.notes.match(/img:([a-zA-Z0-9_-]+)/) : null;
-      const driveId = (noteImgMatch && noteImgMatch[1]) || DRIVE_IMAGE_IDS[selectedProduct.code];
-      const primarySrc = selectedProduct.imageUrl || (driveId ? ('https://drive.google.com/thumbnail?id=' + driveId + '&sz=w1000') : ('images/' + selectedProduct.code + '.jpg'));
+      const primarySrc = getProductImageUrl(selectedProduct);
       const fallbackSrc = selectedProduct.code + '.jpg';
       let triedFallback = false;
       imgEl.onload = () => {
@@ -658,6 +741,149 @@
       }
 
       updateTotals();
+      renderMoreItems();
+    }
+
+    function renderCartList(items) {
+      const listEl = document.getElementById('cartItemsList');
+      const countEl = document.getElementById('cartCountBadge');
+      if (!listEl || !countEl) return;
+      countEl.textContent = items.length === 1 ? '1 Item' : `${items.length} Items`;
+      listEl.innerHTML = '';
+
+      items.forEach(({ prod, qty }, idx) => {
+        const row = document.createElement('div');
+        row.className = 'flex items-center justify-between gap-2 py-1.5';
+        const left = document.createElement('div');
+        left.className = 'min-w-0 flex-1';
+        left.innerHTML = `<div class="text-xs font-semibold text-white truncate">${idx + 1}. ${prod.name}</div><div class="text-[11px] text-amber-300/80">${prod.code} • ${formatRs(prod.price)} × ${qty} = <strong class="text-white">${formatRs(prod.price * qty)}</strong></div>`;
+
+        const controls = document.createElement('div');
+        controls.className = 'flex items-center gap-1 shrink-0';
+
+        const btnDec = document.createElement('button');
+        btnDec.type = 'button';
+        btnDec.className = 'w-6 h-6 rounded bg-white/5 hover:bg-amber-500/20 text-amber-300 font-bold text-xs';
+        btnDec.textContent = '−';
+        btnDec.addEventListener('click', () => {
+          if (cart[prod.code] > 1) {
+            cart[prod.code] -= 1;
+          } else if (items.length > 1) {
+            delete cart[prod.code];
+          }
+          if (selectedProduct && prod.code === selectedProduct.code) {
+            document.getElementById('qtyInput').value = cart[prod.code] || 1;
+          }
+          updateTotals();
+          renderMoreItems();
+        });
+
+        const btnInc = document.createElement('button');
+        btnInc.type = 'button';
+        btnInc.className = 'w-6 h-6 rounded bg-white/5 hover:bg-amber-500/20 text-amber-300 font-bold text-xs';
+        btnInc.textContent = '+';
+        btnInc.addEventListener('click', () => {
+          cart[prod.code] = (cart[prod.code] || 0) + 1;
+          if (selectedProduct && prod.code === selectedProduct.code) {
+            document.getElementById('qtyInput').value = cart[prod.code];
+          }
+          updateTotals();
+          renderMoreItems();
+        });
+
+        controls.appendChild(btnDec);
+        controls.appendChild(btnInc);
+
+        if (items.length > 1) {
+          const btnRem = document.createElement('button');
+          btnRem.type = 'button';
+          btnRem.className = 'w-6 h-6 rounded bg-red-500/15 hover:bg-red-500/30 text-red-300 font-bold text-xs ml-0.5';
+          btnRem.textContent = '✕';
+          btnRem.addEventListener('click', () => {
+            delete cart[prod.code];
+            if (selectedProduct && prod.code === selectedProduct.code) {
+              const firstRem = getCartItems()[0];
+              if (firstRem) {
+                selectedProduct = firstRem.prod;
+                document.getElementById('productSelect').value = selectedProduct.code;
+                renderSelectedProduct();
+                return;
+              }
+            }
+            updateTotals();
+            renderMoreItems();
+          });
+          controls.appendChild(btnRem);
+        }
+
+        row.appendChild(left);
+        row.appendChild(controls);
+        listEl.appendChild(row);
+      });
+    }
+
+    function renderMoreItems() {
+      const section = document.getElementById('moreItemsSection');
+      const grid = document.getElementById('moreItemsGrid');
+      if (!section || !grid) return;
+
+      const others = catalog.filter(p => !selectedProduct || p.code !== selectedProduct.code);
+      if (others.length === 0) {
+        section.classList.add('hidden');
+        return;
+      }
+      section.classList.remove('hidden');
+      grid.innerHTML = '';
+
+      others.forEach(p => {
+        const inCartQty = cart[p.code] || 0;
+        const card = document.createElement('div');
+        card.className = 'rounded-xl bg-[#0E0B08] border border-amber-500/20 p-3 flex gap-3 items-center';
+
+        const imgUrl = getProductImageUrl(p);
+        const thumb = document.createElement('img');
+        thumb.src = imgUrl;
+        thumb.alt = p.name;
+        thumb.className = 'w-16 h-16 rounded-lg object-cover border border-amber-500/25 bg-[#070504] shrink-0';
+        thumb.onerror = () => { thumb.style.display = 'none'; };
+
+        const info = document.createElement('div');
+        info.className = 'min-w-0 flex-1 space-y-1';
+        const marketHtml = (p.marketPrice && p.marketPrice > p.price)
+          ? `<span class="text-[10px] text-slate-400 line-through mr-1">${formatRs(p.marketPrice)}</span>`
+          : '';
+        info.innerHTML = `
+          <div class="text-[10px] font-bold text-amber-400">${p.code} • ${p.category}</div>
+          <div class="text-xs font-bold text-white leading-snug line-clamp-2">${p.name}</div>
+          <div class="text-xs font-extrabold text-amber-300">${marketHtml}${formatRs(p.price)}/-</div>
+        `;
+
+        const btnAdd = document.createElement('button');
+        btnAdd.type = 'button';
+        if (inCartQty > 0) {
+          btnAdd.className = 'px-2.5 py-2 rounded-lg bg-emerald-500/20 border border-emerald-500/40 text-emerald-300 text-[11px] font-bold shrink-0 hover:bg-emerald-500/30 transition';
+          btnAdd.textContent = `✓ එක් කළා (${inCartQty})`;
+        } else {
+          btnAdd.className = 'px-2.5 py-2 rounded-lg bg-amber-500/20 border border-amber-500/40 text-amber-200 text-[11px] font-bold shrink-0 hover:bg-amber-500/30 transition';
+          btnAdd.textContent = '+ එක් කරන්න';
+        }
+        btnAdd.addEventListener('click', () => {
+          if (cart[p.code]) {
+            delete cart[p.code];
+            showToast(`${p.name} ලැයිස්තුවෙන් ඉවත් කළා.`, 'info');
+          } else {
+            cart[p.code] = 1;
+            showToast(`${p.name} ඇණවුමට එක් කළා!`, 'success');
+          }
+          updateTotals();
+          renderMoreItems();
+        });
+
+        card.appendChild(thumb);
+        card.appendChild(info);
+        card.appendChild(btnAdd);
+        grid.appendChild(card);
+      });
     }
 
     function updateTotals() {
@@ -665,17 +891,17 @@
       let qty = parseInt(document.getElementById('qtyInput').value, 10);
       if (isNaN(qty) || qty < 1) qty = 1;
       document.getElementById('qtyInput').value = qty;
+      cart[selectedProduct.code] = qty;
 
-      const cod = selectedProduct.price * qty;
-      const deliv = selectedProduct.delivery || 280;
-      const total = cod + deliv;
+      const totals = getCartTotals();
+      renderCartList(totals.items);
 
-      document.getElementById('summaryCod').textContent = formatRs(cod);
-      document.getElementById('summaryDelivery').textContent = selectedProduct.deliveryNote && selectedProduct.deliveryNote.includes('අවම')
-        ? formatRs(deliv) + '+'
-        : formatRs(deliv);
-      document.getElementById('summaryTotal').textContent = formatRs(total);
-      document.getElementById('noteCodAmount').textContent = formatRs(cod);
+      document.getElementById('summaryCod').textContent = formatRs(totals.cod);
+      document.getElementById('summaryDelivery').textContent = totals.hasMinDeliv
+        ? formatRs(totals.deliv) + '+'
+        : formatRs(totals.deliv);
+      document.getElementById('summaryTotal').textContent = formatRs(totals.total);
+      document.getElementById('noteCodAmount').textContent = formatRs(totals.cod);
     }
 
     function switchStep(step) {
@@ -847,6 +1073,7 @@
         const found = catalog.find(p => p.code === e.target.value);
         if (found) {
           selectedProduct = found;
+          if (!cart[found.code]) cart[found.code] = 1;
           renderSelectedProduct();
         }
       });
@@ -874,6 +1101,7 @@
       });
       function resetToNewOrder() {
         currentOrder = null;
+        cart = selectedProduct ? { [selectedProduct.code]: 1 } : {};
         uploadedSlipBase64 = '';
         uploadedSlipMime = '';
         document.getElementById('orderForm').reset();
@@ -908,6 +1136,7 @@
 
       document.getElementById('btnBackToStep1').addEventListener('click', () => {
         currentOrder = null;
+        cart = selectedProduct ? { [selectedProduct.code]: 1 } : {};
         uploadedSlipBase64 = '';
         uploadedSlipMime = '';
         document.getElementById('orderForm').reset();
@@ -935,7 +1164,7 @@
         const address = document.getElementById('custAddress').value.trim();
         const phone1 = document.getElementById('custPhone1').value.trim();
         const phone2 = document.getElementById('custPhone2').value.trim();
-        const qty = Math.max(1, parseInt(document.getElementById('qtyInput').value, 10) || 1);
+        const totals = getCartTotals();
 
         if (!customerName || !address || phone1.length < 9) {
           showToast('කරුණාකර නම, ලිපිනය සහ නිවැරදි දුරකථන අංකයක් ඇතුළත් කරන්න.', 'error');
@@ -948,15 +1177,15 @@
         btn.classList.add('opacity-70');
 
         const orderId = 'ORD-' + Math.floor(1000 + Math.random() * 9000);
-        const codAmount = selectedProduct.price * qty;
-        const deliveryAmount = selectedProduct.delivery || 280;
-        const totalAmount = codAmount + deliveryAmount;
+        const codAmount = totals.cod;
+        const deliveryAmount = totals.deliv;
+        const totalAmount = totals.total;
 
         currentOrder = {
           orderId,
-          code: selectedProduct.code,
-          productName: selectedProduct.name,
-          qty,
+          code: totals.codesStr,
+          productName: totals.namesStr,
+          qty: totals.totalQty,
           codAmount,
           deliveryAmount,
           totalAmount,
