@@ -115,10 +115,63 @@
   </header>
 
   <!-- Main Container -->
-  <main class="max-w-3xl mx-auto px-4 py-5 pb-16 space-y-5">
+  <main class="max-w-3xl mx-auto px-4 py-4 pb-24 space-y-4">
+
+    <!-- Top Mode Switcher: Store Gallery vs Order Checkout -->
+    <div class="grid grid-cols-2 gap-2 p-1 rounded-2xl bg-[#14100B] border border-amber-500/20">
+      <button id="tabStore" type="button" class="py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold flex items-center justify-center gap-2 transition">
+        <i data-lucide="store" class="w-4 h-4"></i>
+        <span>සියලුම භාණ්ඩ (Store)</span>
+      </button>
+      <button id="tabOrder" type="button" class="py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold flex items-center justify-center gap-2 transition">
+        <i data-lucide="shopping-bag" class="w-4 h-4"></i>
+        <span>ඇණවුම (Order)</span>
+        <span id="navCartBadge" class="hidden px-1.5 py-0.5 rounded-full text-[10px] font-extrabold bg-amber-400 text-black">0</span>
+      </button>
+    </div>
+
+    <!-- ==================== STOREFRONT HOME VIEW ==================== -->
+    <section id="storeSection" class="space-y-4 hidden">
+      <!-- Compact Welcome Banner -->
+      <div class="rounded-2xl bg-gradient-to-br from-[#1E170F] to-[#120E0A] border border-amber-500/25 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div class="space-y-1">
+          <div class="text-sm sm:text-base font-bold text-amber-300">✨ අපගේ සියලුම භාණ්ඩ එකම තැනින්</div>
+          <p class="text-xs text-slate-300 leading-relaxed">
+            කැමති භාණ්ඩ කිහිපයක් වුවද තෝරා <strong>එකම පාර්සලයෙන් (Single Delivery)</strong> ගෙන්වා ගන්න. දිවයින පුරා Cash on Delivery!
+          </p>
+        </div>
+        <span id="storeCountBadge" class="self-start sm:self-center shrink-0 text-[11px] font-semibold px-3 py-1 rounded-full bg-amber-500/15 border border-amber-500/30 text-amber-200">
+          3 Items
+        </span>
+      </div>
+
+      <!-- Search, Sort Filter & Category Buttons -->
+      <div class="space-y-2.5">
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+          <div class="sm:col-span-2 relative">
+            <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+            <input id="storeSearchInput" type="text" placeholder="භාණ්ඩයේ නම හෝ Code එක (උදා: ASS-01-072) සොයන්න..." class="w-full bg-[#120E0A] border border-amber-500/25 rounded-xl pl-10 pr-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-amber-400" />
+          </div>
+          <select id="storeSortSelect" class="bg-[#120E0A] border border-amber-500/25 rounded-xl px-3 py-2.5 text-xs sm:text-sm font-semibold text-amber-200 focus:outline-none focus:border-amber-400">
+            <option value="NEWEST">🆕 New Listings (අලුත්ම)</option>
+            <option value="POPULAR">🔥 Popular Items (ජනප්‍රිය)</option>
+            <option value="PRICE_ASC">💰 අඩුම මිල සිට (Low → High)</option>
+            <option value="PRICE_DESC">💎 වැඩිම මිල සිට (High → Low)</option>
+          </select>
+        </div>
+        <div id="storeQuickFilterBar" class="flex flex-wrap gap-1.5"></div>
+        <div id="storeCategoryBar" class="flex flex-wrap gap-1.5"></div>
+      </div>
+
+      <!-- Store Product Gallery Grid -->
+      <div id="storeProductGrid" class="grid grid-cols-2 sm:grid-cols-3 gap-3"></div>
+    </section>
+
+    <!-- ==================== ORDER CHECKOUT VIEW (STEP 1 & 2) ==================== -->
+    <div id="orderWorkflowWrap" class="space-y-5">
 
     <!-- 2-Step Progress Indicator -->
-    <div class="card-surface rounded-2xl p-3 sm:p-4">
+    <div id="stepProgressCard" class="card-surface rounded-2xl p-3 sm:p-4">
       <div class="flex items-center justify-between gap-2">
         <button id="navStep1" type="button" class="flex-1 flex items-center gap-2.5 p-2 rounded-xl transition text-left">
           <span id="step1Circle" class="w-7 h-7 rounded-full flex items-center justify-center text-xs font-bold shrink-0">1</span>
@@ -451,7 +504,60 @@
       </div>
     </section>
 
+    </div><!-- End orderWorkflowWrap -->
+
   </main>
+
+  <!-- Floating Cart Bar (Visible in Store View when cart has items) -->
+  <div id="floatingCartBar" class="hidden fixed bottom-4 left-1/2 -translate-x-1/2 z-30 max-w-md w-[92%] rounded-2xl bg-[#18120B]/95 backdrop-blur-md border border-amber-400/50 shadow-2xl px-4 py-3 flex items-center justify-between gap-3">
+    <div class="min-w-0">
+      <div id="floatingCartCount" class="text-xs font-bold text-amber-300">🛒 භාණ්ඩ 1 ක් තෝරා ඇත</div>
+      <div id="floatingCartTotal" class="text-xs text-white font-semibold truncate">භාණ්ඩ මිල: Rs. 1,090</div>
+    </div>
+    <button id="btnGoToCheckout" type="button" class="gold-btn px-4 py-2 rounded-xl text-xs font-extrabold shrink-0">
+      බිල්පතට යන්න →
+    </button>
+  </div>
+
+  <!-- Product Detail Modal -->
+  <div id="productDetailModal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4">
+    <div class="card-surface rounded-2xl max-w-lg w-full max-h-[90vh] overflow-y-auto p-4 sm:p-5 space-y-4">
+      <div class="flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2 flex-wrap">
+          <span id="detailModalCode" class="text-[11px] font-bold px-2.5 py-0.5 rounded-md bg-amber-500/20 text-amber-300 border border-amber-500/35">ASS-01-072</span>
+          <span id="detailModalCat" class="text-[11px] px-2 py-0.5 rounded-md bg-white/10 text-slate-300">Stationery</span>
+          <span id="detailModalStock" class="text-[11px] px-2 py-0.5 rounded-md bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">In Stock</span>
+        </div>
+        <button id="btnCloseDetailModal" type="button" class="p-1.5 rounded-lg bg-white/5 hover:bg-white/15 text-slate-300 hover:text-white">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+
+      <div class="rounded-xl overflow-hidden border border-amber-500/25 bg-[#0B0907] p-1.5">
+        <img id="detailModalImg" src="" alt="Product" class="w-full max-h-72 object-contain rounded-lg mx-auto" />
+      </div>
+
+      <div class="space-y-2">
+        <h3 id="detailModalTitle" class="text-base sm:text-lg font-bold text-white leading-snug">Product Name</h3>
+        <div class="flex items-baseline gap-2.5 flex-wrap">
+          <span id="detailModalPrice" class="text-xl font-extrabold text-amber-400">Rs. 1,090/-</span>
+          <span id="detailModalMarketPrice" class="text-xs strikethrough-red font-semibold">Rs. 1,500</span>
+          <span id="detailModalDelivery" class="text-[11px] text-slate-400 ml-auto">Delivery: Rs. 320</span>
+        </div>
+      </div>
+
+      <div id="detailModalDesc" class="rounded-xl bg-[#0E0B08] border border-white/10 p-3.5 text-xs text-slate-200 leading-relaxed whitespace-pre-line"></div>
+
+      <div class="grid grid-cols-2 gap-2.5 pt-1">
+        <button id="btnDetailAddCart" type="button" class="py-2.5 px-3 rounded-xl border border-amber-500/40 bg-amber-500/15 hover:bg-amber-500/25 text-amber-200 text-xs font-bold transition">
+          + බිල්පතට එක් කරන්න
+        </button>
+        <button id="btnDetailBuyNow" type="button" class="gold-btn py-2.5 px-3 rounded-xl text-xs font-extrabold transition">
+          ⚡ දැන්ම මිලදී ගන්න
+        </button>
+      </div>
+    </div>
+  </div>
 
   <!-- Settings / Google Sheet Sync Modal -->
   <div id="settingsModal" class="fixed inset-0 z-40 hidden bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
@@ -494,6 +600,7 @@
     "delivery": 320,
     "deliveryNote": "Rs. 320",
     "stock": "In Stock",
+    "description": "✨ උසස් තත්ත්වයේ Hardcover A5 Daily Planner (2027)\n• දිනපතා වැඩකටයුතු, ඉලක්ක සහ සටහන් පිළිවෙලට ලියා තබාගැනීමට ඉතා සුදුසුයි.\n• ලස්සන Dark Green සහ Brown වර්ණවලින් ලබාගත හැක.\n• කාර්යාලයට, පාසලට හෝ තෑග්ගක් ලෙසත් කදිමයි.",
     "notes": "Item #01 | img:1qC6gZFjzPvMSl_lJt3GCgzkyBR4jhmut"
   },
   {
@@ -505,7 +612,9 @@
     "delivery": 280,
     "deliveryNote": "Rs. 280",
     "stock": "In Stock",
-    "notes": "Item #02 | img:1wx2TcmtHT_riWEVgRb2L4UbWLVRKoxHk"
+    "description": "🏡 අලංකාර Home Sweet Home ලී කැලැන්ඩරය (Perpetual Flip Calendar)\n• දිනය සහ මාසය මාරු කරමින් වසර ගණනාවක් භාවිතා කළ හැක.\n• නිවසේ මේසයට, කාර්යාලයට හෝ ආදරණීය තෑග්ගක් ලෙස ඉතා අගනා නිමාවකින් යුක්තයි.",
+    "popular": true,
+    "notes": "Item #02 | Popular | img:1wx2TcmtHT_riWEVgRb2L4UbWLVRKoxHk"
   },
   {
     "code": "ASS-01-041",
@@ -516,7 +625,10 @@
     "delivery": 280,
     "deliveryNote": "Rs. 280 සිට",
     "stock": "In Stock",
-    "notes": "Item #03 | img:127xvjISNU0I8UrSyZra18NBkIY6T3eZf"
+    "description": "🧸 පැටවුන්ට සුව නින්දක් ගෙනෙන Breathing Otter Plush Toy\n• සැබෑ ලෙසම හුස්ම ගන්නා ආකාරයට උදරය ඉහළ පහළ යයි.\n• මෘදු Night Light ආලෝකය සහ සනසවන සුළු සංගීතය (Soothing Music) ඇතුළත්.\n• ඉතා මෘදු, සමට හිතකර රෙදි වර්ගයෙන් නිමවා ඇත.",
+    "popular": true,
+    "isNew": true,
+    "notes": "Item #03 | Popular | img:127xvjISNU0I8UrSyZra18NBkIY6T3eZf"
   }
 ];
 
@@ -540,6 +652,10 @@
     let scriptUrl = '';
     let isSubmittingOrder = false;
     let isSubmittingSlip = false;
+    let activeView = 'store';
+    let storeActiveCategory = 'ALL';
+    let storeSortMode = 'NEWEST';
+    let detailModalProduct = null;
 
     // Safe localStorage helpers
     function lsGet(key, fallback) {
@@ -756,6 +872,10 @@
       if (!listEl || !countEl) return;
       countEl.textContent = items.length === 1 ? '1 Item' : `${items.length} Items`;
       listEl.innerHTML = '';
+      if (items.length === 0) {
+        listEl.innerHTML = '<div class="text-xs text-amber-300/80 py-2">තවමත් භාණ්ඩයක් එක් කර නැත — ඉහත <strong>+ ඇණවුමට එක් කරන්න</strong> හෝ පහළ භාණ්ඩ වලින් තෝරන්න.</div>';
+        return;
+      }
 
       items.forEach(({ prod, qty }, idx) => {
         const row = document.createElement('div');
@@ -892,6 +1012,304 @@
       });
     }
 
+    function getProductDescription(p) {
+      if (!p) return '';
+      if (p.description) return p.description;
+      if (p.notes) {
+        const dm = p.notes.match(/desc:([^|]+)/i);
+        if (dm && dm[1]) return dm[1].trim();
+      }
+      return `✨ ${p.name}\n• උසස් තත්ත්වයේ නිෂ්පාදනයක්.\n• දිවයින පුරා Cash on Delivery පහසුකම සහිතයි.\n• Delivery ගාස්තුව: ${p.deliveryNote || formatRs(p.delivery)}`;
+    }
+
+    function updateNavAndFloatingCart() {
+      const totals = getCartTotals();
+      const count = totals.items.length;
+      const badge = document.getElementById('navCartBadge');
+      const bar = document.getElementById('floatingCartBar');
+      if (badge) {
+        if (count > 0) {
+          badge.textContent = count;
+          badge.classList.remove('hidden');
+        } else {
+          badge.classList.add('hidden');
+        }
+      }
+      if (bar) {
+        if (activeView === 'store' && count > 0) {
+          document.getElementById('floatingCartCount').textContent = `🛒 භාණ්ඩ ${count} ක් තෝරා ඇත`;
+          document.getElementById('floatingCartTotal').textContent = `භාණ්ඩ මිල: ${formatRs(totals.cod)} (+ Delivery)`;
+          bar.classList.remove('hidden');
+        } else {
+          bar.classList.add('hidden');
+        }
+      }
+    }
+
+    function switchMainView(view) {
+      activeView = view;
+      const storeSec = document.getElementById('storeSection');
+      const orderWrap = document.getElementById('orderWorkflowWrap');
+      const tabStore = document.getElementById('tabStore');
+      const tabOrder = document.getElementById('tabOrder');
+
+      if (view === 'store') {
+        storeSec.classList.remove('hidden');
+        orderWrap.classList.add('hidden');
+        tabStore.className = 'py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold flex items-center justify-center gap-2 transition bg-amber-400 text-black shadow-md';
+        tabOrder.className = 'py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold flex items-center justify-center gap-2 transition text-amber-200/80 hover:text-white hover:bg-white/5';
+        renderStoreQuickFilters();
+        renderStoreCategories();
+        renderStoreGrid();
+      } else {
+        storeSec.classList.add('hidden');
+        orderWrap.classList.remove('hidden');
+        tabOrder.className = 'py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold flex items-center justify-center gap-2 transition bg-amber-400 text-black shadow-md';
+        tabStore.className = 'py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold flex items-center justify-center gap-2 transition text-amber-200/80 hover:text-white hover:bg-white/5';
+        renderSelectedProduct();
+      }
+      updateNavAndFloatingCart();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function getItemNumber(p) {
+      if (!p || !p.notes) return 0;
+      const m = p.notes.match(/Item\s*#(\d+)/i);
+      return m ? parseInt(m[1], 10) : 0;
+    }
+
+    function isPopularItem(p) {
+      if (!p) return false;
+      if (p.popular) return true;
+      return !!(p.notes && /popular|hot|trending/i.test(p.notes));
+    }
+
+    function isNewListingItem(p, maxItemNo) {
+      if (!p) return false;
+      if (p.isNew) return true;
+      const no = getItemNumber(p);
+      return maxItemNo > 0 && no >= Math.max(1, maxItemNo - 1);
+    }
+
+    function renderStoreQuickFilters() {
+      const bar = document.getElementById('storeQuickFilterBar');
+      if (!bar) return;
+      const filters = [
+        { id: 'NEWEST', label: '🆕 New Listings' },
+        { id: 'POPULAR', label: '🔥 Popular Items' },
+        { id: 'PRICE_ASC', label: '💰 අඩුම මිල' },
+        { id: 'PRICE_DESC', label: '💎 වැඩිම මිල' }
+      ];
+      bar.innerHTML = '';
+      filters.forEach(f => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        const active = storeSortMode === f.id;
+        btn.className = active
+          ? 'px-3 py-1 rounded-lg text-[11px] font-bold bg-amber-500/25 border border-amber-400 text-amber-200 transition'
+          : 'px-3 py-1 rounded-lg text-[11px] font-medium bg-[#120E0A] border border-white/10 text-slate-300 hover:border-amber-500/40 transition';
+        btn.textContent = f.label;
+        btn.addEventListener('click', () => {
+          storeSortMode = f.id;
+          const sel = document.getElementById('storeSortSelect');
+          if (sel) sel.value = f.id;
+          renderStoreQuickFilters();
+          renderStoreGrid();
+        });
+        bar.appendChild(btn);
+      });
+    }
+
+    function renderStoreCategories() {
+      const bar = document.getElementById('storeCategoryBar');
+      if (!bar) return;
+      const cats = Array.from(new Set(catalog.map(p => p.category))).sort();
+      const allCats = ['ALL', ...cats];
+      bar.innerHTML = '';
+
+      allCats.forEach(c => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        const isActive = storeActiveCategory === c;
+        btn.className = isActive
+          ? 'px-3.5 py-1.5 rounded-full text-xs font-bold bg-amber-400 text-black shadow transition'
+          : 'px-3.5 py-1.5 rounded-full text-xs font-semibold bg-[#15100B] border border-amber-500/25 text-amber-100 hover:border-amber-400/60 transition';
+        btn.textContent = c === 'ALL' ? 'සියලුම භාණ්ඩ' : c;
+        btn.addEventListener('click', () => {
+          storeActiveCategory = c;
+          renderStoreCategories();
+          renderStoreGrid();
+        });
+        bar.appendChild(btn);
+      });
+    }
+
+    function renderStoreGrid() {
+      const grid = document.getElementById('storeProductGrid');
+      const countBadge = document.getElementById('storeCountBadge');
+      if (!grid) return;
+
+      const q = (document.getElementById('storeSearchInput')?.value || '').trim().toLowerCase();
+      const maxItemNo = Math.max(0, ...catalog.map(getItemNumber));
+      let items = catalog.filter(p => {
+        const matchCat = storeActiveCategory === 'ALL' || p.category === storeActiveCategory;
+        const matchQ = !q || p.code.toLowerCase().includes(q) || p.name.toLowerCase().includes(q) || p.category.toLowerCase().includes(q);
+        return matchCat && matchQ;
+      });
+
+      if (storeSortMode === 'POPULAR') {
+        const popOnly = items.filter(isPopularItem);
+        if (popOnly.length > 0) items = popOnly;
+      }
+
+      items = [...items].sort((a, b) => {
+        if (storeSortMode === 'NEWEST') {
+          return getItemNumber(b) - getItemNumber(a);
+        }
+        if (storeSortMode === 'POPULAR') {
+          return (isPopularItem(b) ? 1 : 0) - (isPopularItem(a) ? 1 : 0) || (getItemNumber(b) - getItemNumber(a));
+        }
+        if (storeSortMode === 'PRICE_ASC') {
+          return (a.price || 0) - (b.price || 0);
+        }
+        if (storeSortMode === 'PRICE_DESC') {
+          return (b.price || 0) - (a.price || 0);
+        }
+        return 0;
+      });
+
+      if (countBadge) countBadge.textContent = `${items.length} Items`;
+      grid.innerHTML = '';
+
+      if (items.length === 0) {
+        grid.innerHTML = '<div class="col-span-full text-center py-10 text-xs text-slate-400">ගැලපෙන භාණ්ඩ හමු නොවීය.</div>';
+        return;
+      }
+
+      items.forEach(p => {
+        const inCartQty = cart[p.code] || 0;
+        const card = document.createElement('div');
+        card.className = 'rounded-2xl bg-gradient-to-b from-[#1A140D] to-[#100C08] border border-amber-500/20 overflow-hidden flex flex-col justify-between shadow-lg hover:border-amber-400/50 transition';
+
+        const topClick = document.createElement('div');
+        topClick.className = 'cursor-pointer';
+        topClick.addEventListener('click', () => openProductDetailModal(p));
+
+        const imgBox = document.createElement('div');
+        imgBox.className = 'relative aspect-square bg-[#080604] overflow-hidden';
+        const img = document.createElement('img');
+        img.src = getProductImageUrl(p);
+        img.alt = p.name;
+        img.className = 'w-full h-full object-cover';
+        img.onerror = () => { img.style.opacity = '0.2'; };
+        const codeTag = document.createElement('span');
+        codeTag.className = 'absolute top-2 left-2 text-[10px] font-bold px-2 py-0.5 rounded-md bg-black/75 text-amber-300 border border-amber-500/30';
+        codeTag.textContent = p.code;
+        imgBox.appendChild(img);
+        imgBox.appendChild(codeTag);
+        if (isPopularItem(p)) {
+          const popTag = document.createElement('span');
+          popTag.className = 'absolute top-2 right-2 text-[9px] font-extrabold px-1.5 py-0.5 rounded bg-red-600/90 text-white shadow';
+          popTag.textContent = '🔥 POPULAR';
+          imgBox.appendChild(popTag);
+        } else if (isNewListingItem(p, maxItemNo)) {
+          const newTag = document.createElement('span');
+          newTag.className = 'absolute top-2 right-2 text-[9px] font-extrabold px-1.5 py-0.5 rounded bg-emerald-500/90 text-slate-950 shadow';
+          newTag.textContent = '🆕 NEW';
+          imgBox.appendChild(newTag);
+        }
+
+        const body = document.createElement('div');
+        body.className = 'p-3 space-y-1.5';
+        const marketHtml = (p.marketPrice && p.marketPrice > p.price)
+          ? `<span class="text-[11px] text-slate-400 line-through mr-1.5">${formatRs(p.marketPrice)}</span>`
+          : '';
+        body.innerHTML = `
+          <div class="text-[10px] font-semibold text-amber-300/80">${p.category}</div>
+          <h3 class="text-[13px] font-semibold text-white leading-snug line-clamp-2 min-h-[2.3rem]">${p.name}</h3>
+          <div class="pt-0.5 flex items-baseline flex-wrap">
+            ${marketHtml}
+            <span class="text-sm font-extrabold text-amber-400">${formatRs(p.price)}/-</span>
+          </div>
+        `;
+
+        topClick.appendChild(imgBox);
+        topClick.appendChild(body);
+
+        const actions = document.createElement('div');
+        actions.className = 'px-3 pb-3 pt-1 grid grid-cols-2 gap-1.5';
+
+        const btnInfo = document.createElement('button');
+        btnInfo.type = 'button';
+        btnInfo.className = 'py-1.5 px-2 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 text-slate-200 text-[11px] font-semibold transition';
+        btnInfo.textContent = 'විස්තර';
+        btnInfo.addEventListener('click', () => openProductDetailModal(p));
+
+        const btnCart = document.createElement('button');
+        btnCart.type = 'button';
+        if (inCartQty > 0) {
+          btnCart.className = 'py-1.5 px-2 rounded-lg bg-emerald-500/20 border border-emerald-500/40 text-emerald-300 text-[11px] font-bold transition';
+          btnCart.textContent = '✓ එක් කළා';
+        } else {
+          btnCart.className = 'py-1.5 px-2 rounded-lg bg-amber-500/20 hover:bg-amber-500/30 border border-amber-500/40 text-amber-200 text-[11px] font-bold transition';
+          btnCart.textContent = '+ එක් කරන්න';
+        }
+        btnCart.addEventListener('click', () => {
+          if (cart[p.code]) {
+            delete cart[p.code];
+            showToast(`${p.name} ලැයිස්තුවෙන් ඉවත් කළා.`, 'info');
+          } else {
+            cart[p.code] = 1;
+            selectedProduct = p;
+            showToast(`${p.name} බිල්පතට එක් කළා!`, 'success');
+          }
+          renderStoreGrid();
+          updateNavAndFloatingCart();
+        });
+
+        actions.appendChild(btnInfo);
+        actions.appendChild(btnCart);
+
+        card.appendChild(topClick);
+        card.appendChild(actions);
+        grid.appendChild(card);
+      });
+    }
+
+    function openProductDetailModal(p) {
+      detailModalProduct = p;
+      document.getElementById('detailModalCode').textContent = p.code;
+      document.getElementById('detailModalCat').textContent = p.category;
+      document.getElementById('detailModalStock').textContent = p.stock || 'In Stock';
+      document.getElementById('detailModalImg').src = getProductImageUrl(p);
+      document.getElementById('detailModalTitle').textContent = p.name;
+      document.getElementById('detailModalPrice').textContent = formatRs(p.price) + '/-';
+      const mEl = document.getElementById('detailModalMarketPrice');
+      if (p.marketPrice && p.marketPrice > p.price) {
+        mEl.textContent = formatRs(p.marketPrice);
+        mEl.classList.remove('hidden');
+      } else {
+        mEl.classList.add('hidden');
+      }
+      document.getElementById('detailModalDelivery').textContent = 'Delivery: ' + (p.deliveryNote || formatRs(p.delivery));
+      document.getElementById('detailModalDesc').textContent = getProductDescription(p);
+
+      updateDetailModalAddBtn();
+      document.getElementById('productDetailModal').classList.remove('hidden');
+    }
+
+    function updateDetailModalAddBtn() {
+      const btn = document.getElementById('btnDetailAddCart');
+      if (!btn || !detailModalProduct) return;
+      if (cart[detailModalProduct.code] > 0) {
+        btn.className = 'py-2.5 px-3 rounded-xl border border-emerald-500/40 bg-emerald-500/20 text-emerald-300 text-xs font-bold transition';
+        btn.textContent = '✓ බිල්පතට එක් කළා (ඉවත් කරන්න)';
+      } else {
+        btn.className = 'py-2.5 px-3 rounded-xl border border-amber-500/40 bg-amber-500/15 hover:bg-amber-500/25 text-amber-200 text-xs font-bold transition';
+        btn.textContent = '+ බිල්පතට එක් කරන්න';
+      }
+    }
+
     function updateTotals() {
       if (!selectedProduct) return;
       let qty = parseInt(document.getElementById('qtyInput').value, 10);
@@ -911,6 +1329,7 @@
         : formatRs(totals.deliv);
       document.getElementById('summaryTotal').textContent = formatRs(totals.total);
       document.getElementById('noteCodAmount').textContent = formatRs(totals.cod);
+      updateNavAndFloatingCart();
     }
 
     function switchStep(step) {
@@ -1015,6 +1434,8 @@
           syncText.textContent = 'Live Sheet Synced';
           populateCategories();
           applyCatalogFilter();
+          renderStoreCategories();
+          renderStoreGrid();
           showToast('Google Sheet දත්ත සජීවීව යාවත්කාලීන විය!', 'success');
         } else {
           syncText.textContent = 'Catalog Ready';
@@ -1043,10 +1464,15 @@
 
       if (codeParam) {
         const found = catalog.find(p => p.code.toLowerCase() === codeParam.trim().toLowerCase());
-        if (found) selectedProduct = found;
+        if (found) {
+          selectedProduct = found;
+          cart[found.code] = 1;
+        }
       }
 
       applyCatalogFilter();
+      renderStoreCategories();
+      renderStoreGrid();
 
       if (orderParam && stepParam === 'payment') {
         const savedOrders = lsGet(STORAGE_ORDERS_KEY, {});
@@ -1066,10 +1492,72 @@
             status: 'Pending Advance Payment'
           };
         }
+        switchMainView('order');
         switchStep(2);
+      } else if (codeParam) {
+        switchMainView('order');
+        switchStep(1);
       } else {
+        switchMainView('store');
         switchStep(1);
       }
+
+      // Storefront & Modal Event Listeners
+      document.getElementById('tabStore').addEventListener('click', () => switchMainView('store'));
+      document.getElementById('tabOrder').addEventListener('click', () => {
+        if (Object.keys(cart).length === 0 && selectedProduct) {
+          // keep cart empty until user clicks add, or show preview
+        }
+        switchMainView('order');
+      });
+      document.getElementById('storeSearchInput').addEventListener('input', renderStoreGrid);
+      document.getElementById('storeSortSelect').addEventListener('change', (e) => {
+        storeSortMode = e.target.value;
+        renderStoreQuickFilters();
+        renderStoreGrid();
+      });
+      document.getElementById('btnGoToCheckout').addEventListener('click', () => {
+        const items = getCartItems();
+        if (items.length > 0) {
+          selectedProduct = items[0].prod;
+          document.getElementById('productSelect').value = selectedProduct.code;
+        }
+        switchMainView('order');
+        switchStep(1);
+      });
+      document.getElementById('btnCloseDetailModal').addEventListener('click', () => {
+        document.getElementById('productDetailModal').classList.add('hidden');
+      });
+      document.getElementById('productDetailModal').addEventListener('click', (e) => {
+        if (e.target.id === 'productDetailModal') {
+          document.getElementById('productDetailModal').classList.add('hidden');
+        }
+      });
+      document.getElementById('btnDetailAddCart').addEventListener('click', () => {
+        if (!detailModalProduct) return;
+        if (cart[detailModalProduct.code]) {
+          delete cart[detailModalProduct.code];
+          showToast(`${detailModalProduct.name} ලැයිස්තුවෙන් ඉවත් කළා.`, 'info');
+        } else {
+          cart[detailModalProduct.code] = 1;
+          selectedProduct = detailModalProduct;
+          showToast(`${detailModalProduct.name} බිල්පතට එක් කළා!`, 'success');
+        }
+        updateDetailModalAddBtn();
+        renderStoreGrid();
+        updateNavAndFloatingCart();
+      });
+      document.getElementById('btnDetailBuyNow').addEventListener('click', () => {
+        if (!detailModalProduct) return;
+        if (!cart[detailModalProduct.code]) {
+          cart[detailModalProduct.code] = 1;
+        }
+        selectedProduct = detailModalProduct;
+        document.getElementById('productSelect').value = selectedProduct.code;
+        document.getElementById('productDetailModal').classList.add('hidden');
+        switchMainView('order');
+        switchStep(1);
+      });
 
       if (scriptUrl) {
         syncCatalogFromSheet(scriptUrl);
