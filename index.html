@@ -902,8 +902,8 @@
     "code": "ASS-01-041",
     "category": "Kids",
     "name": "Soothing Sleep Buddy Breathing Plush Toy",
-    "marketPrice": 1895,
-    "price": 1895,
+    "marketPrice": 2200,
+    "price": 1690,
     "delivery": 280,
     "deliveryNote": "අවම Rs. 280 සිට (තහවුරු කෙරේ)",
     "stock": "Check Stock",
@@ -1408,8 +1408,8 @@
     "code": "ASS-01-087",
     "category": "Home",
     "name": "Wooden Flip Calendar",
-    "marketPrice": 1195,
-    "price": 1195,
+    "marketPrice": 1990,
+    "price": 1150,
     "delivery": 280,
     "deliveryNote": "Rs. 280",
     "stock": "Check Stock",
@@ -1476,6 +1476,11 @@
     const STORAGE_ORDERS_KEY = 'ass_orders_v1';
     const STORAGE_SCRIPT_KEY = 'ass_script_url_v1';
     const DEFAULT_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxDeUMJ17lKRFnQquGf09Pax0rtfD8DhBJMXRnE6J820D07T9BSoyXX5eFwUX_PNGmX8Q/exec';
+    const DRIVE_IMAGE_IDS = {
+      'ASS-01-072': '1qC6gZFjzPvMSl_lJt3GCgzkyBR4jhmut',
+      'ASS-01-087': '1wx2TcmtHT_riWEVgRb2L4UbWLVRKoxHk',
+      'ASS-01-041': '127xvjISNU0I8UrSyZra18NBkIY6T3eZf'
+    };
 
     let catalog = [...DEFAULT_CATALOG];
     let filteredCatalog = [...catalog];
@@ -1600,7 +1605,8 @@
       const imgEl = document.getElementById('prodImage');
       imgWrap.classList.add('hidden');
       imgEl.alt = selectedProduct.name;
-      const primarySrc = selectedProduct.imageUrl || ('images/' + selectedProduct.code + '.jpg');
+      const driveId = DRIVE_IMAGE_IDS[selectedProduct.code];
+      const primarySrc = selectedProduct.imageUrl || (driveId ? ('https://drive.google.com/thumbnail?id=' + driveId + '&sz=w1000') : ('images/' + selectedProduct.code + '.jpg'));
       const fallbackSrc = selectedProduct.code + '.jpg';
       let triedFallback = false;
       imgEl.onload = () => {
