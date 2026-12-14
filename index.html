@@ -1480,9 +1480,21 @@
           const liveItems = data.products.filter(p => p.notes && /(item\s*#|live|published)/i.test(p.notes));
           if (liveItems.length > 0) {
             catalog = liveItems.map(p => {
+              const localMatch = DEFAULT_CATALOG.find(d => d.code.toUpperCase() === p.code.toUpperCase());
               const m = p.notes.match(/img:([a-zA-Z0-9_-]+)/);
               if (m && !p.imageUrl) {
                 p.imageUrl = 'https://drive.google.com/thumbnail?id=' + m[1] + '&sz=w1000';
+              }
+              const mkt = p.notes.match(/mkt:(\d+)/i);
+              if (mkt) {
+                p.marketPrice = Number(mkt[1]);
+              } else if (localMatch && localMatch.marketPrice) {
+                p.marketPrice = localMatch.marketPrice;
+              }
+              if (localMatch) {
+                if (!p.description) p.description = localMatch.description || '';
+                if (typeof p.popular === 'undefined') p.popular = !!localMatch.popular;
+                if (typeof p.isNew === 'undefined') p.isNew = !!localMatch.isNew;
               }
               return p;
             });
