@@ -21,31 +21,32 @@
 
     body {
       font-family: 'Inter', 'Noto Sans Sinhala', system-ui, -apple-system, sans-serif;
-      background: radial-gradient(circle at top center, #261C0E 0%, #0B0907 55%, #050403 100%);
-      color: #F8FAFC;
+      background: linear-gradient(180deg, #E8F4FA 0%, #F4F9FC 45%, #F8FAFC 100%);
+      color: #0F172A;
       min-height: 100vh;
     }
 
     .gold-gradient-text {
-      background: linear-gradient(135deg, #FDE68A 0%, #D4AF37 50%, #B45309 100%);
+      background: linear-gradient(135deg, #0F2942 0%, #1E3A5F 60%, #B45309 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
     }
 
     .gold-border {
-      border: 1px solid rgba(212, 175, 55, 0.28);
+      border: 1px solid rgba(15, 41, 66, 0.18);
     }
 
     .gold-btn {
-      background: linear-gradient(135deg, #F59E0B 0%, #D4AF37 50%, #B45309 100%);
-      color: #0B0907;
+      background: linear-gradient(135deg, #0F2942 0%, #1E3A5F 100%);
+      color: #FDE68A;
       font-weight: 700;
+      border: 1px solid rgba(212, 175, 55, 0.5);
       transition: transform 0.15s ease, box-shadow 0.15s ease;
     }
 
     .gold-btn:hover {
       transform: translateY(-1px);
-      box-shadow: 0 8px 24px rgba(212, 175, 55, 0.35);
+      box-shadow: 0 8px 20px rgba(15, 41, 66, 0.28);
     }
 
     .gold-btn:active {
@@ -53,16 +54,16 @@
     }
 
     .card-surface {
-      background: rgba(22, 18, 13, 0.92);
+      background: rgba(255, 255, 255, 0.96);
       backdrop-filter: blur(12px);
-      border: 1px solid rgba(212, 175, 55, 0.22);
-      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55);
+      border: 1px solid #CBD5E1;
+      box-shadow: 0 10px 28px -10px rgba(15, 41, 66, 0.12);
     }
 
     .strikethrough-red {
       position: relative;
       display: inline-block;
-      color: #94A3B8;
+      color: #64748B;
     }
 
     .strikethrough-red::after {
@@ -79,7 +80,7 @@
 
     /* Custom subtle scrollbar */
     ::-webkit-scrollbar { width: 6px; height: 6px; }
-    ::-webkit-scrollbar-track { background: #0B0907; }
+    ::-webkit-scrollbar-track { background: #E8F4FA; }
     ::-webkit-scrollbar-thumb { background: rgba(212, 175, 55, 0.35); border-radius: 9999px; }
   </style>
 </head>
@@ -89,7 +90,7 @@
   <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 hidden max-w-sm w-[92%] rounded-xl px-4 py-3 text-sm font-medium shadow-2xl border transition-all duration-200"></div>
 
   <!-- Top Header -->
-  <header class="sticky top-0 z-30 border-b border-amber-500/20 bg-[#0B0907]/90 backdrop-blur-md">
+  <header class="sticky top-0 z-30 border-b border-slate-200 bg-white/95 backdrop-blur-md shadow-sm">
     <div class="max-w-3xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
       <div class="flex items-center gap-3 min-w-0">
         <!-- Brand Logo -->
@@ -98,12 +99,12 @@
         </div>
         <div class="min-w-0">
           <h1 class="text-base sm:text-lg font-extrabold tracking-tight gold-gradient-text truncate">ASIA SUPPLIER STORE</h1>
-          <p class="text-[11px] text-amber-200/70 truncate">Islandwide Cash on Delivery • විශ්වාසනීය සේවාව</p>
+          <p class="text-[11px] text-slate-600 truncate font-medium">Islandwide Cash on Delivery • විශ්වාසනීය සේවාව</p>
         </div>
       </div>
 
       <div class="flex items-center gap-2 shrink-0">
-        <span id="syncBadge" class="hidden sm:inline-flex items-center gap-1.5 text-[11px] px-2.5 py-1 rounded-full bg-amber-500/10 border border-amber-500/25 text-amber-300">
+        <span id="syncBadge" class="hidden sm:inline-flex items-center gap-1.5 text-[11px] px-2.5 py-1 rounded-full bg-sky-50 border border-sky-200 text-slate-700">
           <span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span>
           <span id="syncText">Catalog Ready</span>
         </span>
@@ -116,7 +117,7 @@
   <main class="max-w-3xl mx-auto px-4 py-4 pb-24 space-y-4">
 
     <!-- Top Mode Switcher: Store Gallery vs Order Checkout -->
-    <div class="grid grid-cols-2 gap-2 p-1 rounded-2xl bg-[#14100B] border border-amber-500/20">
+    <div class="grid grid-cols-2 gap-2 p-1 rounded-2xl bg-white border border-slate-200 shadow-sm">
       <button id="tabStore" type="button" class="py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold flex items-center justify-center gap-2 transition">
         <i data-lucide="store" class="w-4 h-4"></i>
         <span>සියලුම භාණ්ඩ (Store)</span>
@@ -136,10 +137,10 @@
       <div class="space-y-2.5">
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
           <div class="sm:col-span-2 relative">
-            <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
-            <input id="storeSearchInput" type="text" placeholder="භාණ්ඩයේ නම හෝ Code එක (උදා: ASS-01-072) සොයන්න..." class="w-full bg-[#120E0A] border border-amber-500/25 rounded-xl pl-10 pr-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-amber-400" />
+            <i data-lucide="search" class="w-4 h-4 text-slate-600 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+            <input id="storeSearchInput" type="text" placeholder="භාණ්ඩයේ නම හෝ Code එක (උදා: ASS-01-072) සොයන්න..." class="w-full bg-white border border-slate-300 rounded-xl shadow-sm pl-10 pr-3.5 py-2.5 text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:border-amber-400" />
           </div>
-          <select id="storeSortSelect" class="bg-[#120E0A] border border-amber-500/25 rounded-xl px-3 py-2.5 text-xs sm:text-sm font-semibold text-amber-200 focus:outline-none focus:border-amber-400">
+          <select id="storeSortSelect" class="bg-white border border-slate-300 rounded-xl shadow-sm px-3 py-2.5 text-xs sm:text-sm font-semibold text-slate-800 focus:outline-none focus:border-amber-400">
             <option value="NEWEST">🆕 New Listings (අලුත්ම)</option>
             <option value="POPULAR">🔥 Popular Items (ජනප්‍රිය)</option>
             <option value="PRICE_ASC">💰 අඩුම මිල සිට (Low → High)</option>
@@ -164,7 +165,7 @@
           <span id="step1Circle" class="w-7 h-7 rounded-full flex items-center justify-center text-xs font-bold shrink-0">1</span>
           <div class="min-w-0">
             <div class="text-xs font-bold truncate">පියවර 1: ඇණවුම් විස්තර</div>
-            <div class="text-[11px] text-slate-400 truncate">භාණ්ඩය සහ ලිපිනය</div>
+            <div class="text-[11px] text-slate-600 truncate">භාණ්ඩය සහ ලිපිනය</div>
           </div>
         </button>
 
@@ -174,7 +175,7 @@
           <span id="step2Circle" class="w-7 h-7 rounded-full flex items-center justify-center text-xs font-bold shrink-0">2</span>
           <div class="min-w-0">
             <div class="text-xs font-bold truncate">පියවර 2: වෙන්කරවා ගැනීම</div>
-            <div class="text-[11px] text-slate-400 truncate">Delivery ගාස්තුව & Slip</div>
+            <div class="text-[11px] text-slate-600 truncate">Delivery ගාස්තුව & Slip</div>
           </div>
         </button>
       </div>
@@ -186,60 +187,60 @@
       <!-- Product Picker / Search -->
       <div class="card-surface rounded-2xl p-4 sm:p-5 space-y-4">
         <div class="flex flex-wrap items-center justify-between gap-2">
-          <h2 class="text-sm font-bold text-amber-300 flex items-center gap-2">
+          <h2 class="text-sm font-bold text-[#0F2942] flex items-center gap-2">
             <i data-lucide="package-search" class="w-4 h-4"></i>
             <span>භාණ්ඩය තෝරන්න (Product Selection)</span>
           </h2>
-          <span id="catalogCountBadge" class="text-[11px] text-slate-400 bg-white/5 px-2.5 py-0.5 rounded-full">92 Items</span>
+          <span id="catalogCountBadge" class="text-[11px] text-slate-600 bg-slate-100 px-2.5 py-0.5 rounded-full">92 Items</span>
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
           <div class="sm:col-span-2 relative">
-            <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"></i>
-            <input id="productSearch" type="text" placeholder="ASS Code (උදා: ASS-01-072) හෝ නම සොයන්න..." class="w-full bg-[#0E0B08] border border-amber-500/25 rounded-xl pl-9 pr-3 py-2.5 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-amber-400" />
+            <i data-lucide="search" class="w-4 h-4 text-slate-600 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+            <input id="productSearch" type="text" placeholder="ASS Code (උදා: ASS-01-072) හෝ නම සොයන්න..." class="w-full bg-slate-50 border border-slate-300 rounded-xl pl-9 pr-3 py-2.5 text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:border-amber-400" />
           </div>
-          <select id="categoryFilter" class="bg-[#0E0B08] border border-amber-500/25 rounded-xl px-3 py-2.5 text-sm text-white focus:outline-none focus:border-amber-400">
+          <select id="categoryFilter" class="bg-slate-50 border border-slate-300 rounded-xl px-3 py-2.5 text-sm text-slate-900 focus:outline-none focus:border-amber-400">
             <option value="ALL">සියලුම වර්ග (All)</option>
           </select>
         </div>
 
         <!-- Dropdown / Quick Select List -->
-        <select id="productSelect" class="w-full bg-[#120E0A] border border-amber-500/35 rounded-xl px-3.5 py-2.5 text-sm font-medium text-amber-100 focus:outline-none focus:border-amber-400">
+        <select id="productSelect" class="w-full bg-white border border-slate-300 rounded-xl px-3.5 py-2.5 text-sm font-semibold text-slate-900 focus:outline-none focus:border-amber-400">
         </select>
 
         <!-- Selected Product Highlight Card -->
-        <div id="selectedProductCard" class="rounded-2xl bg-gradient-to-br from-[#1E170F] to-[#110D09] border border-amber-500/30 p-4 space-y-3.5">
-          <div id="prodImageWrap" class="hidden rounded-xl overflow-hidden border border-amber-500/25 bg-[#0B0907] p-1.5">
+        <div id="selectedProductCard" class="rounded-2xl bg-gradient-to-br from-[#F0F7FB] to-white border border-sky-200 p-4 space-y-3.5">
+          <div id="prodImageWrap" class="hidden rounded-xl overflow-hidden border border-amber-500/25 bg-white p-1.5">
             <img id="prodImage" src="" alt="Product Image" class="w-full max-h-80 object-contain rounded-lg mx-auto" />
           </div>
           <div class="flex flex-wrap items-start justify-between gap-2">
             <div class="space-y-1">
               <div class="flex items-center gap-2 flex-wrap">
-                <span id="prodCodeBadge" class="text-xs font-extrabold tracking-wider px-2.5 py-0.5 rounded-md bg-amber-500/20 text-amber-300 border border-amber-500/40">ASS-01-072</span>
-                <span id="prodCatBadge" class="text-[11px] px-2 py-0.5 rounded-md bg-white/5 text-slate-300">Stationery</span>
-                <span id="prodStockBadge" class="text-[11px] px-2 py-0.5 rounded-md bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">In Stock</span>
+                <span id="prodCodeBadge" class="text-xs font-extrabold tracking-wider px-2.5 py-0.5 rounded-md bg-amber-500/20 text-[#0F2942] border border-amber-500/40">ASS-01-072</span>
+                <span id="prodCatBadge" class="text-[11px] px-2 py-0.5 rounded-md bg-slate-100 text-slate-700">Stationery</span>
+                <span id="prodStockBadge" class="text-[11px] px-2 py-0.5 rounded-md bg-emerald-50 text-emerald-700 border border-emerald-300">In Stock</span>
               </div>
-              <h3 id="prodName" class="text-lg font-bold text-white leading-snug">2027 Daily Planner A5</h3>
+              <h3 id="prodName" class="text-lg font-bold text-slate-900 leading-snug">2027 Daily Planner A5</h3>
             </div>
 
             <div class="text-right">
               <div id="prodMarketPriceWrap" class="text-xs mb-0.5">
-                <span class="text-slate-400 mr-1">සාමාන්‍ය මිල:</span>
+                <span class="text-slate-600 mr-1">සාමාන්‍ය මිල:</span>
                 <span id="prodMarketPrice" class="strikethrough-red font-semibold">Rs. 1,500</span>
               </div>
-              <div class="text-2xl font-extrabold text-amber-400" id="prodPrice">Rs. 1,090/-</div>
+              <div class="text-2xl font-extrabold text-[#B45309]" id="prodPrice">Rs. 1,090/-</div>
             </div>
           </div>
 
           <!-- Quantity & Cart Breakdown -->
-          <div class="pt-3 border-t border-white/10 space-y-3">
+          <div class="pt-3 border-t border-slate-200 space-y-3">
             <div class="flex flex-wrap items-center justify-between gap-3">
               <div class="flex items-center gap-3">
-                <span class="text-xs font-semibold text-slate-300">ප්‍රමාණය (Qty):</span>
-                <div class="inline-flex items-center rounded-xl bg-[#0B0907] border border-amber-500/30 p-1">
-                  <button id="qtyMinus" type="button" class="w-8 h-8 rounded-lg flex items-center justify-center text-amber-300 hover:bg-amber-500/20 font-bold text-lg">−</button>
-                  <input id="qtyInput" type="number" min="1" max="99" value="1" class="w-12 text-center bg-transparent text-sm font-bold text-white focus:outline-none" />
-                  <button id="qtyPlus" type="button" class="w-8 h-8 rounded-lg flex items-center justify-center text-amber-300 hover:bg-amber-500/20 font-bold text-lg">+</button>
+                <span class="text-xs font-semibold text-slate-700">ප්‍රමාණය (Qty):</span>
+                <div class="inline-flex items-center rounded-xl bg-white border border-slate-300 p-1">
+                  <button id="qtyMinus" type="button" class="w-8 h-8 rounded-lg flex items-center justify-center text-[#0F2942] hover:bg-amber-500/20 font-bold text-lg">−</button>
+                  <input id="qtyInput" type="number" min="1" max="99" value="1" class="w-12 text-center bg-transparent text-sm font-bold text-slate-900 focus:outline-none" />
+                  <button id="qtyPlus" type="button" class="w-8 h-8 rounded-lg flex items-center justify-center text-[#0F2942] hover:bg-amber-500/20 font-bold text-lg">+</button>
                 </div>
               </div>
               <button id="btnAddSelectedToCart" type="button" class="text-[11px] font-bold px-3 py-1.5 rounded-lg transition border bg-emerald-500/15 border-emerald-500/35 text-emerald-300 hover:bg-emerald-500/25">
@@ -248,24 +249,24 @@
             </div>
 
             <!-- Multi-Item Order Cart Summary -->
-            <div class="rounded-xl bg-[#0B0907]/90 border border-amber-500/25 p-3.5 space-y-2.5 text-xs">
+            <div class="rounded-xl bg-slate-50 border border-slate-200 p-3.5 space-y-2.5 text-xs">
               <div class="flex items-center justify-between">
-                <span class="font-bold text-amber-300">ඔබේ ඇණවුම් ලැයිස්තුව (Order Bill)</span>
-                <span id="cartCountBadge" class="text-[11px] px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-200 font-semibold">1 Item</span>
+                <span class="font-bold text-[#0F2942]">ඔබේ ඇණවුම් ලැයිස්තුව (Order Bill)</span>
+                <span id="cartCountBadge" class="text-[11px] px-2 py-0.5 rounded-full bg-amber-500/20 text-slate-800 font-semibold">1 Item</span>
               </div>
-              <div id="cartItemsList" class="space-y-1.5 divide-y divide-white/5"></div>
-              <div class="pt-2 border-t border-white/10 space-y-1">
+              <div id="cartItemsList" class="space-y-1.5 divide-y divide-slate-200"></div>
+              <div class="pt-2 border-t border-slate-200 space-y-1">
                 <div class="flex justify-between">
-                  <span class="text-slate-400">භාණ්ඩවල මුළු මිල (COD):</span>
+                  <span class="text-slate-600">භාණ්ඩවල මුළු මිල (COD):</span>
                   <span id="summaryCod" class="font-bold text-white">Rs. 1,090</span>
                 </div>
                 <div class="flex justify-between">
-                  <span class="text-slate-400">Delivery ගාස්තුව (Advance):</span>
-                  <span id="summaryDelivery" class="font-bold text-amber-300">Rs. 320</span>
+                  <span class="text-slate-600">Delivery ගාස්තුව (Advance):</span>
+                  <span id="summaryDelivery" class="font-bold text-[#0F2942]">Rs. 320</span>
                 </div>
-                <div class="flex justify-between pt-1.5 border-t border-white/10 text-sm">
-                  <span class="font-bold text-amber-200">මුළු වටිනාකම (Grand Total):</span>
-                  <span id="summaryTotal" class="font-extrabold text-amber-400">Rs. 1,410</span>
+                <div class="flex justify-between pt-1.5 border-t border-slate-200 text-sm">
+                  <span class="font-bold text-slate-800">මුළු වටිනාකම (Grand Total):</span>
+                  <span id="summaryTotal" class="font-extrabold text-[#B45309]">Rs. 1,410</span>
                 </div>
               </div>
             </div>
@@ -275,36 +276,36 @@
 
       <!-- Customer Details Form -->
       <form id="orderForm" class="card-surface rounded-2xl p-4 sm:p-5 space-y-4">
-        <h2 class="text-sm font-bold text-amber-300 flex items-center gap-2">
+        <h2 class="text-sm font-bold text-[#0F2942] flex items-center gap-2">
           <i data-lucide="user-check" class="w-4 h-4"></i>
           <span>ඔබේ විස්තර ඇතුළත් කරන්න (Delivery Details)</span>
         </h2>
 
         <div class="space-y-3.5">
           <div>
-            <label for="custName" class="block text-xs font-semibold text-slate-300 mb-1.5">සම්පූර්ණ නම (Full Name) <span class="text-red-400">*</span></label>
-            <input id="custName" type="text" required placeholder="උදා: කසුන් පෙරේරා" class="w-full bg-[#0E0B08] border border-white/15 rounded-xl px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-amber-400" />
+            <label for="custName" class="block text-xs font-semibold text-slate-700 mb-1.5">සම්පූර්ණ නම (Full Name) <span class="text-red-400">*</span></label>
+            <input id="custName" type="text" required placeholder="උදා: කසුන් පෙරේරා" class="w-full bg-[#0E0B08] border border-white/15 rounded-xl px-3.5 py-2.5 text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:border-amber-400" />
           </div>
 
           <div>
-            <label for="custAddress" class="block text-xs font-semibold text-slate-300 mb-1.5">භාණ්ඩය එවිය යුතු ලිපිනය (Full Address) <span class="text-red-400">*</span></label>
-            <textarea id="custAddress" rows="2" required placeholder="නිවසේ අංකය, පාර, නගරය සහ දිස්ත්‍රික්කය" class="w-full bg-[#0E0B08] border border-white/15 rounded-xl px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-amber-400"></textarea>
+            <label for="custAddress" class="block text-xs font-semibold text-slate-700 mb-1.5">භාණ්ඩය එවිය යුතු ලිපිනය (Full Address) <span class="text-red-400">*</span></label>
+            <textarea id="custAddress" rows="2" required placeholder="නිවසේ අංකය, පාර, නගරය සහ දිස්ත්‍රික්කය" class="w-full bg-[#0E0B08] border border-white/15 rounded-xl px-3.5 py-2.5 text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:border-amber-400"></textarea>
           </div>
 
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
             <div>
-              <label for="custPhone1" class="block text-xs font-semibold text-slate-300 mb-1.5">දුරකථන අංකය 1 (Phone / WhatsApp) <span class="text-red-400">*</span></label>
-              <input id="custPhone1" type="tel" required placeholder="07XXXXXXXX" class="w-full bg-[#0E0B08] border border-white/15 rounded-xl px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-amber-400" />
+              <label for="custPhone1" class="block text-xs font-semibold text-slate-700 mb-1.5">දුරකථන අංකය 1 (Phone / WhatsApp) <span class="text-red-400">*</span></label>
+              <input id="custPhone1" type="tel" required placeholder="07XXXXXXXX" class="w-full bg-[#0E0B08] border border-white/15 rounded-xl px-3.5 py-2.5 text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:border-amber-400" />
             </div>
             <div>
-              <label for="custPhone2" class="block text-xs font-semibold text-slate-300 mb-1.5">දුරකථන අංකය 2 (අමතර අංකය - Optional)</label>
-              <input id="custPhone2" type="tel" placeholder="07XXXXXXXX" class="w-full bg-[#0E0B08] border border-white/15 rounded-xl px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-amber-400" />
+              <label for="custPhone2" class="block text-xs font-semibold text-slate-700 mb-1.5">දුරකථන අංකය 2 (අමතර අංකය - Optional)</label>
+              <input id="custPhone2" type="tel" placeholder="07XXXXXXXX" class="w-full bg-[#0E0B08] border border-white/15 rounded-xl px-3.5 py-2.5 text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:border-amber-400" />
             </div>
           </div>
         </div>
 
         <div class="rounded-xl bg-amber-500/10 border border-amber-500/25 p-3 text-xs text-amber-100/90 leading-relaxed flex gap-2.5">
-          <i data-lucide="sparkles" class="w-4 h-4 text-amber-400 shrink-0 mt-0.5"></i>
+          <i data-lucide="sparkles" class="w-4 h-4 text-[#B45309] shrink-0 mt-0.5"></i>
           <span>
             <strong>වෙන්කරවා ගැනීම:</strong> භාණ්ඩයේ මුදල (<span id="noteCodAmount" class="font-bold text-white">Rs. 1,090</span>) භාණ්ඩය අතට ලැබුණු පසු (COD) ගෙවිය හැක. ඔබේ ඇණවුම වෙන්කරවා ගැනීම සඳහා Delivery ගාස්තුව පමණක් පියවර 2 හිදී තැන්පත් කළ යුතුය.
           </span>
@@ -320,11 +321,11 @@
       <div id="moreItemsSection" class="card-surface rounded-2xl p-4 sm:p-5 space-y-3.5">
         <div class="flex items-center justify-between gap-2">
           <div>
-            <h2 class="text-sm font-bold text-amber-300 flex items-center gap-2">
+            <h2 class="text-sm font-bold text-[#0F2942] flex items-center gap-2">
               <i data-lucide="shopping-bag" class="w-4 h-4"></i>
               <span>තවත් භාණ්ඩ එක් කරන්න (එකම Delivery ගාස්තුවෙන් ගෙන්වා ගන්න!)</span>
             </h2>
-            <p class="text-[11px] text-slate-400 mt-0.5">පහත ඕනෑම භාණ්ඩයක් මත <strong>"+ එක් කරන්න"</strong> එබූ විට ඉහත බිල්පතට ස්වයංක්‍රීයව එකතු වේ.</p>
+            <p class="text-[11px] text-slate-600 mt-0.5">පහත ඕනෑම භාණ්ඩයක් මත <strong>"+ එක් කරන්න"</strong> එබූ විට ඉහත බිල්පතට ස්වයංක්‍රීයව එකතු වේ.</p>
           </div>
         </div>
         <div id="moreItemsGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
@@ -338,34 +339,34 @@
       <div class="card-surface rounded-2xl p-4 sm:p-5 space-y-3">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div>
-            <span class="text-[11px] uppercase tracking-wider text-amber-400 font-bold">Order Reference</span>
+            <span class="text-[11px] uppercase tracking-wider text-[#B45309] font-bold">Order Reference</span>
             <h2 id="s2OrderId" class="text-xl font-extrabold text-white">ORD-0000</h2>
           </div>
-          <span id="s2StatusBadge" class="text-xs font-semibold px-3 py-1 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/35">
+          <span id="s2StatusBadge" class="text-xs font-semibold px-3 py-1 rounded-full bg-amber-500/20 text-[#0F2942] border border-amber-500/35">
             වෙන්කරවා ගැනීම අපේක්ෂිතයි
           </span>
         </div>
 
-        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 pt-2 border-t border-white/10 text-xs">
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 pt-2 border-t border-slate-200 text-xs">
           <div class="bg-[#0E0B08] p-2.5 rounded-xl border border-white/5">
-            <div class="text-slate-400">භාණ්ඩ කේතය</div>
-            <div id="s2Code" class="font-bold text-amber-300 mt-0.5">ASS-01-072</div>
+            <div class="text-slate-600">භාණ්ඩ කේතය</div>
+            <div id="s2Code" class="font-bold text-[#0F2942] mt-0.5">ASS-01-072</div>
           </div>
           <div class="bg-[#0E0B08] p-2.5 rounded-xl border border-white/5">
-            <div class="text-slate-400">ප්‍රමාණය</div>
+            <div class="text-slate-600">ප්‍රමාණය</div>
             <div id="s2Qty" class="font-bold text-white mt-0.5">1</div>
           </div>
           <div class="bg-[#0E0B08] p-2.5 rounded-xl border border-white/5">
-            <div class="text-slate-400">අතට ලැබුණු පසු (COD)</div>
+            <div class="text-slate-600">අතට ලැබුණු පසු (COD)</div>
             <div id="s2Cod" class="font-bold text-white mt-0.5">Rs. 1,090</div>
           </div>
           <div class="bg-amber-500/15 p-2.5 rounded-xl border border-amber-500/40">
-            <div class="text-amber-200 font-semibold">දැන් ගෙවිය යුතු (Delivery)</div>
-            <div id="s2Delivery" class="font-extrabold text-amber-300 text-sm mt-0.5">Rs. 320</div>
+            <div class="text-slate-800 font-semibold">දැන් ගෙවිය යුතු (Delivery)</div>
+            <div id="s2Delivery" class="font-extrabold text-[#0F2942] text-sm mt-0.5">Rs. 320</div>
           </div>
         </div>
 
-        <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-400 pt-1">
+        <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-600 pt-1">
           <span id="s2CustomerLine">පාරිභෝගිකයා: —</span>
           <button id="btnNotifyStep1Wa" type="button" class="inline-flex items-center gap-1.5 text-emerald-400 hover:text-emerald-300 font-semibold">
             <i data-lucide="message-circle" class="w-3.5 h-3.5"></i>
@@ -387,7 +388,7 @@
         </div>
 
         <div class="rounded-xl bg-amber-500/10 border border-amber-500/30 p-4 space-y-3">
-          <p class="text-xs text-amber-200 leading-relaxed">
+          <p class="text-xs text-slate-800 leading-relaxed">
             ඔබට කලින් විස්තර ටික WhatsApp හරහා යැවීමට නොහැකි වූයේ නම්, පහත බොත්තම ඔබා නැවත යවන්න:
           </p>
           <button id="btnResendCompletedWa" type="button" class="w-full py-3 px-4 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-xs sm:text-sm flex items-center justify-center gap-2 shadow-lg transition">
@@ -396,7 +397,7 @@
           </button>
         </div>
 
-        <button id="btnNewOrderFromCompleted" type="button" class="text-xs text-slate-400 hover:text-amber-300 inline-flex items-center gap-1 pt-1">
+        <button id="btnNewOrderFromCompleted" type="button" class="text-xs text-slate-600 hover:text-[#0F2942] inline-flex items-center gap-1 pt-1">
           <i data-lucide="plus-circle" class="w-3.5 h-3.5"></i>
           <span>නව ඇණවුමක් දමන්න</span>
         </button>
@@ -405,11 +406,11 @@
       <!-- Bank Details Card -->
       <div id="bankDetailsCard" class="card-surface rounded-2xl p-4 sm:p-5 space-y-4">
         <div class="flex items-center justify-between gap-2">
-          <h3 class="text-sm font-bold text-amber-300 flex items-center gap-2">
+          <h3 class="text-sm font-bold text-[#0F2942] flex items-center gap-2">
             <i data-lucide="landmark" class="w-4 h-4"></i>
             <span>බැංකු ගිණුම් විස්තර (Bank Account Details)</span>
           </h3>
-          <button id="btnCopyAllBank" type="button" class="text-xs px-3 py-1.5 rounded-lg bg-amber-500/15 hover:bg-amber-500/25 text-amber-300 border border-amber-500/30 font-semibold flex items-center gap-1.5 transition">
+          <button id="btnCopyAllBank" type="button" class="text-xs px-3 py-1.5 rounded-lg bg-amber-500/15 hover:bg-amber-500/25 text-[#0F2942] border border-amber-500/30 font-semibold flex items-center gap-1.5 transition">
             <i data-lucide="copy" class="w-3.5 h-3.5"></i>
             <span>සියල්ල Copy කරන්න</span>
           </button>
@@ -418,28 +419,28 @@
         <div class="rounded-2xl bg-[#0D0A07] border border-amber-500/25 divide-y divide-white/10 text-sm">
           <div class="p-3.5 flex items-center justify-between gap-2">
             <div>
-              <div class="text-[11px] text-slate-400">බැංකුව (Bank)</div>
+              <div class="text-[11px] text-slate-600">බැංකුව (Bank)</div>
               <div class="font-bold text-white">BANK OF CEYLON (BOC) — ලංකා බැංකුව</div>
             </div>
           </div>
           <div class="p-3.5 flex items-center justify-between gap-2">
             <div>
-              <div class="text-[11px] text-slate-400">ශාඛාව (Branch)</div>
+              <div class="text-[11px] text-slate-600">ශාඛාව (Branch)</div>
               <div class="font-bold text-white">කුරුණෑගල (Kurunagala)</div>
             </div>
           </div>
           <div class="p-3.5 flex items-center justify-between gap-2">
             <div>
-              <div class="text-[11px] text-slate-400">ගිණුම් හිමියාගේ නම (Account Name)</div>
+              <div class="text-[11px] text-slate-600">ගිණුම් හිමියාගේ නම (Account Name)</div>
               <div class="font-bold text-white">A.G. PATHUM RANDIKA (ඒ.ජි පැතුම් රන්දික)</div>
             </div>
           </div>
           <div class="p-3.5 flex items-center justify-between gap-3 bg-amber-500/5">
             <div>
-              <div class="text-[11px] text-amber-300/80">ගිණුම් අංකය (Account Number)</div>
-              <div class="text-xl font-extrabold tracking-widest text-amber-400">92746296</div>
+              <div class="text-[11px] text-slate-600">ගිණුම් අංකය (Account Number)</div>
+              <div class="text-xl font-extrabold tracking-widest text-[#0F2942]">92746296</div>
             </div>
-            <button id="btnCopyAccNo" type="button" class="px-3.5 py-2 rounded-xl bg-amber-500/20 hover:bg-amber-500/30 text-amber-200 border border-amber-500/40 text-xs font-bold flex items-center gap-1.5 transition">
+            <button id="btnCopyAccNo" type="button" class="px-3.5 py-2 rounded-xl bg-amber-500/20 hover:bg-amber-500/30 text-slate-800 border border-amber-500/40 text-xs font-bold flex items-center gap-1.5 transition">
               <i data-lucide="copy" class="w-3.5 h-3.5"></i>
               <span>Copy</span>
             </button>
@@ -449,23 +450,23 @@
 
       <!-- Slip Upload & Final Confirm -->
       <div id="slipUploadCard" class="card-surface rounded-2xl p-4 sm:p-5 space-y-4">
-        <h3 class="text-sm font-bold text-amber-300 flex items-center gap-2">
+        <h3 class="text-sm font-bold text-[#0F2942] flex items-center gap-2">
           <i data-lucide="receipt" class="w-4 h-4"></i>
           <span>බැංකු රිසිට්පත (Bank Slip) ඇතුළත් කරන්න</span>
         </h3>
 
-        <label for="slipFileInput" class="block cursor-pointer rounded-2xl border-2 border-dashed border-amber-500/35 hover:border-amber-400 bg-[#0E0B08] p-5 text-center transition">
+        <label for="slipFileInput" class="block cursor-pointer rounded-2xl border-2 border-dashed border-amber-500/35 hover:border-amber-400 bg-slate-50 p-5 text-center transition">
           <input id="slipFileInput" type="file" accept="image/*" class="hidden" />
           <div id="slipPlaceholder" class="space-y-2">
-            <div class="w-11 h-11 rounded-full bg-amber-500/15 text-amber-300 flex items-center justify-center mx-auto">
+            <div class="w-11 h-11 rounded-full bg-amber-500/15 text-[#0F2942] flex items-center justify-center mx-auto">
               <i data-lucide="upload-cloud" class="w-6 h-6"></i>
             </div>
             <div class="text-sm font-semibold text-white">Slip ඡායාරූපය තෝරන්න (Tap to Upload Slip)</div>
-            <div class="text-xs text-slate-400">JPG, PNG හෝ Screenshot එකක් එක් කරන්න</div>
+            <div class="text-xs text-slate-600">JPG, PNG හෝ Screenshot එකක් එක් කරන්න</div>
           </div>
           <div id="slipPreviewWrap" class="hidden space-y-2">
             <img id="slipPreviewImg" src="" alt="Bank Slip Preview" class="max-h-56 mx-auto rounded-xl border border-amber-500/30 object-contain" />
-            <div id="slipFileName" class="text-xs text-amber-300 font-medium"></div>
+            <div id="slipFileName" class="text-xs text-[#0F2942] font-medium"></div>
           </div>
         </label>
 
@@ -482,7 +483,7 @@
         </div>
 
         <div class="flex items-center justify-between pt-1">
-          <button id="btnBackToStep1" type="button" class="text-xs text-slate-400 hover:text-amber-300 flex items-center gap-1">
+          <button id="btnBackToStep1" type="button" class="text-xs text-slate-600 hover:text-[#0F2942] flex items-center gap-1">
             <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i>
             <span>නව ඇණවුමක් දමන්න</span>
           </button>
@@ -496,7 +497,7 @@
   </main>
 
   <!-- Floating Cart Bar (Visible in Store View when cart has items) -->
-  <div id="floatingCartBar" class="hidden fixed bottom-4 left-1/2 -translate-x-1/2 z-30 max-w-md w-[92%] rounded-2xl bg-[#18120B]/95 backdrop-blur-md border border-amber-400/50 shadow-2xl px-4 py-3 flex items-center justify-between gap-3">
+  <div id="floatingCartBar" class="hidden fixed bottom-4 left-1/2 -translate-x-1/2 z-30 max-w-md w-[92%] rounded-2xl bg-[#0F2942]/95 backdrop-blur-md border border-amber-400/60 text-white shadow-2xl px-4 py-3 flex items-center justify-between gap-3">
     <div class="min-w-0">
       <div id="floatingCartCount" class="text-xs font-bold text-amber-300">🛒 භාණ්ඩ 1 ක් තෝරා ඇත</div>
       <div id="floatingCartTotal" class="text-xs text-white font-semibold truncate">භාණ්ඩ මිල: Rs. 1,090</div>
@@ -511,32 +512,32 @@
     <div class="card-surface rounded-2xl max-w-lg w-full max-h-[90vh] overflow-y-auto p-4 sm:p-5 space-y-4">
       <div class="flex items-center justify-between gap-2">
         <div class="flex items-center gap-2 flex-wrap">
-          <span id="detailModalCode" class="text-[11px] font-bold px-2.5 py-0.5 rounded-md bg-amber-500/20 text-amber-300 border border-amber-500/35">ASS-01-072</span>
-          <span id="detailModalCat" class="text-[11px] px-2 py-0.5 rounded-md bg-white/10 text-slate-300">Stationery</span>
-          <span id="detailModalStock" class="text-[11px] px-2 py-0.5 rounded-md bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">In Stock</span>
+          <span id="detailModalCode" class="text-[11px] font-bold px-2.5 py-0.5 rounded-md bg-amber-500/20 text-[#0F2942] border border-amber-500/35">ASS-01-072</span>
+          <span id="detailModalCat" class="text-[11px] px-2 py-0.5 rounded-md bg-slate-100 text-slate-700">Stationery</span>
+          <span id="detailModalStock" class="text-[11px] px-2 py-0.5 rounded-md bg-emerald-50 text-emerald-700 border border-emerald-300">In Stock</span>
         </div>
-        <button id="btnCloseDetailModal" type="button" class="p-1.5 rounded-lg bg-white/5 hover:bg-white/15 text-slate-300 hover:text-white">
+        <button id="btnCloseDetailModal" type="button" class="p-1.5 rounded-lg bg-slate-100 hover:bg-white/15 text-slate-700 hover:text-white">
           <i data-lucide="x" class="w-4 h-4"></i>
         </button>
       </div>
 
-      <div class="rounded-xl overflow-hidden border border-amber-500/25 bg-[#0B0907] p-1.5">
+      <div class="rounded-xl overflow-hidden border border-amber-500/25 bg-white p-1.5">
         <img id="detailModalImg" src="" alt="Product" class="w-full max-h-72 object-contain rounded-lg mx-auto" />
       </div>
 
       <div class="space-y-2">
-        <h3 id="detailModalTitle" class="text-base sm:text-lg font-bold text-white leading-snug">Product Name</h3>
+        <h3 id="detailModalTitle" class="text-base sm:text-lg font-bold text-slate-900 leading-snug">Product Name</h3>
         <div class="flex items-baseline gap-2.5 flex-wrap">
-          <span id="detailModalPrice" class="text-xl font-extrabold text-amber-400">Rs. 1,090/-</span>
+          <span id="detailModalPrice" class="text-xl font-extrabold text-[#B45309]">Rs. 1,090/-</span>
           <span id="detailModalMarketPrice" class="text-xs strikethrough-red font-semibold">Rs. 1,500</span>
-          <span id="detailModalDelivery" class="text-[11px] text-slate-400 ml-auto">Delivery: Rs. 320</span>
+          <span id="detailModalDelivery" class="text-[11px] text-slate-600 ml-auto">Delivery: Rs. 320</span>
         </div>
       </div>
 
-      <div id="detailModalDesc" class="rounded-xl bg-[#0E0B08] border border-white/10 p-3.5 text-xs text-slate-200 leading-relaxed whitespace-pre-line"></div>
+      <div id="detailModalDesc" class="rounded-xl bg-slate-50 border border-slate-200 p-3.5 text-xs text-slate-200 leading-relaxed whitespace-pre-line"></div>
 
       <div class="grid grid-cols-2 gap-2.5 pt-1">
-        <button id="btnDetailAddCart" type="button" class="py-2.5 px-3 rounded-xl border border-amber-500/40 bg-amber-500/15 hover:bg-amber-500/25 text-amber-200 text-xs font-bold transition">
+        <button id="btnDetailAddCart" type="button" class="py-2.5 px-3 rounded-xl border border-amber-500/40 bg-amber-500/15 hover:bg-amber-500/25 text-slate-800 text-xs font-bold transition">
           + බිල්පතට එක් කරන්න
         </button>
         <button id="btnDetailBuyNow" type="button" class="gold-btn py-2.5 px-3 rounded-xl text-xs font-extrabold transition">
@@ -749,7 +750,7 @@
         btn.className = 'text-[11px] font-bold px-3 py-1.5 rounded-lg transition border bg-emerald-500/15 border-emerald-500/35 text-emerald-300 hover:bg-emerald-500/25';
         btn.textContent = '✓ ඇණවුමට එක් කර ඇත';
       } else {
-        btn.className = 'text-[11px] font-bold px-3 py-1.5 rounded-lg transition border bg-amber-500/20 border-amber-500/50 text-amber-200 hover:bg-amber-500/30';
+        btn.className = 'text-[11px] font-bold px-3 py-1.5 rounded-lg transition border bg-[#0F2942] border-[#0F2942] text-amber-300 hover:bg-amber-500/30';
         btn.textContent = '+ ඇණවුමට එක් කරන්න';
       }
     }
@@ -832,7 +833,7 @@
       countEl.textContent = items.length === 1 ? '1 Item' : `${items.length} Items`;
       listEl.innerHTML = '';
       if (items.length === 0) {
-        listEl.innerHTML = '<div class="text-xs text-amber-300/80 py-2">තවමත් භාණ්ඩයක් එක් කර නැත — ඉහත <strong>+ ඇණවුමට එක් කරන්න</strong> හෝ පහළ භාණ්ඩ වලින් තෝරන්න.</div>';
+        listEl.innerHTML = '<div class="text-xs text-[#0F2942]/80 py-2">තවමත් භාණ්ඩයක් එක් කර නැත — ඉහත <strong>+ ඇණවුමට එක් කරන්න</strong> හෝ පහළ භාණ්ඩ වලින් තෝරන්න.</div>';
         return;
       }
 
@@ -841,14 +842,14 @@
         row.className = 'flex items-center justify-between gap-2 py-1.5';
         const left = document.createElement('div');
         left.className = 'min-w-0 flex-1';
-        left.innerHTML = `<div class="text-xs font-semibold text-white truncate">${idx + 1}. ${prod.name}</div><div class="text-[11px] text-amber-300/80">${prod.code} • ${formatRs(prod.price)} × ${qty} = <strong class="text-white">${formatRs(prod.price * qty)}</strong></div>`;
+        left.innerHTML = `<div class="text-xs font-semibold text-slate-900 truncate">${idx + 1}. ${prod.name}</div><div class="text-[11px] text-slate-600">${prod.code} • ${formatRs(prod.price)} × ${qty} = <strong class="text-slate-900">${formatRs(prod.price * qty)}</strong></div>`;
 
         const controls = document.createElement('div');
         controls.className = 'flex items-center gap-1 shrink-0';
 
         const btnDec = document.createElement('button');
         btnDec.type = 'button';
-        btnDec.className = 'w-6 h-6 rounded bg-white/5 hover:bg-amber-500/20 text-amber-300 font-bold text-xs';
+        btnDec.className = 'w-6 h-6 rounded bg-slate-100 hover:bg-amber-500/20 text-[#0F2942] font-bold text-xs';
         btnDec.textContent = '−';
         btnDec.addEventListener('click', () => {
           if (cart[prod.code] > 1) {
@@ -865,7 +866,7 @@
 
         const btnInc = document.createElement('button');
         btnInc.type = 'button';
-        btnInc.className = 'w-6 h-6 rounded bg-white/5 hover:bg-amber-500/20 text-amber-300 font-bold text-xs';
+        btnInc.className = 'w-6 h-6 rounded bg-slate-100 hover:bg-amber-500/20 text-[#0F2942] font-bold text-xs';
         btnInc.textContent = '+';
         btnInc.addEventListener('click', () => {
           cart[prod.code] = (cart[prod.code] || 0) + 1;
@@ -923,7 +924,7 @@
       others.forEach(p => {
         const inCartQty = cart[p.code] || 0;
         const card = document.createElement('div');
-        card.className = 'rounded-xl bg-[#0E0B08] border border-amber-500/20 p-3 flex gap-3 items-center';
+        card.className = 'rounded-xl bg-white border border-slate-200 shadow-sm p-3 flex gap-3 items-center';
 
         const imgUrl = getProductImageUrl(p);
         const thumb = document.createElement('img');
@@ -935,12 +936,12 @@
         const info = document.createElement('div');
         info.className = 'min-w-0 flex-1 space-y-1';
         const marketHtml = (p.marketPrice && p.marketPrice > p.price)
-          ? `<span class="text-[10px] text-slate-400 line-through mr-1">${formatRs(p.marketPrice)}</span>`
+          ? `<span class="text-[10px] text-slate-600 line-through mr-1">${formatRs(p.marketPrice)}</span>`
           : '';
         info.innerHTML = `
-          <div class="text-[10px] font-bold text-amber-400">${p.code} • ${p.category}</div>
-          <div class="text-xs font-bold text-white leading-snug line-clamp-2">${p.name}</div>
-          <div class="text-xs font-extrabold text-amber-300">${marketHtml}${formatRs(p.price)}/-</div>
+          <div class="text-[10px] font-bold text-[#B45309]">${p.code} • ${p.category}</div>
+          <div class="text-xs font-bold text-slate-900 leading-snug line-clamp-2">${p.name}</div>
+          <div class="text-xs font-extrabold text-[#0F2942]">${marketHtml}${formatRs(p.price)}/-</div>
         `;
 
         const btnAdd = document.createElement('button');
@@ -949,7 +950,7 @@
           btnAdd.className = 'px-2.5 py-2 rounded-lg bg-emerald-500/20 border border-emerald-500/40 text-emerald-300 text-[11px] font-bold shrink-0 hover:bg-emerald-500/30 transition';
           btnAdd.textContent = `✓ එක් කළා (${inCartQty})`;
         } else {
-          btnAdd.className = 'px-2.5 py-2 rounded-lg bg-amber-500/20 border border-amber-500/40 text-amber-200 text-[11px] font-bold shrink-0 hover:bg-amber-500/30 transition';
+          btnAdd.className = 'px-2.5 py-2 rounded-lg bg-amber-500/20 border border-amber-500/40 text-slate-800 text-[11px] font-bold shrink-0 hover:bg-amber-500/30 transition';
           btnAdd.textContent = '+ එක් කරන්න';
         }
         btnAdd.addEventListener('click', () => {
@@ -1015,16 +1016,16 @@
       if (view === 'store') {
         storeSec.classList.remove('hidden');
         orderWrap.classList.add('hidden');
-        tabStore.className = 'py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold flex items-center justify-center gap-2 transition bg-amber-400 text-black shadow-md';
-        tabOrder.className = 'py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold flex items-center justify-center gap-2 transition text-amber-200/80 hover:text-white hover:bg-white/5';
+        tabStore.className = 'py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold flex items-center justify-center gap-2 transition bg-[#0F2942] text-amber-300 shadow-md';
+        tabOrder.className = 'py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold flex items-center justify-center gap-2 transition text-slate-600 hover:text-slate-900 hover:bg-slate-100';
         renderStoreQuickFilters();
         renderStoreCategories();
         renderStoreGrid();
       } else {
         storeSec.classList.add('hidden');
         orderWrap.classList.remove('hidden');
-        tabOrder.className = 'py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold flex items-center justify-center gap-2 transition bg-amber-400 text-black shadow-md';
-        tabStore.className = 'py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold flex items-center justify-center gap-2 transition text-amber-200/80 hover:text-white hover:bg-white/5';
+        tabOrder.className = 'py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold flex items-center justify-center gap-2 transition bg-[#0F2942] text-amber-300 shadow-md';
+        tabStore.className = 'py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold flex items-center justify-center gap-2 transition text-slate-600 hover:text-slate-900 hover:bg-slate-100';
         renderSelectedProduct();
       }
       updateNavAndFloatingCart();
@@ -1065,8 +1066,8 @@
         btn.type = 'button';
         const active = storeSortMode === f.id;
         btn.className = active
-          ? 'px-3 py-1 rounded-lg text-[11px] font-bold bg-amber-500/25 border border-amber-400 text-amber-200 transition'
-          : 'px-3 py-1 rounded-lg text-[11px] font-medium bg-[#120E0A] border border-white/10 text-slate-300 hover:border-amber-500/40 transition';
+          ? 'px-3 py-1 rounded-lg text-[11px] font-bold bg-[#0F2942] border border-[#0F2942] text-amber-300 transition'
+          : 'px-3 py-1 rounded-lg text-[11px] font-medium bg-white border border-slate-300 text-slate-700 hover:border-sky-400 transition';
         btn.textContent = f.label;
         btn.addEventListener('click', () => {
           storeSortMode = f.id;
@@ -1091,8 +1092,8 @@
         btn.type = 'button';
         const isActive = storeActiveCategory === c;
         btn.className = isActive
-          ? 'px-3.5 py-1.5 rounded-full text-xs font-bold bg-amber-400 text-black shadow transition'
-          : 'px-3.5 py-1.5 rounded-full text-xs font-semibold bg-[#15100B] border border-amber-500/25 text-amber-100 hover:border-amber-400/60 transition';
+          ? 'px-3.5 py-1.5 rounded-full text-xs font-bold bg-[#0F2942] text-amber-300 shadow transition'
+          : 'px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white border border-slate-300 text-slate-700 hover:border-sky-400 transition';
         btn.textContent = c === 'ALL' ? 'සියලුම භාණ්ඩ' : c;
         btn.addEventListener('click', () => {
           storeActiveCategory = c;
@@ -1141,28 +1142,28 @@
       grid.innerHTML = '';
 
       if (items.length === 0) {
-        grid.innerHTML = '<div class="col-span-full text-center py-10 text-xs text-slate-400">ගැලපෙන භාණ්ඩ හමු නොවීය.</div>';
+        grid.innerHTML = '<div class="col-span-full text-center py-10 text-xs text-slate-600">ගැලපෙන භාණ්ඩ හමු නොවීය.</div>';
         return;
       }
 
       items.forEach(p => {
         const inCartQty = cart[p.code] || 0;
         const card = document.createElement('div');
-        card.className = 'rounded-2xl bg-gradient-to-b from-[#1A140D] to-[#100C08] border border-amber-500/20 overflow-hidden flex flex-col justify-between shadow-lg hover:border-amber-400/50 transition';
+        card.className = 'rounded-2xl bg-white border border-slate-200 overflow-hidden flex flex-col justify-between shadow-sm hover:shadow-md hover:border-sky-400 transition';
 
         const topClick = document.createElement('div');
         topClick.className = 'cursor-pointer';
         topClick.addEventListener('click', () => openProductDetailModal(p));
 
         const imgBox = document.createElement('div');
-        imgBox.className = 'relative aspect-square bg-[#080604] overflow-hidden';
+        imgBox.className = 'relative aspect-square bg-[#EEF6FA] overflow-hidden';
         const img = document.createElement('img');
         img.src = getProductImageUrl(p);
         img.alt = p.name;
         img.className = 'w-full h-full object-cover';
         img.onerror = () => { img.style.opacity = '0.2'; };
         const codeTag = document.createElement('span');
-        codeTag.className = 'absolute top-2 left-2 text-[10px] font-bold px-2 py-0.5 rounded-md bg-black/75 text-amber-300 border border-amber-500/30';
+        codeTag.className = 'absolute top-2 left-2 text-[10px] font-bold px-2 py-0.5 rounded-md bg-[#0F2942]/90 text-amber-300 border border-amber-400/40';
         codeTag.textContent = p.code;
         imgBox.appendChild(img);
         imgBox.appendChild(codeTag);
@@ -1181,14 +1182,14 @@
         const body = document.createElement('div');
         body.className = 'p-3 space-y-1.5';
         const marketHtml = (p.marketPrice && p.marketPrice > p.price)
-          ? `<span class="text-[11px] text-slate-400 line-through mr-1.5">${formatRs(p.marketPrice)}</span>`
+          ? `<span class="text-[11px] text-slate-600 line-through mr-1.5">${formatRs(p.marketPrice)}</span>`
           : '';
         body.innerHTML = `
-          <div class="text-[10px] font-semibold text-amber-300/80">${p.category}</div>
-          <h3 class="text-[13px] font-semibold text-white leading-snug line-clamp-2 min-h-[2.3rem]">${p.name}</h3>
+          <div class="text-[10px] font-semibold text-sky-700">${p.category}</div>
+          <h3 class="text-[13px] font-semibold text-slate-900 leading-snug line-clamp-2 min-h-[2.3rem]">${p.name}</h3>
           <div class="pt-0.5 flex items-baseline flex-wrap">
             ${marketHtml}
-            <span class="text-sm font-extrabold text-amber-400">${formatRs(p.price)}/-</span>
+            <span class="text-sm font-extrabold text-[#B45309]">${formatRs(p.price)}/-</span>
           </div>
         `;
 
@@ -1200,17 +1201,17 @@
 
         const btnInfo = document.createElement('button');
         btnInfo.type = 'button';
-        btnInfo.className = 'py-1.5 px-2 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 text-slate-200 text-[11px] font-semibold transition';
+        btnInfo.className = 'py-1.5 px-2 rounded-lg bg-slate-100 hover:bg-slate-200 border border-slate-300 text-slate-800 text-[11px] font-semibold transition';
         btnInfo.textContent = 'විස්තර';
         btnInfo.addEventListener('click', () => openProductDetailModal(p));
 
         const btnCart = document.createElement('button');
         btnCart.type = 'button';
         if (inCartQty > 0) {
-          btnCart.className = 'py-1.5 px-2 rounded-lg bg-emerald-500/20 border border-emerald-500/40 text-emerald-300 text-[11px] font-bold transition';
+          btnCart.className = 'py-1.5 px-2 rounded-lg bg-emerald-50 border border-emerald-500 text-emerald-700 text-[11px] font-bold transition';
           btnCart.textContent = '✓ එක් කළා';
         } else {
-          btnCart.className = 'py-1.5 px-2 rounded-lg bg-amber-500/20 hover:bg-amber-500/30 border border-amber-500/40 text-amber-200 text-[11px] font-bold transition';
+          btnCart.className = 'py-1.5 px-2 rounded-lg bg-[#0F2942] hover:bg-[#1E3A5F] text-amber-300 text-[11px] font-bold transition';
           btnCart.textContent = '+ එක් කරන්න';
         }
         btnCart.addEventListener('click', () => {
@@ -1264,7 +1265,7 @@
         btn.className = 'py-2.5 px-3 rounded-xl border border-emerald-500/40 bg-emerald-500/20 text-emerald-300 text-xs font-bold transition';
         btn.textContent = '✓ බිල්පතට එක් කළා (ඉවත් කරන්න)';
       } else {
-        btn.className = 'py-2.5 px-3 rounded-xl border border-amber-500/40 bg-amber-500/15 hover:bg-amber-500/25 text-amber-200 text-xs font-bold transition';
+        btn.className = 'py-2.5 px-3 rounded-xl border border-amber-500/40 bg-amber-500/15 hover:bg-amber-500/25 text-slate-800 text-xs font-bold transition';
         btn.textContent = '+ බිල්පතට එක් කරන්න';
       }
     }
@@ -1311,7 +1312,7 @@
         s2.classList.add('hidden');
         s1.classList.remove('hidden');
         c1.className = 'w-7 h-7 rounded-full flex items-center justify-center text-xs font-bold shrink-0 bg-amber-400 text-black';
-        c2.className = 'w-7 h-7 rounded-full flex items-center justify-center text-xs font-bold shrink-0 bg-white/10 text-slate-400';
+        c2.className = 'w-7 h-7 rounded-full flex items-center justify-center text-xs font-bold shrink-0 bg-slate-100 text-slate-600';
         n1.className = 'flex-1 flex items-center gap-2.5 p-2 rounded-xl transition text-left bg-amber-500/10 border border-amber-500/25';
         n2.className = 'flex-1 flex items-center gap-2.5 p-2 rounded-xl transition text-left opacity-60';
       }
@@ -1340,7 +1341,7 @@
         slipCard.classList.add('hidden');
       } else {
         badge.textContent = 'වෙන්කරවා ගැනීම අපේක්ෂිතයි';
-        badge.className = 'text-xs font-semibold px-3 py-1 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/35';
+        badge.className = 'text-xs font-semibold px-3 py-1 rounded-full bg-amber-500/20 text-[#0F2942] border border-amber-500/35';
         completedCard.classList.add('hidden');
         bankCard.classList.remove('hidden');
         slipCard.classList.remove('hidden');
