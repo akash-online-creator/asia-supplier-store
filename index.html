@@ -210,8 +210,9 @@
 
         <!-- Selected Product Highlight Card -->
         <div id="selectedProductCard" class="rounded-2xl bg-gradient-to-br from-[#F0F7FB] to-white border border-sky-200 p-4 space-y-3.5">
-          <div id="prodImageWrap" class="hidden rounded-xl overflow-hidden border border-amber-500/25 bg-white p-1.5">
-            <img id="prodImage" src="" alt="Product Image" class="w-full max-h-80 object-contain rounded-lg mx-auto" />
+          <div id="prodImageWrap" class="hidden rounded-xl overflow-hidden border border-amber-500/25 bg-white p-1.5 relative">
+            <img id="prodImage" src="" alt="Product Image" title="විශාල කර බැලීමට ක්ලික් කරන්න" class="w-full max-h-80 object-contain rounded-lg mx-auto cursor-zoom-in transition-opacity duration-300" />
+            <div id="prodImageDots" class="hidden flex justify-center items-center gap-1.5 mt-2"></div>
           </div>
           <div class="flex flex-wrap items-start justify-between gap-2">
             <div class="space-y-1">
@@ -528,8 +529,15 @@
 
   <!-- Full-Screen Image Zoom Lightbox -->
   <div id="imageLightboxModal" class="fixed inset-0 z-[60] hidden bg-black/90 backdrop-blur-sm flex flex-col items-center justify-center p-4" onclick="this.classList.add('hidden')">
-    <button type="button" class="self-end mb-2 px-3 py-1.5 rounded-xl bg-white/15 hover:bg-white/25 text-white text-xs font-bold">✕ වසන්න</button>
-    <img id="lightboxImg" src="" alt="Zoomed Product" class="max-w-full max-h-[82vh] rounded-2xl object-contain shadow-2xl border border-white/20" onclick="event.stopPropagation()" />
+    <div class="w-full max-w-2xl flex items-center justify-between mb-2" onclick="event.stopPropagation()">
+      <span id="lightboxCounter" class="text-xs font-bold text-white/80"></span>
+      <button type="button" onclick="document.getElementById('imageLightboxModal').classList.add('hidden')" class="px-3 py-1.5 rounded-xl bg-white/15 hover:bg-white/25 text-white text-xs font-bold">✕ වසන්න</button>
+    </div>
+    <div class="relative flex items-center justify-center w-full max-w-2xl" onclick="event.stopPropagation()">
+      <button id="lightboxPrev" type="button" class="hidden absolute left-2 z-10 w-9 h-9 rounded-full bg-black/60 hover:bg-black/80 text-white text-lg font-bold flex items-center justify-center border border-white/25">‹</button>
+      <img id="lightboxImg" src="" alt="Zoomed Product" class="max-w-full max-h-[80vh] rounded-2xl object-contain shadow-2xl border border-white/20" />
+      <button id="lightboxNext" type="button" class="hidden absolute right-2 z-10 w-9 h-9 rounded-full bg-black/60 hover:bg-black/80 text-white text-lg font-bold flex items-center justify-center border border-white/25">›</button>
+    </div>
     <div id="lightboxCaption" class="mt-2 text-xs font-semibold text-amber-200 text-center"></div>
   </div>
 
@@ -547,7 +555,13 @@
       </div>
 
       <div class="rounded-xl overflow-hidden border border-amber-500/25 bg-white p-1.5">
-        <img id="detailModalImg" src="" alt="Product" title="විශාල කර බැලීමට ක්ලික් කරන්න" class="w-full max-h-72 object-contain rounded-lg mx-auto cursor-zoom-in" onclick="openImageLightbox(this.src, document.getElementById('detailModalTitle').textContent)" /><div class="text-[10px] text-center text-slate-500 mt-1">🔍 පින්තූරය ලොකු කර බැලීමට ක්ලික් කරන්න</div>
+        <div class="relative flex items-center justify-center">
+          <button id="btnDetailPrev" type="button" class="hidden absolute left-1.5 z-10 w-7 h-7 rounded-full bg-[#0F2942]/75 hover:bg-[#0F2942] text-amber-300 text-base font-bold flex items-center justify-center shadow">‹</button>
+          <img id="detailModalImg" src="" alt="Product" title="විශාල කර බැලීමට ක්ලික් කරන්න" class="w-full max-h-72 object-contain rounded-lg mx-auto cursor-zoom-in transition-opacity duration-300" />
+          <button id="btnDetailNext" type="button" class="hidden absolute right-1.5 z-10 w-7 h-7 rounded-full bg-[#0F2942]/75 hover:bg-[#0F2942] text-amber-300 text-base font-bold flex items-center justify-center shadow">›</button>
+        </div>
+        <div id="detailModalPhotoTabs" class="hidden flex justify-center flex-wrap gap-1.5 mt-2"></div>
+        <div class="text-[10px] text-center text-slate-500 mt-1">🔍 පින්තූරය ලොකු කර බැලීමට ක්ලික් කරන්න</div>
       </div>
 
       <div class="space-y-2">
@@ -586,7 +600,9 @@
     "deliveryNote": "Rs. 320",
     "stock": "In Stock",
     "description": "✨ උසස් තත්ත්වයේ Hardcover A5 Daily Planner (2027)\n• දිනපතා වැඩකටයුතු, ඉලක්ක සහ සටහන් පිළිවෙලට ලියා තබාගැනීමට ඉතා සුදුසුයි.\n• ලස්සන Dark Green සහ Brown වර්ණවලින් ලබාගත හැක.\n• කාර්යාලයට, පාසලට හෝ තෑග්ගක් ලෙසත් කදිමයි.",
-    "notes": "Item #01 | img:1qC6gZFjzPvMSl_lJt3GCgzkyBR4jhmut"
+    "notes": "Item #01 | mkt:1500 | img:1L40iRhFQ1OyKAqfmDg71oJt5xr949cEt | img2:1csM7U_x8qVZh1_G4-Jw9PaWCAWASc7Yo",
+    "imageUrl": "https://drive.google.com/thumbnail?id=1L40iRhFQ1OyKAqfmDg71oJt5xr949cEt&sz=w1600",
+    "imageUrl2": "https://drive.google.com/thumbnail?id=1csM7U_x8qVZh1_G4-Jw9PaWCAWASc7Yo&sz=w1600"
   },
   {
     "code": "ASS-01-087",
@@ -599,7 +615,9 @@
     "stock": "In Stock",
     "description": "🏡 අලංකාර Home Sweet Home ලී කැලැන්ඩරය (Perpetual Flip Calendar)\n• දිනය සහ මාසය මාරු කරමින් වසර ගණනාවක් භාවිතා කළ හැක.\n• නිවසේ මේසයට, කාර්යාලයට හෝ ආදරණීය තෑග්ගක් ලෙස ඉතා අගනා නිමාවකින් යුක්තයි.",
     "popular": true,
-    "notes": "Item #02 | Popular | img:1wx2TcmtHT_riWEVgRb2L4UbWLVRKoxHk"
+    "notes": "Item #02 | Popular | mkt:1990 | img:1CStpSa8P2u-RkYFLACDwnOfKLwyAUQXi | img2:1RfgHCUWQcx9s3mTX9aPiMzxOJNhL3wov",
+    "imageUrl": "https://drive.google.com/thumbnail?id=1CStpSa8P2u-RkYFLACDwnOfKLwyAUQXi&sz=w1600",
+    "imageUrl2": "https://drive.google.com/thumbnail?id=1RfgHCUWQcx9s3mTX9aPiMzxOJNhL3wov&sz=w1600"
   },
   {
     "code": "ASS-01-041",
@@ -613,7 +631,25 @@
     "description": "🧸 පැටවුන්ට සුව නින්දක් ගෙනෙන Breathing Otter Plush Toy\n• සැබෑ ලෙසම හුස්ම ගන්නා ආකාරයට උදරය ඉහළ පහළ යයි.\n• මෘදු Night Light ආලෝකය සහ සනසවන සුළු සංගීතය (Soothing Music) ඇතුළත්.\n• ඉතා මෘදු, සමට හිතකර රෙදි වර්ගයෙන් නිමවා ඇත.",
     "popular": true,
     "isNew": true,
-    "notes": "Item #03 | Popular | img:127xvjISNU0I8UrSyZra18NBkIY6T3eZf"
+    "notes": "Item #03 | Popular | NO WARRANTY | mkt:2200 | img:1SmdNd1V91tuOmicLJFcxbZl58JKlAfyw | img2:1QOa1aigYBWu4CF_NF_iFfX3r5fKWsPYb",
+    "imageUrl": "https://drive.google.com/thumbnail?id=1SmdNd1V91tuOmicLJFcxbZl58JKlAfyw&sz=w1600",
+    "imageUrl2": "https://drive.google.com/thumbnail?id=1QOa1aigYBWu4CF_NF_iFfX3r5fKWsPYb&sz=w1600"
+  },
+  {
+    "code": "ASS-01-081",
+    "category": "Kids",
+    "name": "Dancing & Talking Cactus",
+    "marketPrice": 1900,
+    "price": 1250,
+    "delivery": 320,
+    "deliveryNote": "Rs. 320",
+    "stock": "In Stock",
+    "description": "🌵🎶 පොඩ්ඩන්ගේ හිත ගන්නා Dancing & Talking Cactus!\n• ඔබ කියන ඕනෑම දෙයක් ආපසු කියයි (Talk Back & Repeat).\n• සංගීතයට තාලෙට නටයි සහ වර්ණවත් LED ආලෝකය සහිතයි.\n• USB මඟින් Charge කළ හැක (USB Rechargeable).",
+    "popular": true,
+    "isNew": true,
+    "notes": "Item #04 | NO WARRANTY | mkt:1900 | img:1um7CQFv1brin_BVVxUqMCatjdDnlgIr2 | img2:1Ds5o63MmTUGpL1jjaMqM9IsKW6QzEE_F",
+    "imageUrl": "https://drive.google.com/thumbnail?id=1um7CQFv1brin_BVVxUqMCatjdDnlgIr2&sz=w1600",
+    "imageUrl2": "https://drive.google.com/thumbnail?id=1Ds5o63MmTUGpL1jjaMqM9IsKW6QzEE_F&sz=w1600"
   }
 ];
 
@@ -622,9 +658,9 @@
     const STORAGE_SCRIPT_KEY = 'ass_script_url_v1';
     const DEFAULT_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxcylP9Dv3DKR6diwWAwoo3Cd4k_WySdxcXIaCKbH8XBSx1-tsXHd0iBL_areIE4DRykQ/exec';
     const DRIVE_IMAGE_IDS = {
-      'ASS-01-072': '1qC6gZFjzPvMSl_lJt3GCgzkyBR4jhmut',
-      'ASS-01-087': '1wx2TcmtHT_riWEVgRb2L4UbWLVRKoxHk',
-      'ASS-01-041': '127xvjISNU0I8UrSyZra18NBkIY6T3eZf'
+      'ASS-01-072': '1L40iRhFQ1OyKAqfmDg71oJt5xr949cEt',
+      'ASS-01-087': '1CStpSa8P2u-RkYFLACDwnOfKLwyAUQXi',
+      'ASS-01-041': '1SmdNd1V91tuOmicLJFcxbZl58JKlAfyw'
     };
 
     let catalog = [...DEFAULT_CATALOG];
@@ -749,12 +785,43 @@
       renderSelectedProduct();
     }
 
+    let storeCarouselTimer = null;
+    let detailCarouselTimer = null;
+    let selectedProdCarouselTimer = null;
+
+    function getProductImages(p) {
+      if (!p) return [];
+      const urls = [];
+      const addUrl = (u) => {
+        if (u && typeof u === 'string') {
+          const clean = u.trim();
+          if (clean && !urls.includes(clean)) urls.push(clean);
+        }
+      };
+      if (Array.isArray(p.images)) {
+        p.images.forEach(addUrl);
+      }
+      addUrl(p.imageUrl);
+      for (let k = 2; k <= 10; k++) {
+        addUrl(p['imageUrl' + k]);
+      }
+      if (p.notes) {
+        const matches = [...p.notes.matchAll(/\bimg(\d*):([a-zA-Z0-9_-]+)/gi)];
+        matches.sort((a, b) => (parseInt(a[1] || '1', 10) - parseInt(b[1] || '1', 10)));
+        matches.forEach(m => {
+          addUrl('https://drive.google.com/thumbnail?id=' + m[2] + '&sz=w1600');
+        });
+      }
+      if (urls.length === 0) {
+        const driveId = DRIVE_IMAGE_IDS[p.code];
+        addUrl(driveId ? ('https://drive.google.com/thumbnail?id=' + driveId + '&sz=w1600') : ('images/' + p.code + '.jpg'));
+      }
+      return urls;
+    }
+
     function getProductImageUrl(p) {
-      if (!p) return '';
-      if (p.imageUrl) return p.imageUrl;
-      const m = p.notes ? p.notes.match(/img:([a-zA-Z0-9_-]+)/) : null;
-      const driveId = (m && m[1]) || DRIVE_IMAGE_IDS[p.code];
-      return driveId ? ('https://drive.google.com/thumbnail?id=' + driveId + '&sz=w1000') : ('images/' + p.code + '.jpg');
+      const imgs = getProductImages(p);
+      return imgs[0] || '';
     }
 
     function getCartItems() {
@@ -824,11 +891,18 @@
       if (!selectedProduct) return;
       document.getElementById('qtyInput').value = cart[selectedProduct.code] || 1;
 
+      if (selectedProdCarouselTimer) {
+        clearInterval(selectedProdCarouselTimer);
+        selectedProdCarouselTimer = null;
+      }
       const imgWrap = document.getElementById('prodImageWrap');
       const imgEl = document.getElementById('prodImage');
+      const dotsEl = document.getElementById('prodImageDots');
+      const imgs = getProductImages(selectedProduct);
+      let selIdx = 0;
       imgWrap.classList.add('hidden');
       imgEl.alt = selectedProduct.name;
-      const primarySrc = getProductImageUrl(selectedProduct);
+      const primarySrc = imgs[0] || '';
       const fallbackSrc = selectedProduct.code + '.jpg';
       let triedFallback = false;
       imgEl.onload = () => {
@@ -843,6 +917,42 @@
         }
       };
       imgEl.src = primarySrc;
+      imgEl.onclick = () => openImageLightbox(imgEl.src, selectedProduct.name, imgs, selIdx);
+
+      const updateSelDots = () => {
+        if (!dotsEl) return;
+        Array.from(dotsEl.children).forEach((d, idx) => {
+          d.className = idx === selIdx
+            ? 'h-1.5 w-4 rounded-full bg-[#0F2942] transition-all'
+            : 'h-1.5 w-1.5 rounded-full bg-slate-300 transition-all';
+        });
+      };
+
+      if (dotsEl) {
+        dotsEl.innerHTML = '';
+        if (imgs.length > 1) {
+          dotsEl.classList.remove('hidden');
+          imgs.forEach((_, idx) => {
+            const dot = document.createElement('button');
+            dot.type = 'button';
+            dot.addEventListener('click', (ev) => {
+              ev.stopPropagation();
+              selIdx = idx;
+              imgEl.src = imgs[selIdx];
+              updateSelDots();
+            });
+            dotsEl.appendChild(dot);
+          });
+          updateSelDots();
+          selectedProdCarouselTimer = setInterval(() => {
+            selIdx = (selIdx + 1) % imgs.length;
+            imgEl.src = imgs[selIdx];
+            updateSelDots();
+          }, 3200);
+        } else {
+          dotsEl.classList.add('hidden');
+        }
+      }
       document.getElementById('prodCodeBadge').textContent = selectedProduct.code;
       document.getElementById('prodCatBadge').textContent = selectedProduct.category;
       document.getElementById('prodStockBadge').textContent = selectedProduct.stock || 'In Stock';
@@ -1196,18 +1306,44 @@
         topClick.className = 'cursor-pointer';
         topClick.addEventListener('click', () => openProductDetailModal(p));
 
+        const imgs = getProductImages(p);
         const imgBox = document.createElement('div');
         imgBox.className = 'relative aspect-square bg-[#EEF6FA] overflow-hidden';
-        const img = document.createElement('img');
-        img.src = getProductImageUrl(p);
-        img.alt = p.name;
-        img.className = 'w-full h-full object-cover';
-        img.onerror = () => { img.style.opacity = '0.2'; };
+        const slides = [];
+        imgs.forEach((src, sIdx) => {
+          const img = document.createElement('img');
+          img.src = src;
+          img.alt = p.name;
+          img.loading = sIdx === 0 ? 'eager' : 'lazy';
+          img.className = 'w-full h-full object-cover absolute inset-0 transition-opacity duration-700 ease-in-out ' + (sIdx === 0 ? 'opacity-100' : 'opacity-0');
+          img.onerror = () => { if (sIdx === 0) img.style.opacity = '0.2'; else img.remove(); };
+          imgBox.appendChild(img);
+          slides.push(img);
+        });
         const codeTag = document.createElement('span');
-        codeTag.className = 'absolute top-2 left-2 text-[10px] font-bold px-2 py-0.5 rounded-md bg-[#0F2942]/90 text-amber-300 border border-amber-400/40';
+        codeTag.className = 'relative z-10 inline-block mt-2 ml-2 text-[10px] font-bold px-2 py-0.5 rounded-md bg-[#0F2942]/90 text-amber-300 border border-amber-400/40';
         codeTag.textContent = p.code;
-        imgBox.appendChild(img);
         imgBox.appendChild(codeTag);
+        if (imgs.length > 1) {
+          imgBox.dataset.carouselCount = String(imgs.length);
+          imgBox.dataset.carouselIndex = '0';
+          const dotBar = document.createElement('div');
+          dotBar.className = 'absolute bottom-2 left-1/2 -translate-x-1/2 z-10 flex items-center gap-1 px-2 py-1 rounded-full bg-black/45 backdrop-blur-xs';
+          const dots = [];
+          imgs.forEach((_, dIdx) => {
+            const dot = document.createElement('span');
+            dot.className = dIdx === 0
+              ? 'h-1.5 w-3 rounded-full bg-amber-300 transition-all duration-300'
+              : 'h-1.5 w-1.5 rounded-full bg-white/65 transition-all duration-300';
+            dotBar.appendChild(dot);
+            dots.push(dot);
+          });
+          imgBox.appendChild(dotBar);
+          imgBox._slides = slides;
+          imgBox._dots = dots;
+          imgBox.addEventListener('mouseenter', () => { imgBox.dataset.paused = '1'; });
+          imgBox.addEventListener('mouseleave', () => { imgBox.dataset.paused = '0'; });
+        }
         if (isPopularItem(p)) {
           const popTag = document.createElement('span');
           popTag.className = 'absolute top-2 right-2 text-[9px] font-extrabold px-1.5 py-0.5 rounded bg-red-600/90 text-white shadow';
@@ -1275,21 +1411,139 @@
         card.appendChild(actions);
         grid.appendChild(card);
       });
+
+      if (storeCarouselTimer) {
+        clearInterval(storeCarouselTimer);
+        storeCarouselTimer = null;
+      }
+      const multiBoxes = Array.from(grid.querySelectorAll('[data-carousel-count]'));
+      if (multiBoxes.length > 0) {
+        storeCarouselTimer = setInterval(() => {
+          multiBoxes.forEach(box => {
+            if (box.dataset.paused === '1') return;
+            const slides = box._slides || [];
+            const dots = box._dots || [];
+            if (slides.length < 2) return;
+            const prevIdx = parseInt(box.dataset.carouselIndex || '0', 10);
+            const nextIdx = (prevIdx + 1) % slides.length;
+            box.dataset.carouselIndex = String(nextIdx);
+            slides.forEach((s, i) => {
+              s.classList.toggle('opacity-100', i === nextIdx);
+              s.classList.toggle('opacity-0', i !== nextIdx);
+            });
+            dots.forEach((d, i) => {
+              d.className = i === nextIdx
+                ? 'h-1.5 w-3 rounded-full bg-amber-300 transition-all duration-300'
+                : 'h-1.5 w-1.5 rounded-full bg-white/65 transition-all duration-300';
+            });
+          });
+        }, 3200);
+      }
     }
 
-    function openImageLightbox(src, title) {
-      if (!src) return;
-      document.getElementById('lightboxImg').src = src;
-      document.getElementById('lightboxCaption').textContent = title || '';
+    function stopDetailCarousel() {
+      if (detailCarouselTimer) {
+        clearInterval(detailCarouselTimer);
+        detailCarouselTimer = null;
+      }
+    }
+
+    function openImageLightbox(src, title, imagesList, startIdx) {
+      const list = (Array.isArray(imagesList) && imagesList.length > 0) ? imagesList : (src ? [src] : []);
+      if (list.length === 0) return;
+      let idx = typeof startIdx === 'number' ? startIdx : Math.max(0, list.indexOf(src));
+      const imgEl = document.getElementById('lightboxImg');
+      const capEl = document.getElementById('lightboxCaption');
+      const cntEl = document.getElementById('lightboxCounter');
+      const prevBtn = document.getElementById('lightboxPrev');
+      const nextBtn = document.getElementById('lightboxNext');
+      const renderLb = () => {
+        imgEl.src = list[idx];
+        capEl.textContent = title || '';
+        cntEl.textContent = list.length > 1 ? `පින්තූර ${idx + 1} / ${list.length}` : '';
+      };
+      if (list.length > 1) {
+        prevBtn.classList.remove('hidden');
+        nextBtn.classList.remove('hidden');
+        prevBtn.onclick = () => { idx = (idx - 1 + list.length) % list.length; renderLb(); };
+        nextBtn.onclick = () => { idx = (idx + 1) % list.length; renderLb(); };
+      } else {
+        prevBtn.classList.add('hidden');
+        nextBtn.classList.add('hidden');
+      }
+      renderLb();
       document.getElementById('imageLightboxModal').classList.remove('hidden');
     }
 
     function openProductDetailModal(p) {
+      stopDetailCarousel();
       detailModalProduct = p;
       document.getElementById('detailModalCode').textContent = p.code;
       document.getElementById('detailModalCat').textContent = p.category;
       document.getElementById('detailModalStock').textContent = p.stock || 'In Stock';
-      document.getElementById('detailModalImg').src = getProductImageUrl(p);
+      const imgs = getProductImages(p);
+      let curIdx = 0;
+      const dImg = document.getElementById('detailModalImg');
+      const pTabs = document.getElementById('detailModalPhotoTabs');
+      const btnPrev = document.getElementById('btnDetailPrev');
+      const btnNext = document.getElementById('btnDetailNext');
+
+      const setDetailSlide = (nextIdx) => {
+        curIdx = (nextIdx + imgs.length) % imgs.length;
+        dImg.src = imgs[curIdx] || '';
+        if (pTabs) {
+          Array.from(pTabs.children).forEach((btn, bIdx) => {
+            btn.className = bIdx === curIdx
+              ? 'px-3 py-1 rounded-lg bg-[#0F2942] text-amber-300 text-[11px] font-bold transition'
+              : 'px-3 py-1 rounded-lg bg-slate-100 text-slate-700 hover:bg-slate-200 text-[11px] font-bold transition';
+          });
+        }
+      };
+
+      const startDetailAuto = () => {
+        stopDetailCarousel();
+        if (imgs.length > 1) {
+          detailCarouselTimer = setInterval(() => {
+            setDetailSlide(curIdx + 1);
+          }, 3200);
+        }
+      };
+
+      dImg.onclick = () => openImageLightbox(imgs[curIdx], p.name, imgs, curIdx);
+
+      if (pTabs) {
+        pTabs.innerHTML = '';
+        if (imgs.length > 1) {
+          pTabs.classList.remove('hidden');
+          imgs.forEach((_, idx) => {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.textContent = idx === 1 ? 'පින්තූර 2 (භාවිතය)' : `පින්තූර ${idx + 1}`;
+            btn.onclick = () => {
+              setDetailSlide(idx);
+              startDetailAuto();
+            };
+            pTabs.appendChild(btn);
+          });
+        } else {
+          pTabs.classList.add('hidden');
+        }
+      }
+
+      if (btnPrev && btnNext) {
+        if (imgs.length > 1) {
+          btnPrev.classList.remove('hidden');
+          btnNext.classList.remove('hidden');
+          btnPrev.onclick = () => { setDetailSlide(curIdx - 1); startDetailAuto(); };
+          btnNext.onclick = () => { setDetailSlide(curIdx + 1); startDetailAuto(); };
+        } else {
+          btnPrev.classList.add('hidden');
+          btnNext.classList.add('hidden');
+        }
+      }
+
+      setDetailSlide(0);
+      startDetailAuto();
       document.getElementById('detailModalTitle').textContent = p.name;
       document.getElementById('detailModalPrice').textContent = formatRs(p.price) + '/-';
       const mEl = document.getElementById('detailModalMarketPrice');
@@ -1481,9 +1735,12 @@
           if (liveItems.length > 0) {
             catalog = liveItems.map(p => {
               const localMatch = DEFAULT_CATALOG.find(d => d.code.toUpperCase() === p.code.toUpperCase());
-              const m = p.notes.match(/img:([a-zA-Z0-9_-]+)/);
-              if (m && !p.imageUrl) {
-                p.imageUrl = 'https://drive.google.com/thumbnail?id=' + m[1] + '&sz=w1000';
+              const imgMatches = [...p.notes.matchAll(/\bimg(\d*):([a-zA-Z0-9_-]+)/gi)];
+              if (imgMatches.length > 0) {
+                imgMatches.sort((a, b) => (parseInt(a[1] || '1', 10) - parseInt(b[1] || '1', 10)));
+                p.images = imgMatches.map(mx => 'https://drive.google.com/thumbnail?id=' + mx[2] + '&sz=w1600');
+                if (!p.imageUrl) p.imageUrl = p.images[0];
+                if (!p.imageUrl2 && p.images[1]) p.imageUrl2 = p.images[1];
               }
               const mkt = p.notes.match(/mkt:(\d+)/i);
               if (mkt) {
@@ -1604,10 +1861,12 @@
         switchStep(1);
       });
       document.getElementById('btnCloseDetailModal').addEventListener('click', () => {
+        stopDetailCarousel();
         document.getElementById('productDetailModal').classList.add('hidden');
       });
       document.getElementById('productDetailModal').addEventListener('click', (e) => {
         if (e.target.id === 'productDetailModal') {
+          stopDetailCarousel();
           document.getElementById('productDetailModal').classList.add('hidden');
         }
       });
@@ -1632,6 +1891,7 @@
         }
         selectedProduct = detailModalProduct;
         document.getElementById('productSelect').value = selectedProduct.code;
+        stopDetailCarousel();
         document.getElementById('productDetailModal').classList.add('hidden');
         switchMainView('order');
         switchStep(1);
