@@ -258,15 +258,15 @@
               <div class="pt-2 border-t border-slate-200 space-y-1">
                 <div class="flex justify-between">
                   <span class="text-slate-600">භාණ්ඩවල මුළු මිල (COD):</span>
-                  <span id="summaryCod" class="font-bold text-white">Rs. 1,090</span>
+                  <span id="summaryCod" class="font-bold text-slate-900">Rs. 1,090</span>
                 </div>
-                <div class="flex justify-between">
+                <div class="flex justify-between gap-2">
                   <span class="text-slate-600">Delivery ගාස්තුව (Advance):</span>
-                  <span id="summaryDelivery" class="font-bold text-[#0F2942]">Rs. 320</span>
+                  <span id="summaryDelivery" class="font-bold text-[#0F2942] text-right">බර අනුව WhatsApp හරහා දන්වනු ලැබේ</span>
                 </div>
-                <div class="flex justify-between pt-1.5 border-t border-slate-200 text-sm">
-                  <span class="font-bold text-slate-800">මුළු වටිනාකම (Grand Total):</span>
-                  <span id="summaryTotal" class="font-extrabold text-[#B45309]">Rs. 1,410</span>
+                <div class="flex justify-between pt-1.5 border-t border-slate-200 text-xs sm:text-sm">
+                  <span class="font-bold text-slate-800">මුළු වටිනාකම:</span>
+                  <span id="summaryTotal" class="font-extrabold text-[#B45309]">Rs. 1,090 + Delivery</span>
                 </div>
               </div>
             </div>
@@ -304,16 +304,16 @@
           </div>
         </div>
 
-        <div class="rounded-xl bg-amber-500/10 border border-amber-500/25 p-3 text-xs text-amber-100/90 leading-relaxed flex gap-2.5">
-          <i data-lucide="sparkles" class="w-4 h-4 text-[#B45309] shrink-0 mt-0.5"></i>
+        <div class="rounded-xl bg-sky-50 border border-sky-200 p-3.5 text-xs text-slate-700 leading-relaxed flex gap-2.5">
+          <i data-lucide="clock" class="w-4 h-4 text-[#0F2942] shrink-0 mt-0.5"></i>
           <span>
-            <strong>වෙන්කරවා ගැනීම:</strong> භාණ්ඩයේ මුදල (<span id="noteCodAmount" class="font-bold text-white">Rs. 1,090</span>) භාණ්ඩය අතට ලැබුණු පසු (COD) ගෙවිය හැක. ඔබේ ඇණවුම වෙන්කරවා ගැනීම සඳහා Delivery ගාස්තුව පමණක් පියවර 2 හිදී තැන්පත් කළ යුතුය.
+            <strong>පියවර 1:</strong> භාණ්ඩයේ මුදල (<span id="noteCodAmount" class="font-bold text-slate-900">Rs. 1,090</span>) අතට ලැබුණු පසු (COD) ගෙවිය හැක. භාණ්ඩවල බර සහ ප්‍රමාණය අනුව නිවැරදි Delivery ගාස්තුව WhatsApp හරහා දැනුම් දුන් පසු පියවර 2 හිදී ගෙවීම් කළ හැක.
           </span>
         </div>
 
         <button id="btnSubmitOrder" type="submit" class="w-full gold-btn rounded-xl py-3.5 px-5 text-sm sm:text-base flex items-center justify-center gap-2 shadow-xl">
-          <span>ඇණවුම තහවුරු කර ගෙවීම් පියවරට යන්න (Step 2)</span>
-          <i data-lucide="arrow-right" class="w-4 h-4"></i>
+          <span>ඇණවුම යොමු කර Delivery ගාස්තුව ලබාගන්න (WhatsApp)</span>
+          <i data-lucide="message-circle" class="w-4 h-4"></i>
         </button>
       </form>
 
@@ -368,10 +368,27 @@
 
         <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-600 pt-1">
           <span id="s2CustomerLine">පාරිභෝගිකයා: —</span>
-          <button id="btnNotifyStep1Wa" type="button" class="inline-flex items-center gap-1.5 text-emerald-400 hover:text-emerald-300 font-semibold">
+          <button id="btnNotifyStep1Wa" type="button" class="inline-flex items-center gap-1.5 text-emerald-700 hover:text-emerald-800 font-bold">
             <i data-lucide="message-circle" class="w-3.5 h-3.5"></i>
             <span>WhatsApp වෙත ඇණවුම් විස්තර යවන්න</span>
           </button>
+        </div>
+      </div>
+
+      <!-- Waiting for Delivery Quote Notice (Visible before Slip Submitted) -->
+      <div id="step2QuoteWaitingBanner" class="card-surface rounded-2xl p-4 border-amber-400/60 bg-amber-50/90 space-y-2.5">
+        <div class="flex items-start gap-2.5">
+          <i data-lucide="clock" class="w-5 h-5 text-[#B45309] shrink-0 mt-0.5"></i>
+          <div class="text-xs text-slate-800 leading-relaxed space-y-1">
+            <div class="font-bold text-[#0F2942] text-sm">⏳ මදක් රැඳී සිටින්න — Delivery ගාස්තුව දැනුම් දෙන තුරු</div>
+            <p>
+              ඔබේ ඇණවුම් විස්තර WhatsApp වෙත යොමු කළ පසු, අප ආයතනය විසින් නිවැරදි Delivery ගාස්තුව ඔබට දැනුම් දෙනු ඇත. එම ගාස්තුව ලැබුණු පසු පහත බැංකු ගිණුමට මුදල් තැන්පත් කර Slip එක එවන්න.
+            </p>
+          </div>
+        </div>
+        <div id="step2QuotedInputWrap" class="pt-2 border-t border-amber-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <label for="s2QuotedDeliveryInput" class="text-xs font-bold text-[#0F2942]">WhatsApp හරහා ලැබුණු Delivery ගාස්තුව (Rs.):</label>
+          <input id="s2QuotedDeliveryInput" type="number" min="0" placeholder="උදා: 350" class="w-full sm:w-40 bg-white border border-slate-300 rounded-xl px-3 py-1.5 text-sm font-bold text-slate-900 focus:outline-none focus:border-amber-500" />
         </div>
       </div>
 
@@ -1284,10 +1301,8 @@
       renderCartList(totals.items);
 
       document.getElementById('summaryCod').textContent = formatRs(totals.cod);
-      document.getElementById('summaryDelivery').textContent = totals.hasMinDeliv
-        ? formatRs(totals.deliv) + '+'
-        : formatRs(totals.deliv);
-      document.getElementById('summaryTotal').textContent = formatRs(totals.total);
+      document.getElementById('summaryDelivery').textContent = 'බර අනුව WhatsApp හරහා දන්වනු ලැබේ';
+      document.getElementById('summaryTotal').textContent = formatRs(totals.cod) + ' + Delivery';
       document.getElementById('noteCodAmount').textContent = formatRs(totals.cod);
       updateNavAndFloatingCart();
     }
@@ -1325,32 +1340,69 @@
       document.getElementById('s2Code').textContent = currentOrder.code;
       document.getElementById('s2Qty').textContent = currentOrder.qty;
       document.getElementById('s2Cod').textContent = formatRs(currentOrder.codAmount);
-      document.getElementById('s2Delivery').textContent = formatRs(currentOrder.deliveryAmount);
+      document.getElementById('s2Delivery').textContent = (currentOrder.deliveryAmount && Number(currentOrder.deliveryAmount) > 0)
+        ? formatRs(currentOrder.deliveryAmount)
+        : 'WhatsApp හරහා දන්වයි';
       document.getElementById('s2CustomerLine').textContent = `පාරිභෝගිකයා: ${currentOrder.customerName} (${currentOrder.phone1})`;
+
+      const quotedInp = document.getElementById('s2QuotedDeliveryInput');
+      if (quotedInp && currentOrder.deliveryAmount && Number(currentOrder.deliveryAmount) > 0) {
+        quotedInp.value = currentOrder.deliveryAmount;
+      }
 
       const badge = document.getElementById('s2StatusBadge');
       const completedCard = document.getElementById('step2CompletedCard');
       const bankCard = document.getElementById('bankDetailsCard');
       const slipCard = document.getElementById('slipUploadCard');
+      const waitingBanner = document.getElementById('step2QuoteWaitingBanner');
 
       if (currentOrder.status === 'Payment Slip Submitted') {
         badge.textContent = 'ඇණවුම තහවුරුයි ✓';
-        badge.className = 'text-xs font-semibold px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/40';
+        badge.className = 'text-xs font-semibold px-3 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-400';
         completedCard.classList.remove('hidden');
         bankCard.classList.add('hidden');
         slipCard.classList.add('hidden');
+        if (waitingBanner) waitingBanner.classList.add('hidden');
       } else {
-        badge.textContent = 'වෙන්කරවා ගැනීම අපේක්ෂිතයි';
-        badge.className = 'text-xs font-semibold px-3 py-1 rounded-full bg-amber-500/20 text-[#0F2942] border border-amber-500/35';
+        badge.textContent = 'Delivery ගාස්තුව / Slip අපේක්ෂිතයි';
+        badge.className = 'text-xs font-semibold px-3 py-1 rounded-full bg-amber-100 text-[#0F2942] border border-amber-400';
         completedCard.classList.add('hidden');
         bankCard.classList.remove('hidden');
         slipCard.classList.remove('hidden');
+        if (waitingBanner) waitingBanner.classList.remove('hidden');
       }
     }
 
-    function buildStep2Url(orderId) {
+    function buildStep2Url(order) {
       const base = window.location.href.split('?')[0].split('#')[0];
-      return `${base}?order=${encodeURIComponent(orderId)}&step=payment`;
+      if (typeof order === 'string') {
+        return `${base}?order=${encodeURIComponent(order)}&step=payment`;
+      }
+      const p = new URLSearchParams({
+        order: order.orderId,
+        step: 'payment',
+        code: order.code || '',
+        cod: String(order.codAmount || 0),
+        qty: String(order.qty || 1),
+        name: order.customerName || '',
+        phone: order.phone1 || ''
+      });
+      return `${base}?${p.toString()}`;
+    }
+
+    function buildStep1WaMessage(order) {
+      const link = buildStep2Url(order);
+      return `🛒 *Asia Supplier Store — නව ඇණවුමක්*\n` +
+        `Order ID: *${order.orderId}*\n` +
+        `භාණ්ඩ (Codes): ${order.code}\n` +
+        `විස්තර: ${order.productName}\n` +
+        `ප්‍රමාණය: ${order.qty}\n` +
+        `භාණ්ඩ මිල (COD): ${formatRs(order.codAmount)}\n\n` +
+        `👤 නම: ${order.customerName}\n` +
+        `📞 දුරකථන: ${order.phone1}${order.phone2 ? ' / ' + order.phone2 : ''}\n` +
+        `📍 ලිපිනය: ${order.address}\n\n` +
+        `⏳ *මදක් රැඳී සිටින්න:* මෙම භාණ්ඩවල බර සහ ප්‍රමාණය අනුව අයවන නිවැරදි Delivery ගාස්තුව අප විසින් ඔබට දැනුම් දෙනු ඇත.\n\n` +
+        `💳 *අප ආයතනය විසින් Delivery ගාස්තුව දැනුම් දුන් පසු, පහත Link එක Click කර ලබා දී ඇති බැංකු ගිණුමට Delivery ගාස්තුව තැන්පත් කර Slip එක එවන්න:*\n${link}`;
     }
 
     function buildWhatsAppUrl(message) {
@@ -1438,17 +1490,19 @@
         if (savedOrders[orderParam]) {
           currentOrder = savedOrders[orderParam];
         } else {
+          const pCod = parseInt(params.get('cod') || '0', 10) || (selectedProduct ? selectedProduct.price : 0);
+          const pQty = parseInt(params.get('qty') || '1', 10) || 1;
           currentOrder = {
             orderId: orderParam,
-            code: selectedProduct.code,
-            productName: selectedProduct.name,
-            qty: 1,
-            codAmount: selectedProduct.price,
-            deliveryAmount: selectedProduct.delivery,
-            totalAmount: selectedProduct.price + selectedProduct.delivery,
-            customerName: 'Customer',
-            phone1: '',
-            status: 'Pending Advance Payment'
+            code: params.get('code') || (selectedProduct ? selectedProduct.code : ''),
+            productName: params.get('code') || (selectedProduct ? selectedProduct.name : ''),
+            qty: pQty,
+            codAmount: pCod,
+            deliveryAmount: 0,
+            totalAmount: pCod,
+            customerName: params.get('name') || 'Customer',
+            phone1: params.get('phone') || '',
+            status: 'Pending Delivery Quote'
           };
         }
         switchMainView('order');
@@ -1602,7 +1656,7 @@
           `Order ID: *${currentOrder.orderId}*\n` +
           `Product Code: ${currentOrder.code}\n` +
           `Quantity: ${currentOrder.qty}\n` +
-          `Advance Paid: ${formatRs(currentOrder.deliveryAmount)}\n` +
+          `Advance Delivery Paid: ${currentOrder.deliveryAmount > 0 ? formatRs(currentOrder.deliveryAmount) : '(Slip හි සඳහන්)'}\n` +
           `COD Balance: ${formatRs(currentOrder.codAmount)}\n` +
           `Customer: ${currentOrder.customerName} (${currentOrder.phone1})\n` +
           `${slipLine}`;
@@ -1653,8 +1707,8 @@
 
         const orderId = 'ORD-' + Math.floor(1000 + Math.random() * 9000);
         const codAmount = totals.cod;
-        const deliveryAmount = totals.deliv;
-        const totalAmount = totals.total;
+        const deliveryAmount = 0;
+        const totalAmount = codAmount;
 
         currentOrder = {
           orderId,
@@ -1668,7 +1722,7 @@
           address,
           phone1,
           phone2,
-          status: 'Pending Advance Payment',
+          status: 'Pending Delivery Quote',
           slipUrl: ''
         };
 
@@ -1696,25 +1750,27 @@
         isSubmittingOrder = false;
         btn.disabled = false;
         btn.classList.remove('opacity-70');
-        showToast(`ඇණවුම (${orderId}) සටහන් විය! දැන් ගෙවීම් පියවර සම්පූර්ණ කරන්න.`, 'success');
         switchStep(2);
+        showToast(`ඇණවුම (${orderId}) සටහන් විය! WhatsApp හරහා Delivery ගාස්තුව විමසන්න.`, 'success');
+        openWhatsApp(buildStep1WaMessage(currentOrder));
       });
 
-      // Step 2 WhatsApp notification (Order created)
+      // Step 2 quoted delivery input listener
+      document.getElementById('s2QuotedDeliveryInput').addEventListener('input', (e) => {
+        if (!currentOrder) return;
+        const val = parseInt(e.target.value, 10) || 0;
+        currentOrder.deliveryAmount = val;
+        currentOrder.totalAmount = (currentOrder.codAmount || 0) + val;
+        document.getElementById('s2Delivery').textContent = val > 0 ? formatRs(val) : 'WhatsApp හරහා දන්වයි';
+        const allOrders = lsGet(STORAGE_ORDERS_KEY, {});
+        allOrders[currentOrder.orderId] = currentOrder;
+        lsSet(STORAGE_ORDERS_KEY, allOrders);
+      });
+
+      // Step 2 WhatsApp notification (Order created / Ask Delivery Quote)
       document.getElementById('btnNotifyStep1Wa').addEventListener('click', () => {
         if (!currentOrder) return;
-        const msg = `🛒 *Asia Supplier Store — නව ඇණවුමක්*\n` +
-          `Order ID: *${currentOrder.orderId}*\n` +
-          `Product Code: ${currentOrder.code}\n` +
-          `Product: ${currentOrder.productName}\n` +
-          `Quantity: ${currentOrder.qty}\n` +
-          `COD Amount: ${formatRs(currentOrder.codAmount)}\n` +
-          `Advance Delivery: ${formatRs(currentOrder.deliveryAmount)}\n` +
-          `Name: ${currentOrder.customerName}\n` +
-          `Phone: ${currentOrder.phone1}${currentOrder.phone2 ? ' / ' + currentOrder.phone2 : ''}\n` +
-          `Address: ${currentOrder.address}\n` +
-          `Payment Link: ${buildStep2Url(currentOrder.orderId)}`;
-        openWhatsApp(msg);
+        openWhatsApp(buildStep1WaMessage(currentOrder));
       });
 
       // Copy bank details
@@ -1795,7 +1851,7 @@
           `Order ID: *${currentOrder.orderId}*\n` +
           `Product Code: ${currentOrder.code}\n` +
           `Quantity: ${currentOrder.qty}\n` +
-          `Advance Paid: ${formatRs(currentOrder.deliveryAmount)}\n` +
+          `Advance Delivery Paid: ${currentOrder.deliveryAmount > 0 ? formatRs(currentOrder.deliveryAmount) : '(Slip හි සඳහන්)'}\n` +
           `COD Balance: ${formatRs(currentOrder.codAmount)}\n` +
           `Customer: ${currentOrder.customerName} (${currentOrder.phone1})\n` +
           `${slipLine}`;
