@@ -116,15 +116,20 @@
   <!-- Main Container -->
   <main class="max-w-3xl mx-auto px-4 py-4 pb-24 space-y-4">
 
-    <!-- Top Mode Switcher: Store Gallery vs Order Checkout -->
-    <div class="grid grid-cols-2 gap-2 p-1 rounded-2xl bg-white border border-slate-200 shadow-sm">
-      <button id="tabStore" type="button" class="py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold flex items-center justify-center gap-2 transition">
-        <i data-lucide="store" class="w-4 h-4"></i>
-        <span>සියලුම භාණ්ඩ (Store)</span>
+    <!-- Top Mode Switcher: Store Gallery vs Bundles vs Order Checkout -->
+    <div class="grid grid-cols-3 gap-1.5 sm:gap-2 p-1 rounded-2xl bg-white border border-slate-200 shadow-sm">
+      <button id="tabStore" type="button" class="py-2.5 px-2 sm:px-3 rounded-xl text-[11px] sm:text-sm font-bold flex items-center justify-center gap-1.5 transition">
+        <i data-lucide="store" class="w-4 h-4 shrink-0"></i>
+        <span>සියලුම භාණ්ඩ</span>
       </button>
-      <button id="tabOrder" type="button" class="py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold flex items-center justify-center gap-2 transition">
-        <i data-lucide="shopping-bag" class="w-4 h-4"></i>
-        <span>ඇණවුම (Order)</span>
+      <button id="tabBundles" type="button" class="py-2.5 px-2 sm:px-3 rounded-xl text-[11px] sm:text-sm font-bold flex items-center justify-center gap-1.5 transition">
+        <i data-lucide="gift" class="w-4 h-4 shrink-0"></i>
+        <span>බන්ඩල් (Bundles)</span>
+        <span id="navBundlesBadge" class="hidden px-1.5 py-0.5 rounded-full text-[10px] font-extrabold bg-emerald-500 text-white">0</span>
+      </button>
+      <button id="tabOrder" type="button" class="py-2.5 px-2 sm:px-3 rounded-xl text-[11px] sm:text-sm font-bold flex items-center justify-center gap-1.5 transition">
+        <i data-lucide="shopping-bag" class="w-4 h-4 shrink-0"></i>
+        <span>ඇණවුම</span>
         <span id="navCartBadge" class="hidden px-1.5 py-0.5 rounded-full text-[10px] font-extrabold bg-amber-400 text-black">0</span>
       </button>
     </div>
@@ -153,6 +158,23 @@
 
       <!-- Store Product Gallery Grid -->
       <div id="storeProductGrid" class="grid grid-cols-2 sm:grid-cols-3 gap-3"></div>
+    </section>
+
+    <!-- ==================== BUNDLE DEALS VIEW ==================== -->
+    <section id="bundlesSection" class="space-y-4 hidden">
+      <div class="rounded-2xl bg-gradient-to-r from-[#0F2942] to-[#1E3A5F] text-white p-4 shadow-md border border-amber-400/40 space-y-1.5">
+        <div class="flex items-center justify-between gap-2">
+          <h2 class="text-sm sm:text-base font-extrabold text-amber-300 flex items-center gap-2">
+            <i data-lucide="gift" class="w-5 h-5"></i>
+            <span>🎁 විශේෂ බන්ඩල් පැකේජ (Value Bundles)</span>
+          </h2>
+          <span class="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-emerald-500 text-white">100% Genuine Quality</span>
+        </div>
+        <p class="text-xs text-sky-100 leading-relaxed">
+          එකම Supplier ගේ ගැලපෙන භාණ්ඩ කිහිපයක් <strong>එකම Delivery ගාස්තුවකින්</strong> විශේෂ වට්ටම් සහිතව! භෞතික වෙළඳසැල් කුලී, විදුලි සහ ජල බිල්පත් වැනි අමතර වියදම් නොමැතිව Direct Online ලබාදෙන නිසා වෙළඳපොළ මිලට වඩා ඉතා අඩුවෙන් ලබාගත හැක.
+        </p>
+      </div>
+      <div id="bundlesProductGrid" class="grid grid-cols-2 sm:grid-cols-3 gap-3"></div>
     </section>
 
     <!-- ==================== ORDER CHECKOUT VIEW (STEP 1 & 2) ==================== -->
@@ -788,7 +810,7 @@
     // Populate Category Dropdown
     function populateCategories() {
       const sel = document.getElementById('categoryFilter');
-      const cats = Array.from(new Set(catalog.map(p => p.category))).sort();
+      const cats = Array.from(new Set(catalog.filter(p => !isBundleItem(p)).map(p => p.category))).sort();
       sel.innerHTML = '<option value="ALL">සියලුම වර්ග (All)</option>';
       cats.forEach(c => {
         const opt = document.createElement('option');
@@ -804,7 +826,10 @@
       const cat = document.getElementById('categoryFilter').value;
       filteredCatalog = catalog.filter(p => {
         const matchCat = (cat === 'ALL' || p.category === cat);
-        const matchQ = !q || p.code.toLowerCase().includes(q) || p.name.toLowerCase().includes(q) || p.category.toLowerCase().includes(q);
+        const qNum = q.replace(/^#/, '');
+        const itemNo = getItemNumber(p);
+        const matchItemNo = itemNo > 0 && qNum && (String(itemNo) === qNum || String(itemNo).padStart(2, '0') === qNum);
+        const matchQ = !q || matchItemNo || p.code.toLowerCase().includes(q) || p.name.toLowerCase().includes(q) || p.category.toLowerCase().includes(q);
         return matchCat && matchQ;
       });
 
@@ -1205,26 +1230,48 @@
       }
     }
 
+    function isBundleItem(p) {
+      return !!p && (String(p.category || '').toLowerCase() === 'bundles' || /^ASS-B/i.test(p.code || ''));
+    }
+
+    function hasLiveBundleImages(p) {
+      if (!p) return false;
+      const imgs = getProductImages(p);
+      return imgs.length >= 2;
+    }
+
     function switchMainView(view) {
       activeView = view;
       const storeSec = document.getElementById('storeSection');
+      const bundlesSec = document.getElementById('bundlesSection');
       const orderWrap = document.getElementById('orderWorkflowWrap');
       const tabStore = document.getElementById('tabStore');
+      const tabBundles = document.getElementById('tabBundles');
       const tabOrder = document.getElementById('tabOrder');
+
+      const activeCls = 'py-2.5 px-2 sm:px-3 rounded-xl text-[11px] sm:text-sm font-bold flex items-center justify-center gap-1.5 transition bg-[#0F2942] text-amber-300 shadow-md';
+      const idleCls = 'py-2.5 px-2 sm:px-3 rounded-xl text-[11px] sm:text-sm font-bold flex items-center justify-center gap-1.5 transition text-slate-600 hover:text-slate-900 hover:bg-slate-100';
+
+      storeSec.classList.add('hidden');
+      if (bundlesSec) bundlesSec.classList.add('hidden');
+      orderWrap.classList.add('hidden');
+      tabStore.className = idleCls;
+      if (tabBundles) tabBundles.className = idleCls;
+      tabOrder.className = idleCls;
 
       if (view === 'store') {
         storeSec.classList.remove('hidden');
-        orderWrap.classList.add('hidden');
-        tabStore.className = 'py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold flex items-center justify-center gap-2 transition bg-[#0F2942] text-amber-300 shadow-md';
-        tabOrder.className = 'py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold flex items-center justify-center gap-2 transition text-slate-600 hover:text-slate-900 hover:bg-slate-100';
+        tabStore.className = activeCls;
         renderStoreQuickFilters();
         renderStoreCategories();
         renderStoreGrid();
+      } else if (view === 'bundles') {
+        if (bundlesSec) bundlesSec.classList.remove('hidden');
+        if (tabBundles) tabBundles.className = activeCls;
+        renderBundlesGrid();
       } else {
-        storeSec.classList.add('hidden');
         orderWrap.classList.remove('hidden');
-        tabOrder.className = 'py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold flex items-center justify-center gap-2 transition bg-[#0F2942] text-amber-300 shadow-md';
-        tabStore.className = 'py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold flex items-center justify-center gap-2 transition text-slate-600 hover:text-slate-900 hover:bg-slate-100';
+        tabOrder.className = activeCls;
         renderSelectedProduct();
       }
       updateNavAndFloatingCart();
@@ -1298,8 +1345,74 @@
           storeActiveCategory = c;
           renderStoreCategories();
           renderStoreGrid();
+          renderBundlesGrid();
         });
         bar.appendChild(btn);
+      });
+    }
+
+    function renderBundlesGrid() {
+      const grid = document.getElementById('bundlesProductGrid');
+      const badge = document.getElementById('navBundlesBadge');
+      const liveBundles = catalog.filter(p => isBundleItem(p) && hasLiveBundleImages(p));
+      if (badge) {
+        if (liveBundles.length > 0) {
+          badge.textContent = String(liveBundles.length);
+          badge.classList.remove('hidden');
+        } else {
+          badge.classList.add('hidden');
+        }
+      }
+      if (!grid) return;
+      grid.innerHTML = '';
+      if (liveBundles.length === 0) {
+        grid.innerHTML = `
+          <div class="col-span-2 sm:col-span-3 card-surface rounded-2xl p-6 text-center space-y-2">
+            <div class="text-2xl">🎁</div>
+            <div class="text-sm font-extrabold text-[#0F2942]">සුපිරි බන්ඩල් පැකේජ ළඟදීම!</div>
+            <p class="text-xs text-slate-600 max-w-md mx-auto">
+              එකම Delivery ගාස්තුවකින් වටිනා භාණ්ඩ කිහිපයක් ඉතාමත් අඩු මිලට ලබාගත හැකි විශේෂ බන්ඩල් පැකේජ ළඟදීම මෙහි පළ කෙරේ.
+            </p>
+          </div>`;
+        return;
+      }
+      liveBundles.forEach(p => {
+        const imgs = getProductImages(p);
+        const mktPrice = p.marketPrice || Math.round(p.price * 1.35);
+        const saveAmt = Math.max(0, mktPrice - p.price);
+        const card = document.createElement('div');
+        card.className = 'card-surface rounded-2xl overflow-hidden flex flex-col cursor-pointer hover:border-amber-400 transition group';
+        card.innerHTML = `
+          <div class="relative aspect-square bg-slate-100 overflow-hidden">
+            <img src="${imgs[0]}" alt="${p.name}" class="w-full h-full object-cover group-hover:scale-105 transition duration-300" loading="lazy" />
+            <span class="absolute top-2 left-2 px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-[#0F2942] text-amber-300 shadow">${p.code}</span>
+            ${saveAmt > 0 ? `<span class="absolute top-2 right-2 px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-emerald-600 text-white shadow">Save Rs. ${saveAmt.toLocaleString()}</span>` : ''}
+          </div>
+          <div class="p-3 flex-1 flex flex-col justify-between gap-2">
+            <div>
+              <div class="text-[10px] font-bold text-emerald-700">🎁 BUNDLE DEAL • 100% Genuine</div>
+              <h3 class="text-xs sm:text-sm font-extrabold text-slate-900 line-clamp-2 mt-0.5">${p.name}</h3>
+            </div>
+            <div class="space-y-2">
+              <div class="flex items-baseline gap-1.5 flex-wrap">
+                <span class="text-sm sm:text-base font-extrabold text-[#0F2942]">Rs. ${p.price.toLocaleString()}/-</span>
+                ${mktPrice > p.price ? `<span class="text-[11px] text-slate-400 line-through">Rs. ${mktPrice.toLocaleString()}</span>` : ''}
+              </div>
+              <button type="button" class="btn-bundle-order w-full py-2 rounded-xl navy-btn text-[11px] font-bold">ඇණවුම් කරන්න</button>
+            </div>
+          </div>
+        `;
+        card.addEventListener('click', (e) => {
+          if (e.target.closest('.btn-bundle-order')) {
+            e.stopPropagation();
+            selectedProduct = p;
+            cart[p.code] = (cart[p.code] || 0) + 1;
+            switchMainView('order');
+            return;
+          }
+          openProductDetailModal(p);
+        });
+        grid.appendChild(card);
       });
     }
 
@@ -1311,6 +1424,7 @@
       const q = (document.getElementById('storeSearchInput')?.value || '').trim().toLowerCase();
       const maxItemNo = Math.max(0, ...catalog.map(getItemNumber));
       let items = catalog.filter(p => {
+        if (isBundleItem(p)) return false;
         const matchCat = storeActiveCategory === 'ALL' || p.category === storeActiveCategory;
         const matchQ = !q || p.code.toLowerCase().includes(q) || p.name.toLowerCase().includes(q) || p.category.toLowerCase().includes(q);
         return matchCat && matchQ;
@@ -1778,7 +1892,16 @@
         const res = await fetch(`${url}?action=products`);
         const data = await res.json();
         if (data && data.ok && Array.isArray(data.products) && data.products.length > 0) {
-          const liveItems = data.products.filter(p => p.notes && /(item\s*#|live|published)/i.test(p.notes));
+          const liveItems = data.products.filter(p => {
+            if (!p.notes || !/(item\s*#|live|published)/i.test(p.notes)) return false;
+            const isBnd = String(p.category || '').toLowerCase() === 'bundles' || /^ASS-B/i.test(p.code || '');
+            if (isBnd) {
+              const has1 = /\bimg:[a-zA-Z0-9_-]+/i.test(p.notes);
+              const has2 = /\bimg2:[a-zA-Z0-9_-]+/i.test(p.notes);
+              return has1 && has2;
+            }
+            return true;
+          });
           if (liveItems.length > 0) {
             catalog = liveItems.map(p => {
               const localMatch = DEFAULT_CATALOG.find(d => d.code.toUpperCase() === p.code.toUpperCase());
@@ -1893,6 +2016,7 @@
 
       // Storefront & Modal Event Listeners
       document.getElementById('tabStore').addEventListener('click', () => switchMainView('store'));
+      document.getElementById('tabBundles').addEventListener('click', () => switchMainView('bundles'));
       document.getElementById('tabOrder').addEventListener('click', () => {
         if (Object.keys(cart).length === 0 && selectedProduct) {
           // keep cart empty until user clicks add, or show preview
