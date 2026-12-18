@@ -82,6 +82,177 @@
     ::-webkit-scrollbar { width: 6px; height: 6px; }
     ::-webkit-scrollbar-track { background: #E8F4FA; }
     ::-webkit-scrollbar-thumb { background: rgba(212, 175, 55, 0.35); border-radius: 9999px; }
+  
+    /* ==================== ANIMATED OFFERS / BUNDLES THEME ==================== */
+    @keyframes bundleShimmer {
+      0% { transform: translateX(-120%) skewX(-20deg); }
+      100% { transform: translateX(220%) skewX(-20deg); }
+    }
+    @keyframes bundleGradientFlow {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+    @keyframes bundleFloat {
+      0%, 100% { transform: translateY(0) rotate(0deg); }
+      50% { transform: translateY(-5px) rotate(-4deg); }
+    }
+    @keyframes bundleSparkle {
+      0%, 100% { opacity: 0.25; transform: scale(0.75) rotate(0deg); }
+      50% { opacity: 1; transform: scale(1.2) rotate(18deg); }
+    }
+    @keyframes bundlePulseBadge {
+      0%, 100% { transform: scale(1); box-shadow: 0 4px 12px rgba(185, 28, 28, 0.35); }
+      50% { transform: scale(1.06); box-shadow: 0 6px 18px rgba(220, 38, 38, 0.55); }
+    }
+    @keyframes bundleCardIn {
+      from { opacity: 0; transform: translateY(18px) scale(0.97); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    @keyframes bundleTabGlow {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(220, 38, 38, 0.25); }
+      50% { box-shadow: 0 0 0 5px rgba(212, 175, 55, 0.18); }
+    }
+
+    .bundle-tab-attention {
+      position: relative;
+      animation: bundleTabGlow 2.4s ease-in-out infinite;
+    }
+
+    .bundle-hero-banner {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(125deg, #0F2942 0%, #163759 38%, #7F1D1D 78%, #0F2942 100%);
+      background-size: 240% 240%;
+      animation: bundleGradientFlow 8s ease infinite;
+      border: 1.5px solid rgba(212, 175, 55, 0.72);
+      box-shadow: 0 14px 32px -12px rgba(15, 41, 66, 0.45);
+    }
+
+    .bundle-hero-banner::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      width: 45%;
+      background: linear-gradient(90deg, transparent, rgba(253, 230, 138, 0.22), transparent);
+      animation: bundleShimmer 4.2s ease-in-out infinite;
+      pointer-events: none;
+    }
+
+    .bundle-ribbon-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 12px;
+      border-radius: 9999px;
+      background: linear-gradient(135deg, #991B1B 0%, #DC2626 50%, #991B1B 100%);
+      border: 1.5px solid #FDE68A;
+      color: #FEF3C7;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+      font-weight: 800;
+      letter-spacing: 0.01em;
+    }
+
+    .bundle-gift-float {
+      display: inline-block;
+      animation: bundleFloat 2.6s ease-in-out infinite;
+    }
+
+    .bundle-sparkle {
+      position: absolute;
+      color: #FDE68A;
+      pointer-events: none;
+      animation: bundleSparkle 2.4s ease-in-out infinite;
+    }
+
+    .bundle-card-animated {
+      position: relative;
+      opacity: 0;
+      animation: bundleCardIn 0.48s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+      border: 1px solid rgba(212, 175, 55, 0.35);
+    }
+
+    .bundle-card-animated:hover {
+      transform: translateY(-4px);
+      border-color: #D4AF37;
+      box-shadow: 0 18px 34px -14px rgba(15, 41, 66, 0.32), 0 0 0 1px rgba(212, 175, 55, 0.35);
+    }
+
+    .bundle-save-pill {
+      background: linear-gradient(135deg, #991B1B 0%, #DC2626 100%);
+      border: 1px solid #FDE68A;
+      color: #FEF3C7;
+      animation: bundlePulseBadge 2.2s ease-in-out infinite;
+    }
+
+    .bundle-order-btn {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(135deg, #0F2942 0%, #1E3A5F 100%);
+      color: #FDE68A;
+      border: 1px solid rgba(212, 175, 55, 0.7);
+      font-weight: 800;
+      transition: transform 0.16s ease, box-shadow 0.16s ease;
+    }
+
+    .bundle-order-btn::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      width: 45%;
+      background: linear-gradient(90deg, transparent, rgba(253, 230, 138, 0.28), transparent);
+      animation: bundleShimmer 3.2s ease-in-out infinite;
+      pointer-events: none;
+    }
+
+    .bundle-order-btn:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 8px 18px rgba(15, 41, 66, 0.32);
+    }
+
+    .bundle-img-alt {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      transition: opacity 0.45s ease, transform 0.45s ease;
+    }
+    .bundle-card-animated:hover .bundle-img-alt {
+      opacity: 1;
+      transform: scale(1.04);
+    }
+
+    .bundle-strike-price {
+      position: relative;
+      display: inline-block;
+      color: #64748B;
+    }
+    .bundle-strike-price::after {
+      content: '';
+      position: absolute;
+      left: -2px;
+      right: -2px;
+      top: 50%;
+      height: 2px;
+      background: #DC2626;
+      border-radius: 2px;
+      transform: translateY(-50%) rotate(-6deg);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .bundle-tab-attention,
+      .bundle-hero-banner,
+      .bundle-hero-banner::after,
+      .bundle-gift-float,
+      .bundle-sparkle,
+      .bundle-card-animated,
+      .bundle-save-pill,
+      .bundle-order-btn::after {
+        animation: none !important;
+        opacity: 1 !important;
+      }
+    }
+
   </style>
 </head>
 <body class="antialiased selection:bg-amber-500/30 selection:text-amber-100">
@@ -122,10 +293,10 @@
         <i data-lucide="store" class="w-4 h-4 shrink-0"></i>
         <span>සියලුම භාණ්ඩ</span>
       </button>
-      <button id="tabBundles" type="button" class="py-2.5 px-2 sm:px-3 rounded-xl text-[11px] sm:text-sm font-bold flex items-center justify-center gap-1.5 transition">
-        <i data-lucide="gift" class="w-4 h-4 shrink-0"></i>
-        <span>බන්ඩල් (Bundles)</span>
-        <span id="navBundlesBadge" class="hidden px-1.5 py-0.5 rounded-full text-[10px] font-extrabold bg-emerald-500 text-white">0</span>
+      <button id="tabBundles" type="button" class="bundle-tab-attention py-2.5 px-2 sm:px-3 rounded-xl text-[11px] sm:text-sm font-bold flex items-center justify-center gap-1.5 transition">
+        <span class="bundle-gift-float text-sm leading-none">🎁</span>
+        <span>බන්ඩල් (Offers)</span>
+        <span id="navBundlesBadge" class="hidden px-1.5 py-0.5 rounded-full text-[10px] font-extrabold bg-red-600 text-amber-200 border border-amber-300/70 shadow-sm">0</span>
       </button>
       <button id="tabOrder" type="button" class="py-2.5 px-2 sm:px-3 rounded-xl text-[11px] sm:text-sm font-bold flex items-center justify-center gap-1.5 transition">
         <i data-lucide="shopping-bag" class="w-4 h-4 shrink-0"></i>
@@ -162,17 +333,35 @@
 
     <!-- ==================== BUNDLE DEALS VIEW ==================== -->
     <section id="bundlesSection" class="space-y-4 hidden">
-      <div class="rounded-2xl bg-gradient-to-r from-[#0F2942] to-[#1E3A5F] text-white p-4 shadow-md border border-amber-400/40 space-y-1.5">
-        <div class="flex items-center justify-between gap-2">
-          <h2 class="text-sm sm:text-base font-extrabold text-amber-300 flex items-center gap-2">
-            <i data-lucide="gift" class="w-5 h-5"></i>
-            <span>🎁 විශේෂ බන්ඩල් පැකේජ (Value Bundles)</span>
-          </h2>
-          <span class="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-emerald-500 text-white">100% Genuine Quality</span>
+      <div class="bundle-hero-banner rounded-2xl text-white p-4 sm:p-5 space-y-2.5">
+        <span class="bundle-sparkle text-sm top-3 right-4" style="animation-delay:0s;">✦</span>
+        <span class="bundle-sparkle text-xs bottom-4 right-14" style="animation-delay:0.8s;">✧</span>
+        <span class="bundle-sparkle text-xs top-8 right-24" style="animation-delay:1.5s;">✦</span>
+
+        <div class="relative z-10 flex flex-wrap items-center justify-between gap-2">
+          <div class="bundle-ribbon-pill text-xs sm:text-sm">
+            <span class="bundle-gift-float">🎁</span>
+            <span>ඇදහිය නොහැකි වාසි</span>
+          </div>
+          <span id="bundleMaxSavePill" class="px-2.5 py-0.5 rounded-full text-[10px] sm:text-[11px] font-extrabold bg-amber-300 text-[#0F2942] shadow">
+            100% Genuine • Single COD
+          </span>
         </div>
-        <p class="text-xs text-sky-100 leading-relaxed">
-          එකම Supplier ගේ ගැලපෙන භාණ්ඩ කිහිපයක් <strong>එකම Delivery ගාස්තුවකින්</strong> විශේෂ වට්ටම් සහිතව! භෞතික වෙළඳසැල් කුලී, විදුලි සහ ජල බිල්පත් වැනි අමතර වියදම් නොමැතිව Direct Online ලබාදෙන නිසා වෙළඳපොළ මිලට වඩා ඉතා අඩුවෙන් ලබාගත හැක.
-        </p>
+
+        <div class="relative z-10 space-y-1">
+          <h2 class="text-base sm:text-lg font-extrabold text-amber-200 tracking-tight">
+            විශේෂ බන්ඩල් පැකේජ (Value Bundles)
+          </h2>
+          <p class="text-xs sm:text-[13px] text-sky-50/95 leading-relaxed max-w-2xl">
+            එකම Supplier ගේ ගැලපෙන භාණ්ඩ කිහිපයක් <strong>එකම Delivery ගාස්තුවකින් (Rs. 280)</strong> විශේෂ වට්ටම් සහිතව! භෞතික වෙළඳසැල් කුලී හා අමතර වියදම් නොමැතිව Direct Online ලබාදෙන නිසා වෙළඳපොළ මිලට වඩා විශාල ඉතිරියක්.
+          </p>
+        </div>
+
+        <div class="relative z-10 flex flex-wrap gap-1.5 pt-0.5 text-[10px] sm:text-[11px] font-bold">
+          <span class="px-2.5 py-1 rounded-full bg-white/12 border border-amber-300/40 text-amber-100">✓ 100% Genuine Branded</span>
+          <span class="px-2.5 py-1 rounded-full bg-white/12 border border-amber-300/40 text-amber-100">✓ තනි Delivery Rs. 280</span>
+          <span class="px-2.5 py-1 rounded-full bg-white/12 border border-amber-300/40 text-amber-100">✓ Cash on Delivery</span>
+        </div>
       </div>
       <div id="bundlesProductGrid" class="grid grid-cols-2 sm:grid-cols-3 gap-3"></div>
     </section>
@@ -595,6 +784,7 @@
         </div>
       </div>
 
+      <div id="detailModalBundleBreakdown" class="hidden rounded-xl bg-amber-50/70 border border-amber-300/80 p-3 space-y-2"></div>
       <div id="detailModalDesc" class="rounded-xl bg-slate-50 border border-slate-200 p-3.5 text-xs text-slate-800 leading-relaxed whitespace-pre-line"></div>
 
       <div class="grid grid-cols-2 gap-2.5 pt-1">
@@ -1230,6 +1420,106 @@
       }
     }
 
+
+    const BUNDLE_BREAKDOWNS = {
+      'ASS-B02': [
+        { name: 'Ring Pendant & Earring Set', mkt: 395, bnd: 294 },
+        { name: 'Initial Heart Necklace', mkt: 345, bnd: 267 },
+        { name: 'Butterfly Necklace', mkt: 295, bnd: 242 },
+        { name: 'Black Jhumka Earrings', mkt: 295, bnd: 242 }
+      ],
+      'ASS-B01': [
+        { name: 'Stud Earrings', mkt: 495, bnd: 374 },
+        { name: 'Butterfly Set', mkt: 395, bnd: 317 },
+        { name: '3-Style Set', mkt: 425, bnd: 357 },
+        { name: 'Beaded Bracelet (1pc)', mkt: 345, bnd: 272 }
+      ],
+      'ASS-B03': [
+        { name: 'DIY Mask Bowl Set (4-in-1)', mkt: 495, bnd: 435 },
+        { name: 'Foot Care Tool (4-in-1)', mkt: 365, bnd: 260 },
+        { name: 'Aloe Vera Gel (150ml)', mkt: 695, bnd: 560 },
+        { name: 'K.Brothers Black Soap', mkt: 595, bnd: 475 }
+      ],
+      'ASS-B04': [
+        { name: '30pcs Building Blocks', mkt: 420, bnd: 371 },
+        { name: 'Mini Chef Kitchen Set', mkt: 395, bnd: 357 },
+        { name: 'Kids Doctor Play Set', mkt: 345, bnd: 287 },
+        { name: 'DIY Diamond Painting Kit', mkt: 675, bnd: 590 }
+      ],
+      'ASS-B05': [
+        { name: 'Emaar Black Watch', mkt: 1650, bnd: 1200 },
+        { name: "Men's Pendant Chain", mkt: 525, bnd: 430 },
+        { name: 'Cadbury Dairy Milk 135g', mkt: 1400, bnd: 1255 }
+      ],
+      'ASS-B06': [
+        { name: 'Emaar Black Watch', mkt: 1650, bnd: 1200 },
+        { name: "Men's Pendant Chain", mkt: 525, bnd: 430 },
+        { name: 'Beard Growth Oil', mkt: 975, bnd: 805 }
+      ],
+      'ASS-B07': [
+        { name: 'Clear Makeup Organizer Bag', mkt: 1695, bnd: 1475 },
+        { name: 'Mi Fi Make Up Panc Stick', mkt: 1195, bnd: 970 },
+        { name: 'Circle & Heart Jewelry Set', mkt: 395, bnd: 290 }
+      ],
+      'ASS-B08': [
+        { name: 'K.Brothers Black Soap', mkt: 595, bnd: 475 },
+        { name: 'Aloe Vera Gel (150ml)', mkt: 695, bnd: 560 },
+        { name: 'Vatika Hair Cream (140ml)', mkt: 1275, bnd: 1070 },
+        { name: "Johnson's Soft Cream (200ml)", mkt: 1775, bnd: 1485 }
+      ],
+      'ASS-B09': [
+        { name: 'Baby Care Kit (5-in-1)', mkt: 695, bnd: 571 },
+        { name: 'Baby Bangle Set', mkt: 695, bnd: 522 },
+        { name: 'Kids Crab Shampoo Visor', mkt: 945, bnd: 767 }
+      ],
+      'ASS-B10': [
+        { name: '2027 Daily Planner A5', mkt: 1150, bnd: 1008 },
+        { name: 'Wooden Flip Calendar', mkt: 1195, bnd: 1047 },
+        { name: 'Cadbury Dairy Milk 135g', mkt: 1400, bnd: 1255 }
+      ]
+    };
+
+    const HOT_BUNDLE_NUMS = new Set([65, 68, 70]);
+
+    function renderBundleBreakdownIntoModal(p) {
+      const box = document.getElementById('detailModalBundleBreakdown');
+      if (!box) return;
+      const items = BUNDLE_BREAKDOWNS[String(p.code || '').toUpperCase()];
+      if (!items || !items.length) {
+        box.classList.add('hidden');
+        box.innerHTML = '';
+        return;
+      }
+      const totalMkt = items.reduce((s, it) => s + it.mkt, 0);
+      const totalBnd = items.reduce((s, it) => s + it.bnd, 0);
+      const totalSave = Math.max(0, totalMkt - totalBnd);
+      box.innerHTML = `
+        <div class="flex items-center justify-between gap-2">
+          <span class="text-xs font-extrabold text-[#0F2942]">🎁 බන්ඩලයට ඇතුළත් භාණ්ඩ (${items.length})</span>
+          <span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-red-600 text-amber-100">රු. ${totalSave.toLocaleString()}ක ඉතිරියක්</span>
+        </div>
+        <div class="divide-y divide-amber-200/70">
+          ${items.map(it => `
+            <div class="py-1.5 flex items-center justify-between gap-2 text-xs">
+              <span class="font-semibold text-slate-800">• ${it.name}</span>
+              <span class="shrink-0 flex items-center gap-1.5">
+                <span class="bundle-strike-price text-[11px]">Rs. ${it.mkt.toLocaleString()}</span>
+                <span class="font-extrabold text-[#0F2942]">Rs. ${it.bnd.toLocaleString()}</span>
+              </span>
+            </div>
+          `).join('')}
+        </div>
+        <div class="pt-1.5 border-t border-amber-300 flex items-center justify-between text-xs font-extrabold">
+          <span class="text-[#0F2942]">මුළු බන්ඩල් මිල</span>
+          <span class="flex items-center gap-2">
+            <span class="bundle-strike-price text-[11px] font-semibold">Rs. ${totalMkt.toLocaleString()}</span>
+            <span class="text-red-700 text-sm">රු. ${totalBnd.toLocaleString()}/-</span>
+          </span>
+        </div>
+      `;
+      box.classList.remove('hidden');
+    }
+
     function isBundleItem(p) {
       return !!p && (String(p.category || '').toLowerCase() === 'bundles' || /^ASS-B/i.test(p.code || ''));
     }
@@ -1256,7 +1546,7 @@
       if (bundlesSec) bundlesSec.classList.add('hidden');
       orderWrap.classList.add('hidden');
       tabStore.className = idleCls;
-      if (tabBundles) tabBundles.className = idleCls;
+      if (tabBundles) tabBundles.className = idleCls + (view !== 'bundles' ? ' bundle-tab-attention' : '');
       tabOrder.className = idleCls;
 
       if (view === 'store') {
@@ -1376,29 +1666,46 @@
           </div>`;
         return;
       }
-      liveBundles.forEach(p => {
+      const maxSave = liveBundles.reduce((mx, p) => {
+        const mk = p.marketPrice || Math.round(p.price * 1.35);
+        return Math.max(mx, Math.max(0, mk - p.price));
+      }, 0);
+      const maxSaveEl = document.getElementById('bundleMaxSavePill');
+      if (maxSaveEl) {
+        maxSaveEl.textContent = maxSave > 0
+          ? `රු. ${maxSave.toLocaleString()} දක්වා ඉතිරියක්!`
+          : '100% Genuine • Single COD';
+      }
+
+      liveBundles.forEach((p, idx) => {
         const imgs = getProductImages(p);
+        const itemNo = getItemNumber(p);
         const mktPrice = p.marketPrice || Math.round(p.price * 1.35);
         const saveAmt = Math.max(0, mktPrice - p.price);
         const card = document.createElement('div');
-        card.className = 'card-surface rounded-2xl overflow-hidden flex flex-col cursor-pointer hover:border-amber-400 transition group';
+        card.className = 'card-surface bundle-card-animated rounded-2xl overflow-hidden flex flex-col cursor-pointer group';
+        card.style.animationDelay = `${Math.min(idx * 65, 520)}ms`;
         card.innerHTML = `
           <div class="relative aspect-square bg-slate-100 overflow-hidden">
-            <img src="${imgs[0]}" alt="${p.name}" class="w-full h-full object-cover group-hover:scale-105 transition duration-300" loading="lazy" />
-            <span class="absolute top-2 left-2 px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-[#0F2942] text-amber-300 shadow">${p.code}</span>
-            ${saveAmt > 0 ? `<span class="absolute top-2 right-2 px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-emerald-600 text-white shadow">Save Rs. ${saveAmt.toLocaleString()}</span>` : ''}
+            <img src="${imgs[0]}" alt="${p.name}" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" loading="lazy" />
+            ${imgs[1] ? `<img src="${imgs[1]}" alt="${p.name} Lifestyle" class="bundle-img-alt w-full h-full object-cover" loading="lazy" />` : ''}
+            <span class="absolute top-2 left-2 px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-[#0F2942]/95 text-amber-300 border border-amber-300/60 shadow">${itemNo ? `#${itemNo}` : p.code}</span>
+            ${(HOT_BUNDLE_NUMS.has(itemNo) || /hot|popular|limited/i.test(p.notes || '')) ? `<span class="absolute bottom-2 left-2 px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-amber-300 text-[#0F2942] border border-red-600/60 shadow">🔥 සීමිත තොග</span>` : ''}
+            ${saveAmt > 0 ? `<span class="bundle-save-pill absolute top-2 right-2 px-2 py-0.5 rounded-full text-[10px] font-extrabold">රු. ${saveAmt.toLocaleString()}ක ඉතිරියක්</span>` : ''}
           </div>
-          <div class="p-3 flex-1 flex flex-col justify-between gap-2">
+          <div class="p-3 flex-1 flex flex-col justify-between gap-2 bg-gradient-to-b from-white to-amber-50/35">
             <div>
-              <div class="text-[10px] font-bold text-emerald-700">🎁 BUNDLE DEAL • 100% Genuine</div>
+              <div class="text-[10px] font-bold text-red-700 flex items-center gap-1">
+                <span>🎁</span><span>VALUE BUNDLE • 100% Genuine</span>
+              </div>
               <h3 class="text-xs sm:text-sm font-extrabold text-slate-900 line-clamp-2 mt-0.5">${p.name}</h3>
             </div>
             <div class="space-y-2">
-              <div class="flex items-baseline gap-1.5 flex-wrap">
-                <span class="text-sm sm:text-base font-extrabold text-[#0F2942]">Rs. ${p.price.toLocaleString()}/-</span>
-                ${mktPrice > p.price ? `<span class="text-[11px] text-slate-400 line-through">Rs. ${mktPrice.toLocaleString()}</span>` : ''}
+              <div class="flex items-baseline gap-2 flex-wrap">
+                <span class="text-sm sm:text-base font-extrabold text-[#0F2942]">රු. ${p.price.toLocaleString()}/-</span>
+                ${mktPrice > p.price ? `<span class="bundle-strike-price text-[11px] font-semibold">Rs. ${mktPrice.toLocaleString()}</span>` : ''}
               </div>
-              <button type="button" class="btn-bundle-order w-full py-2 rounded-xl navy-btn text-[11px] font-bold">ඇණවුම් කරන්න</button>
+              <button type="button" class="btn-bundle-order bundle-order-btn w-full py-2 rounded-xl text-[11px] sm:text-xs">ඇණවුම් කරන්න</button>
             </div>
           </div>
         `;
@@ -1716,6 +2023,7 @@
       }
       document.getElementById('detailModalDelivery').textContent = 'Delivery: ' + (p.deliveryNote || formatRs(p.delivery));
       document.getElementById('detailModalDesc').textContent = getProductDescription(p);
+      renderBundleBreakdownIntoModal(p);
 
       updateDetailModalAddBtn();
       document.getElementById('productDetailModal').classList.remove('hidden');
