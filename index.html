@@ -353,7 +353,7 @@
             විශේෂ බන්ඩල් පැකේජ (Value Bundles)
           </h2>
           <p class="text-xs sm:text-[13px] text-sky-50/95 leading-relaxed max-w-2xl">
-            එකම Supplier ගේ ගැලපෙන භාණ්ඩ කිහිපයක් <strong>එකම Delivery ගාස්තුවකින් (Rs. 280)</strong> විශේෂ වට්ටම් සහිතව! භෞතික වෙළඳසැල් කුලී හා අමතර වියදම් නොමැතිව Direct Online ලබාදෙන නිසා වෙළඳපොළ මිලට වඩා විශාල ඉතිරියක්.
+            භෞතික වෙළඳසැල් කුලී හා අමතර වියදම් නොමැතිව Direct Online ලබාදෙන නිසා වෙළඳපොළ මිලට වඩා විශාල ඉතිරියක්.
           </p>
         </div>
 
@@ -1705,16 +1705,31 @@
                 <span class="text-sm sm:text-base font-extrabold text-[#0F2942]">රු. ${p.price.toLocaleString()}/-</span>
                 ${mktPrice > p.price ? `<span class="bundle-strike-price text-[11px] font-semibold">Rs. ${mktPrice.toLocaleString()}</span>` : ''}
               </div>
-              <button type="button" class="btn-bundle-order bundle-order-btn w-full py-2 rounded-xl text-[11px] sm:text-xs">ඇණවුම් කරන්න</button>
+              <div class="grid grid-cols-2 gap-1.5">
+                <button type="button" class="btn-bundle-info py-1.5 px-2 rounded-lg bg-slate-100 hover:bg-slate-200 border border-slate-300 text-slate-800 text-[11px] font-semibold transition">විස්තර</button>
+                <button type="button" class="btn-bundle-cart py-1.5 px-2 rounded-lg text-[11px] font-bold transition ${cart[p.code] ? 'bg-red-700 hover:bg-red-800 border border-red-800 text-white' : 'bundle-order-btn'}">${cart[p.code] ? '✓ ඉවත් කරන්න' : '+ එක් කරන්න'}</button>
+              </div>
             </div>
           </div>
         `;
         card.addEventListener('click', (e) => {
-          if (e.target.closest('.btn-bundle-order')) {
+          if (e.target.closest('.btn-bundle-info')) {
             e.stopPropagation();
-            selectedProduct = p;
-            cart[p.code] = (cart[p.code] || 0) + 1;
-            switchMainView('order');
+            openProductDetailModal(p);
+            return;
+          }
+          if (e.target.closest('.btn-bundle-cart')) {
+            e.stopPropagation();
+            if (cart[p.code]) {
+              delete cart[p.code];
+              showToast(`${p.name} බිල්පතෙන් ඉවත් කළා.`, 'info');
+            } else {
+              cart[p.code] = 1;
+              selectedProduct = p;
+              showToast(`${p.name} බිල්පතට එක් කළා!`, 'success');
+            }
+            renderBundlesGrid();
+            updateNavAndFloatingCart();
             return;
           }
           openProductDetailModal(p);
