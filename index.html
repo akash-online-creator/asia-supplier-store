@@ -1908,7 +1908,7 @@
           imgBox.dataset.carouselIndex = '0';
           imgBox._dots = [];
           imgBox._slides = slides;
-          imgBox._dots = dots;
+          imgBox._dots = [];
         }
         if (isPopularItem(p)) {
           const popTag = document.createElement('span');
@@ -2372,11 +2372,16 @@
           applyCatalogFilter();
           renderStoreCategories();
           renderStoreGrid();
+          if (typeof renderBundlesGrid === 'function') renderBundlesGrid();
 
         } else {
+          isLiveCatalogLoading = false;
           syncText.textContent = 'Catalog Ready';
+          if (typeof renderBundlesGrid === 'function') renderBundlesGrid();
         }
       } catch (err) {
+        isLiveCatalogLoading = false;
+        if (typeof renderBundlesGrid === 'function') renderBundlesGrid();
         syncText.textContent = 'Offline Catalog Mode';
         showToast('Sheet වෙත සම්බන්ධ වීමට නොහැකි විය. Local දත්ත භාවිතා වේ.', 'info');
       }
@@ -2387,9 +2392,7 @@
       if (window.lucide) lucide.createIcons();
 
       scriptUrl = DEFAULT_SCRIPT_URL;
-      isLiveCatalogLoading = false;
       document.getElementById('catalogCountBadge').textContent = `${catalog.length} Items`;
-      if (typeof renderBundlesGrid === 'function') renderBundlesGrid();
 
       populateCategories();
 
