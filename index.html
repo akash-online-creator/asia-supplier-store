@@ -1026,7 +1026,7 @@
     const WHATSAPP_NUMBER = '94710397999';
     const STORAGE_ORDERS_KEY = 'ass_orders_v1';
     const STORAGE_SCRIPT_KEY = 'ass_script_url_v1';
-    const DEFAULT_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyLyD44-mWIK_mxS3oTo7-JYRKiC8BUiTQPtL9j0vnFbcClZmiPtj-oSzxmKaud9iGYmw/exec';
+    const DEFAULT_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyURmbJZ4FE3JQ1jVC36U8XuB-W8ZbjCQQg7VtSpW_IoFhw7bIJ01tZgT-GOaP3ZFrQEw/exec';
     const DRIVE_IMAGE_IDS = {
       'ASS-01-072': '1L40iRhFQ1OyKAqfmDg71oJt5xr949cEt',
       'ASS-01-087': '1CStpSa8P2u-RkYFLACDwnOfKLwyAUQXi',
@@ -2475,13 +2475,22 @@
         const data = await res.json();
         if (data && data.ok && Array.isArray(data.products) && data.products.length > 0) {
           const liveItems = data.products.filter(p => {
-            if (!p.notes || !/(item\s*#|live|published)/i.test(p.notes)) return false;
+            if (!p.notes) return false;
+            if (/\bpub:0\b/i.test(p.notes)) return false;
+            const has1 = /\bimg:[a-zA-Z0-9_-]+/i.test(p.notes);
+            const has2 = /\bimg2:[a-zA-Z0-9_-]+/i.test(p.notes);
+            const mNo = p.notes.match(/Item\s*#(\d+)/i);
+            const itemNo = mNo ? parseInt(mNo[1], 10) : 0;
             const isBnd = String(p.category || '').toLowerCase() === 'bundles' || /^ASS-B/i.test(p.code || '');
-            if (isBnd) {
-              const has1 = /\bimg:[a-zA-Z0-9_-]+/i.test(p.notes);
-              const has2 = /\bimg2:[a-zA-Z0-9_-]+/i.test(p.notes);
-              return has1 && has2;
+            // Strict 3-tick gate: for items #71+ (and any item without #), require img1 + img2 + pub:1 (or fb:1 & wa:1 & pub:1)
+            if (itemNo >= 71 || (!mNo && !/(live|published)/i.test(p.notes))) {
+              const hasPub = /\bpub:1\b/i.test(p.notes);
+              const hasFb = /\bfb:1\b/i.test(p.notes);
+              const hasWa = /\bwa:1\b/i.test(p.notes);
+              return has1 && has2 && hasPub && (hasFb && hasWa || !/\b(fb|wa):0\b/i.test(p.notes));
             }
+            if (!/(item\s*#|live|published)/i.test(p.notes)) return false;
+            if (isBnd) return has1 && has2;
             return true;
           });
           if (liveItems.length > 0) {
