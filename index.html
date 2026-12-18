@@ -63,18 +63,21 @@
     .strikethrough-red {
       position: relative;
       display: inline-block;
-      color: #64748B;
+      color: #334155;
+      font-weight: 700;
+      font-size: 0.92rem;
+      letter-spacing: 0.01em;
     }
 
     .strikethrough-red::after {
       content: '';
       position: absolute;
-      left: -4px;
-      right: -4px;
-      top: 50%;
-      height: 2.5px;
-      background: #EF4444;
-      transform: rotate(-8deg);
+      left: -3px;
+      right: -3px;
+      top: 52%;
+      height: 2px;
+      background: rgba(153, 27, 27, 0.92);
+      transform: translateY(-50%) rotate(-7deg);
       border-radius: 2px;
     }
 
@@ -225,18 +228,20 @@
     .bundle-strike-price {
       position: relative;
       display: inline-block;
-      color: #64748B;
+      color: #334155;
+      font-weight: 700;
+      letter-spacing: 0.01em;
     }
     .bundle-strike-price::after {
       content: '';
       position: absolute;
       left: -2px;
       right: -2px;
-      top: 50%;
-      height: 2px;
-      background: #DC2626;
+      top: 52%;
+      height: 1.8px;
+      background: rgba(153, 27, 27, 0.92);
       border-radius: 2px;
-      transform: translateY(-50%) rotate(-6deg);
+      transform: translateY(-50%) rotate(-7deg);
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -251,6 +256,56 @@
         animation: none !important;
         opacity: 1 !important;
       }
+    }
+
+
+    /* Animated Gift Box photo switcher */
+    .gift-toggle-btn {
+      position: relative;
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      width: 58px;
+      height: 52px;
+      border-radius: 14px;
+      border: 1.5px solid #CBD5E1;
+      background: #F8FAFC;
+      cursor: pointer;
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+    }
+    .gift-toggle-btn.gift-open {
+      background: linear-gradient(135deg, #FEF3C7 0%, #FFFBEB 100%);
+      border-color: #D97706;
+      box-shadow: 0 8px 18px -6px rgba(217, 119, 6, 0.45);
+      transform: translateY(-2px) scale(1.06);
+    }
+    .gift-svg { width: 32px; height: 32px; overflow: visible; }
+    .gift-lid {
+      transform-origin: 4px 14px;
+      transition: transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .gift-toggle-btn.gift-open .gift-lid {
+      transform: translate(-2px, -5px) rotate(-32deg);
+    }
+    .gift-burst {
+      opacity: 0;
+      transform: scale(0.4);
+      transform-origin: 16px 10px;
+      transition: opacity 0.35s ease, transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .gift-toggle-btn.gift-open .gift-burst {
+      opacity: 1;
+      transform: scale(1);
+    }
+    @keyframes giftIdleWiggle {
+      0%, 100% { transform: rotate(0deg); }
+      25% { transform: rotate(-4deg); }
+      75% { transform: rotate(4deg); }
+    }
+    .gift-toggle-btn:not(.gift-open):hover {
+      animation: giftIdleWiggle 0.45s ease;
+      border-color: #94A3B8;
     }
 
   </style>
@@ -343,9 +398,7 @@
             <span class="bundle-gift-float">🎁</span>
             <span>ඇදහිය නොහැකි වාසි</span>
           </div>
-          <span id="bundleMaxSavePill" class="px-2.5 py-0.5 rounded-full text-[10px] sm:text-[11px] font-extrabold bg-amber-300 text-[#0F2942] shadow">
-            100% Genuine • Single COD
-          </span>
+
         </div>
 
         <div class="relative z-10 space-y-1">
@@ -359,7 +412,6 @@
 
         <div class="relative z-10 flex flex-wrap gap-1.5 pt-0.5 text-[10px] sm:text-[11px] font-bold">
           <span class="px-2.5 py-1 rounded-full bg-white/12 border border-amber-300/40 text-amber-100">✓ 100% Genuine Branded</span>
-          <span class="px-2.5 py-1 rounded-full bg-white/12 border border-amber-300/40 text-amber-100">✓ තනි Delivery Rs. 280</span>
           <span class="px-2.5 py-1 rounded-full bg-white/12 border border-amber-300/40 text-amber-100">✓ Cash on Delivery</span>
         </div>
       </div>
@@ -1049,6 +1101,9 @@
     }
 
     let storeCarouselTimer = null;
+    let bundleCarouselTimer = null;
+    let isLiveCatalogLoading = true;
+    const ASS_CACHE_KEY = 'ass_cached_catalog_v1';
     let detailCarouselTimer = null;
     let selectedProdCarouselTimer = null;
 
@@ -1128,7 +1183,7 @@
         });
         if (items.length === 1) {
           const singleProd = items[0].prod;
-          if (singleProd.delivery && Number(singleProd.delivery) > 0) {
+          if (!isBundleItem(singleProd) && singleProd.delivery && Number(singleProd.delivery) > 0) {
             deliv = Number(singleProd.delivery);
             hasKnownDelivery = true;
             if (singleProd.deliveryNote && (singleProd.deliveryNote.includes('අවම') || singleProd.deliveryNote.includes('සිට'))) {
@@ -1495,26 +1550,30 @@
       const totalSave = Math.max(0, totalMkt - totalBnd);
       box.innerHTML = `
         <div class="flex items-center justify-between gap-2">
-          <span class="text-xs font-extrabold text-[#0F2942]">🎁 බන්ඩලයට ඇතුළත් භාණ්ඩ (${items.length})</span>
-          <span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-red-600 text-amber-100">රු. ${totalSave.toLocaleString()}ක ඉතිරියක්</span>
+          <span class="text-xs sm:text-sm font-extrabold text-[#0F2942]">🎁 බන්ඩලයට ඇතුළත් භාණ්ඩ (${items.length})</span>
+          <span class="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-red-700 text-amber-100">ඔබේ ඉතිරිය: රු. ${totalSave.toLocaleString()}</span>
+        </div>
+        <div class="grid grid-cols-[1fr_auto_auto] gap-x-3 pt-1 pb-1 text-[10px] font-extrabold text-slate-500 border-b border-amber-300/80">
+          <span>භාණ්ඩය</span>
+          <span class="text-right">වෙළඳපොළ මිල</span>
+          <span class="text-right">බන්ඩල් මිල</span>
         </div>
         <div class="divide-y divide-amber-200/70">
           ${items.map(it => `
-            <div class="py-1.5 flex items-center justify-between gap-2 text-xs">
-              <span class="font-semibold text-slate-800">• ${it.name}</span>
-              <span class="shrink-0 flex items-center gap-1.5">
-                <span class="bundle-strike-price text-[11px]">Rs. ${it.mkt.toLocaleString()}</span>
-                <span class="font-extrabold text-[#0F2942]">Rs. ${it.bnd.toLocaleString()}</span>
-              </span>
+            <div class="py-2 grid grid-cols-[1fr_auto_auto] gap-x-3 items-center text-xs sm:text-[13px]">
+              <span class="font-semibold text-slate-900">• ${it.name}</span>
+              <span class="text-right"><span class="bundle-strike-price text-xs sm:text-[13px]">Rs. ${it.mkt.toLocaleString()}</span></span>
+              <span class="text-right font-extrabold text-[#0F2942]">Rs. ${it.bnd.toLocaleString()}</span>
             </div>
           `).join('')}
         </div>
-        <div class="pt-1.5 border-t border-amber-300 flex items-center justify-between text-xs font-extrabold">
-          <span class="text-[#0F2942]">මුළු බන්ඩල් මිල</span>
-          <span class="flex items-center gap-2">
-            <span class="bundle-strike-price text-[11px] font-semibold">Rs. ${totalMkt.toLocaleString()}</span>
-            <span class="text-red-700 text-sm">රු. ${totalBnd.toLocaleString()}/-</span>
-          </span>
+        <div class="pt-2 border-t-2 border-amber-300 grid grid-cols-[1fr_auto_auto] gap-x-3 items-center text-xs sm:text-sm font-extrabold">
+          <span class="text-[#0F2942]">මුළු එකතුව</span>
+          <span class="text-right"><span class="bundle-strike-price text-xs sm:text-[13px]">Rs. ${totalMkt.toLocaleString()}</span></span>
+          <span class="text-right text-red-700 text-sm sm:text-base">රු. ${totalBnd.toLocaleString()}/-</span>
+        </div>
+        <div class="rounded-lg bg-sky-50 border border-sky-200 px-2.5 py-1.5 text-[11px] font-semibold text-[#0F2942]">
+          📦 <strong>Delivery ගාස්තුව:</strong> බර හා ප්‍රමාණය අනුව වෙනස් වන බැවින්, WhatsApp හරහා විමසා තහවුරු කරගන්න.
         </div>
       `;
       box.classList.remove('hidden');
@@ -1619,7 +1678,7 @@
     function renderStoreCategories() {
       const bar = document.getElementById('storeCategoryBar');
       if (!bar) return;
-      const cats = Array.from(new Set(catalog.map(p => p.category))).sort();
+      const cats = Array.from(new Set(catalog.filter(p => !isBundleItem(p) && String(p.category || '').toLowerCase() !== 'bundles').map(p => p.category))).sort();
       const allCats = ['ALL', ...cats];
       bar.innerHTML = '';
 
@@ -1656,26 +1715,38 @@
       if (!grid) return;
       grid.innerHTML = '';
       if (liveBundles.length === 0) {
+        if (isLiveCatalogLoading) {
+          grid.innerHTML = `
+            <div class="col-span-2 sm:col-span-3 card-surface rounded-2xl p-6 text-center space-y-3 border border-amber-300/70 bg-amber-50/40">
+              <div class="w-9 h-9 mx-auto rounded-full border-4 border-amber-200 border-t-red-600 animate-spin"></div>
+              <div class="text-sm font-extrabold text-[#0F2942]">🎁 විශේෂ බන්ඩල් පැකේජ load වෙමින් පවතී...</div>
+              <p class="text-xs text-slate-600 max-w-md mx-auto">
+                මදක් රැඳී සිටින්න — තත්පර කිහිපයකින් බන්ඩල් සියල්ල පෙන්වනු ඇත.
+              </p>
+            </div>
+            ${Array(4).fill(`
+              <div class="rounded-2xl bg-white border border-slate-200 overflow-hidden animate-pulse">
+                <div class="aspect-square bg-slate-200"></div>
+                <div class="p-3 space-y-2">
+                  <div class="h-3 bg-slate-200 rounded w-2/3"></div>
+                  <div class="h-4 bg-slate-200 rounded w-1/2"></div>
+                  <div class="h-7 bg-slate-200 rounded-lg w-full"></div>
+                </div>
+              </div>
+            `).join('')}`;
+          return;
+        }
         grid.innerHTML = `
           <div class="col-span-2 sm:col-span-3 card-surface rounded-2xl p-6 text-center space-y-2">
             <div class="text-2xl">🎁</div>
             <div class="text-sm font-extrabold text-[#0F2942]">සුපිරි බන්ඩල් පැකේජ ළඟදීම!</div>
             <p class="text-xs text-slate-600 max-w-md mx-auto">
-              එකම Delivery ගාස්තුවකින් වටිනා භාණ්ඩ කිහිපයක් ඉතාමත් අඩු මිලට ලබාගත හැකි විශේෂ බන්ඩල් පැකේජ ළඟදීම මෙහි පළ කෙරේ.
+              වටිනා භාණ්ඩ කිහිපයක් ඉතාමත් අඩු මිලට ලබාගත හැකි විශේෂ බන්ඩල් පැකේජ ළඟදීම මෙහි පළ කෙරේ.
             </p>
           </div>`;
         return;
       }
-      const maxSave = liveBundles.reduce((mx, p) => {
-        const mk = p.marketPrice || Math.round(p.price * 1.35);
-        return Math.max(mx, Math.max(0, mk - p.price));
-      }, 0);
-      const maxSaveEl = document.getElementById('bundleMaxSavePill');
-      if (maxSaveEl) {
-        maxSaveEl.textContent = maxSave > 0
-          ? `රු. ${maxSave.toLocaleString()} දක්වා ඉතිරියක්!`
-          : '100% Genuine • Single COD';
-      }
+
 
       liveBundles.forEach((p, idx) => {
         const imgs = getProductImages(p);
@@ -1687,8 +1758,8 @@
         card.style.animationDelay = `${Math.min(idx * 65, 520)}ms`;
         card.innerHTML = `
           <div class="relative aspect-square bg-slate-100 overflow-hidden">
-            <img src="${imgs[0]}" alt="${p.name}" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" loading="lazy" />
-            ${imgs[1] ? `<img src="${imgs[1]}" alt="${p.name} Lifestyle" class="bundle-img-alt w-full h-full object-cover" loading="lazy" />` : ''}
+            <img src="${imgs[0]}" alt="${p.name}" class="bundle-slide-0 w-full h-full object-cover absolute inset-0 transition-opacity duration-700 ease-in-out" style="opacity:1;z-index:2;" loading="${idx < 4 ? 'eager' : 'lazy'}" ${idx < 4 ? 'fetchpriority="high"' : ''} />
+            ${imgs[1] ? `<img src="${imgs[1]}" alt="${p.name} Lifestyle" class="bundle-slide-1 w-full h-full object-cover absolute inset-0 transition-opacity duration-700 ease-in-out" style="opacity:0;z-index:1;" loading="${idx < 4 ? 'eager' : 'lazy'}" />` : ''}
             <span class="absolute top-2 left-2 px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-[#0F2942]/95 text-amber-300 border border-amber-300/60 shadow">${itemNo ? `#${itemNo}` : p.code}</span>
             ${(HOT_BUNDLE_NUMS.has(itemNo) || /hot|popular|limited/i.test(p.notes || '')) ? `<span class="absolute bottom-2 left-2 px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-amber-300 text-[#0F2942] border border-red-600/60 shadow">🔥 සීමිත තොග</span>` : ''}
             ${saveAmt > 0 ? `<span class="bundle-save-pill absolute top-2 right-2 px-2 py-0.5 rounded-full text-[10px] font-extrabold">රු. ${saveAmt.toLocaleString()}ක ඉතිරියක්</span>` : ''}
@@ -1736,6 +1807,27 @@
         });
         grid.appendChild(card);
       });
+
+      if (bundleCarouselTimer) {
+        clearInterval(bundleCarouselTimer);
+        bundleCarouselTimer = null;
+      }
+      const bBoxes = Array.from(grid.querySelectorAll('.bundle-card-animated')).filter(c => c.querySelector('.bundle-slide-1'));
+      if (bBoxes.length > 0) {
+        let bFlip = false;
+        bundleCarouselTimer = setInterval(() => {
+          bFlip = !bFlip;
+          bBoxes.forEach(c => {
+            const s0 = c.querySelector('.bundle-slide-0');
+            const s1 = c.querySelector('.bundle-slide-1');
+            if (!s0 || !s1) return;
+            s0.style.opacity = bFlip ? '0' : '1';
+            s0.style.zIndex = bFlip ? '1' : '2';
+            s1.style.opacity = bFlip ? '1' : '0';
+            s1.style.zIndex = bFlip ? '2' : '1';
+          });
+        }, 2800);
+      }
     }
 
     function renderStoreGrid() {
@@ -1798,7 +1890,8 @@
           const img = document.createElement('img');
           img.src = src;
           img.alt = p.name;
-          img.loading = 'eager';
+          img.loading = items.indexOf(p) < 4 ? 'eager' : 'lazy';
+          if (items.indexOf(p) < 4) img.setAttribute('fetchpriority', 'high');
           img.className = 'w-full h-full object-cover absolute inset-0 transition-opacity duration-700 ease-in-out';
           img.style.opacity = sIdx === 0 ? '1' : '0';
           img.style.zIndex = sIdx === 0 ? '2' : '1';
@@ -1813,18 +1906,7 @@
         if (imgs.length > 1) {
           imgBox.dataset.carouselCount = String(imgs.length);
           imgBox.dataset.carouselIndex = '0';
-          const dotBar = document.createElement('div');
-          dotBar.className = 'absolute bottom-2 left-1/2 -translate-x-1/2 z-10 flex items-center gap-1 px-2 py-1 rounded-full bg-black/50 backdrop-blur-sm';
-          const dots = [];
-          imgs.forEach((_, dIdx) => {
-            const dot = document.createElement('span');
-            dot.className = dIdx === 0
-              ? 'h-1.5 w-3 rounded-full bg-amber-300 transition-all duration-300'
-              : 'h-1.5 w-1.5 rounded-full bg-white/70 transition-all duration-300';
-            dotBar.appendChild(dot);
-            dots.push(dot);
-          });
-          imgBox.appendChild(dotBar);
+          imgBox._dots = [];
           imgBox._slides = slides;
           imgBox._dots = dots;
         }
@@ -1976,9 +2058,8 @@
         dImg.src = imgs[curIdx] || '';
         if (pTabs) {
           Array.from(pTabs.children).forEach((btn, bIdx) => {
-            btn.className = bIdx === curIdx
-              ? 'px-3 py-1 rounded-lg bg-[#0F2942] text-amber-300 text-[11px] font-bold transition'
-              : 'px-3 py-1 rounded-lg bg-slate-100 text-slate-700 hover:bg-slate-200 text-[11px] font-bold transition';
+            btn.className = bIdx === curIdx ? 'gift-toggle-btn gift-open' : 'gift-toggle-btn';
+            btn.setAttribute('aria-pressed', bIdx === curIdx ? 'true' : 'false');
           });
         }
       };
@@ -2001,7 +2082,24 @@
           imgs.forEach((_, idx) => {
             const btn = document.createElement('button');
             btn.type = 'button';
-            btn.textContent = idx === 1 ? 'පින්තූර 2 (භාවිතය)' : `පින්තූර ${idx + 1}`;
+            btn.className = 'gift-toggle-btn';
+            btn.title = idx === 1 ? 'විස්තර / භාවිතය' : 'ප්‍රධාන රූපය';
+            btn.innerHTML = `
+              <svg class="gift-svg" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <g class="gift-burst">
+                  <circle cx="16" cy="5" r="1.8" fill="#F59E0B"/>
+                  <circle cx="11" cy="7.5" r="1.3" fill="#DC2626"/>
+                  <circle cx="21" cy="7.5" r="1.3" fill="#DC2626"/>
+                </g>
+                <rect x="6" y="15" width="20" height="13" rx="2.5" fill="#991B1B" stroke="#FDE68A" stroke-width="1.2"/>
+                <rect x="14.5" y="15" width="3" height="13" fill="#FDE68A"/>
+                <g class="gift-lid">
+                  <rect x="4" y="11" width="24" height="5" rx="2" fill="#DC2626" stroke="#FDE68A" stroke-width="1.2"/>
+                  <rect x="14.5" y="11" width="3" height="5" fill="#FDE68A"/>
+                  <path d="M16 11 C13 6, 9 7.5, 11.5 11 Z" fill="#FDE68A"/>
+                  <path d="M16 11 C19 6, 23 7.5, 20.5 11 Z" fill="#FDE68A"/>
+                </g>
+              </svg>`;
             btn.onclick = () => {
               setDetailSlide(idx);
               startDetailAuto();
@@ -2036,7 +2134,9 @@
       } else {
         mEl.classList.add('hidden');
       }
-      document.getElementById('detailModalDelivery').textContent = 'Delivery: ' + (p.deliveryNote || formatRs(p.delivery));
+      document.getElementById('detailModalDelivery').textContent = isBundleItem(p)
+        ? 'Delivery: බර අනුව (WhatsApp විමසන්න)'
+        : 'Delivery: ' + (p.deliveryNote || formatRs(p.delivery));
       document.getElementById('detailModalDesc').textContent = getProductDescription(p);
       renderBundleBreakdownIntoModal(p);
 
@@ -2256,6 +2356,8 @@
               return p;
             });
           }
+          try { localStorage.setItem(ASS_CACHE_KEY, JSON.stringify(catalog)); } catch (e) {}
+          isLiveCatalogLoading = false;
           document.getElementById('catalogCountBadge').textContent = `${catalog.length} Items (Live)`;
           syncText.textContent = 'Live Sheet Synced';
           const urlCode = new URLSearchParams(window.location.search).get('code');
@@ -2285,7 +2387,9 @@
       if (window.lucide) lucide.createIcons();
 
       scriptUrl = DEFAULT_SCRIPT_URL;
+      isLiveCatalogLoading = false;
       document.getElementById('catalogCountBadge').textContent = `${catalog.length} Items`;
+      if (typeof renderBundlesGrid === 'function') renderBundlesGrid();
 
       populateCategories();
 
@@ -2303,7 +2407,17 @@
         }
       }
 
-      applyCatalogFilter();
+      try {
+        const rawCache = localStorage.getItem(ASS_CACHE_KEY);
+        if (rawCache) {
+          const parsedCache = JSON.parse(rawCache);
+          if (Array.isArray(parsedCache) && parsedCache.length > 0) {
+            catalog = parsedCache;
+            isLiveCatalogLoading = false;
+          }
+        }
+      } catch (e) {}
+            applyCatalogFilter();
       renderStoreCategories();
       renderStoreGrid();
 
